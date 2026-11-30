@@ -37,6 +37,8 @@
   .possible { background: #ffedbd; color: #634600; }
   .question { min-height: clamp(235px, 38vw, 320px); align-content: center; padding: .35em; }
   .question p { margin: .35em 0; font-size: clamp(1.1rem, 4vw, 1.6rem); }
+  .bean-photo { position: relative; overflow: hidden; width: min(100%, 280px); aspect-ratio: 320 / 215; margin: .5rem auto .8rem; border-radius: 10px; }
+  .bean-photo img { position: absolute; display: block; width: 281.25%; max-width: none; top: -102.33%; left: 0; }
   .answer { padding-top: .35rem; }
   .answer > summary { min-height: 44px; padding: .55rem .85rem; border: 1px solid #146156; border-radius: 9px; color: #14594f; background: #f2f6f5; font-weight: 700; text-decoration: none; }
   .answer > summary:hover { background: #e2efea; }
@@ -78,6 +80,7 @@
     <p class="animal-explanation" id="animal-explanation" aria-live="polite"></p>
     <div class="question" id="question" hidden>
       <p>Un seme di fagiolo è ancora asciutto.</p>
+      <div class="bean-photo"><img id="bean-photo" alt="Un seme di fagiolo appoggiato sul terreno."></div>
       <p><strong>Che cosa è in atto?<br>Che cosa può diventare in potenza?</strong></p>
       <details class="answer" id="answer">
         <summary><span class="when-closed">Mostra la risposta</span><span class="when-open">Nascondi la risposta</span></summary>
@@ -89,6 +92,8 @@
           </figcaption>
         </figure>
         <p>È già un <strong>seme in atto</strong>. Se è vitale e trova condizioni adatte, può diventare una piantina di fagiolo: è <strong>piantina in potenza</strong>.</p>
+        <div class="controls" id="answer-voice" hidden><button type="button" id="read-answer">Ascolta la soluzione</button></div>
+        <p id="answer-audio-message" role="status" hidden>Audio momentaneamente non disponibile.</p>
       </details>
     </div>
   </section>
@@ -125,6 +130,43 @@
   const explanation = document.querySelector("#animal-explanation");
   const question = document.querySelector("#question");
   const answer = document.querySelector("#answer");
+  const beanPhoto = document.querySelector("#bean-photo");
+  const readAnswer = document.querySelector("#read-answer");
+  const answerAudioMessage = document.querySelector("#answer-audio-message");
+  const speech = window.speechSynthesis;
+  let answerReading = null;
+  beanPhoto.src = answer.querySelector("img").src;
+  function stopAnswerAudio() {
+    if (!answerReading) return;
+    answerReading = null;
+    speech.cancel();
+    readAnswer.textContent = "Ascolta la soluzione";
+  }
+  if (speech && "SpeechSynthesisUtterance" in window) {
+    document.querySelector("#answer-voice").hidden = false;
+    readAnswer.addEventListener("click", () => {
+      if (answerReading) {
+        stopAnswerAudio();
+        return;
+      }
+      player.pause();
+      answerAudioMessage.hidden = true;
+      const voice = new SpeechSynthesisUtterance(answer.querySelector("p").textContent);
+      voice.lang = "it-IT";
+      voice.rate = 0.9;
+      voice.onend = voice.onerror = event => {
+        if (answerReading !== voice) return;
+        answerReading = null;
+        readAnswer.textContent = "Ascolta la soluzione";
+        answerAudioMessage.hidden = event.type !== "error";
+      };
+      answerReading = voice;
+      readAnswer.textContent = "Ferma l’audio";
+      speech.speak(voice);
+    });
+    answer.addEventListener("toggle", () => { if (!answer.open) stopAnswerAudio(); });
+    window.addEventListener("pagehide", stopAnswerAudio);
+  }
   const transcript = document.querySelector("#transcript");
   const cards = [...animals.querySelectorAll(".animal-card")];
   const explanations = [...transcript.querySelectorAll("[data-animal-explanation]")];
@@ -190,6 +232,7 @@
     if (!exerciseOpen) transcript.open = true;
   }
   async function startAudio() {
+    stopAnswerAudio();
     message.hidden = true;
     try { await player.play(); }
     catch (error) { if (error.name !== "AbortError") showError(); }
@@ -231,6 +274,7 @@
     scene.focus();
   });
   review.addEventListener("click", () => {
+    stopAnswerAudio();
     player.pause();
     exerciseOpen = false;
     player.currentTime = practicePosition;
