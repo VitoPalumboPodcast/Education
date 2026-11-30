@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La piramide di Maslow</title>
+<title>La piramide di Maslow · Audio elevenlabs.io</title>
 <meta name="description" content="Esplora i cinque livelli della piramide dei bisogni di Maslow e ripassa con esempi ed esercizi.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <style>
   :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #162b3a; background: #f2f6f5; }
   * { box-sizing: border-box; }
@@ -92,6 +92,7 @@
           <li class="level level-2"><button type="button" data-select="2" aria-pressed="false" aria-controls="level-details"><img src="sicurezza.webp" width="720" height="480" alt=""><span>2 Sicurezza</span></button></li>
           <li class="level level-1"><button type="button" data-select="1" aria-pressed="true" aria-controls="level-details"><img src="fisiologici.webp" width="720" height="480" alt=""><span>1 Bisogni fisiologici</span></button></li>
         </ol>
+        <audio id="voice-track" preload="none"></audio>
         <div class="actions" id="voice-controls" hidden><button class="button secondary" id="listen" type="button">Ascolta l’esempio</button></div>
         <p role="status" id="voice-message" hidden></p>
       </div>
@@ -150,13 +151,14 @@
       <button class="button secondary" id="back" type="button">Torna alla piramide</button>
     </div>
   </section>
-  <p class="source">Fonte della teoria <a href="https://psychclassics.yorku.ca/Maslow/motivation.htm">Abraham Maslow, <i>A Theory of Human Motivation</i> (1943)</a>.</p>
+  <p class="source">Fonte della teoria <a href="https://psychclassics.yorku.ca/Maslow/motivation.htm">Abraham Maslow, <i>A Theory of Human Motivation</i> (1943)</a>. Narrazione dei livelli con la voce Enea di <a href="https://elevenlabs.io/">elevenlabs.io</a>.</p>
 </main>
 <script>
   const levels = [...document.querySelectorAll("[data-level]")];
   const levelButtons = [...document.querySelectorAll("[data-select]")];
   const listen = document.querySelector("#listen");
   const voiceMessage = document.querySelector("#voice-message");
+  const voiceTrack = document.querySelector("#voice-track");
   const speech = window.speechSynthesis;
   const canRead = Boolean(speech && "SpeechSynthesisUtterance" in window);
   let currentLevel = levels[0];
@@ -164,6 +166,7 @@
   let readingButton = null;
   let readingLabel = "";
   let listeningLabel = "Ascolta l’esempio";
+  let playRequest = 0;
 
   function stopReading() {
     if (!reading) return;
@@ -173,39 +176,41 @@
     readingButton = null;
   }
 
-  function readExample() {
-    if (!canRead) return;
-    stopReading();
-    voiceMessage.hidden = true;
-    const parts = [...currentLevel.querySelectorAll("h2, p")].map(part => part.textContent.trim().replace(/[«»]/g, ""));
-    const text = parts.map(part => /[.!?]$/.test(part) ? part : part + ".").join(" ");
-    speak(text, listen, listeningLabel, () => {
-      listeningLabel = "Riascolta l’esempio";
-      listen.textContent = listeningLabel;
-    }, () => {
-      voiceMessage.textContent = "Audio momentaneamente non disponibile. Puoi leggere l’esempio nella scheda.";
-      voiceMessage.hidden = false;
-    });
+  function stopExample() {
+    playRequest++;
+    voiceTrack.pause();
+    if (voiceTrack.currentTime > 0) voiceTrack.currentTime = 0;
+    listen.textContent = listeningLabel;
   }
 
-  function speak(text, control, label, onEnd, onError) {
+  function showAudioError() {
+    listen.textContent = listeningLabel;
+    voiceMessage.textContent = "Audio momentaneamente non disponibile. Puoi leggere l’esempio nella scheda.";
+    voiceMessage.hidden = false;
+  }
+
+  async function readExample() {
+    stopExample();
+    const request = playRequest;
+    voiceMessage.hidden = true;
+    const source = `livello-${currentLevel.dataset.level}.mp3`;
+    if (voiceTrack.getAttribute("src") !== source || voiceTrack.error) voiceTrack.src = source;
+    listen.textContent = "Ferma l’audio";
+    try { await voiceTrack.play(); }
+    catch (error) { if (request === playRequest && error.name !== "AbortError") showAudioError(); }
+  }
+
+  function speak(text, control, label) {
     stopReading();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "it-IT";
     utterance.rate = 0.9;
     const italian = speech.getVoices().find(voice => voice.lang.toLowerCase().startsWith("it"));
     if (italian) utterance.voice = italian;
-    utterance.onend = () => {
+    utterance.onend = utterance.onerror = () => {
       if (reading !== utterance) return;
       reading = readingButton = null;
       control.textContent = label;
-      onEnd?.();
-    };
-    utterance.onerror = () => {
-      if (reading !== utterance) return;
-      reading = readingButton = null;
-      control.textContent = label;
-      onError?.();
     };
     reading = utterance;
     readingButton = control;
@@ -228,14 +233,18 @@
     });
   }
 
-  if (canRead) {
-    document.querySelector("#voice-controls").hidden = false;
-    listen.addEventListener("click", () => {
-      if (reading) stopReading();
-      else readExample();
-    });
-    window.addEventListener("pagehide", stopReading);
-  }
+  document.querySelector("#voice-controls").hidden = false;
+  listen.addEventListener("click", () => {
+    if (!voiceTrack.paused) stopExample();
+    else readExample();
+  });
+  voiceTrack.addEventListener("ended", () => {
+    if (!voiceTrack.ended) return;
+    listeningLabel = "Riascolta l’esempio";
+    listen.textContent = listeningLabel;
+  });
+  voiceTrack.addEventListener("error", () => { if (voiceTrack.error) showAudioError(); });
+  window.addEventListener("pagehide", () => { stopExample(); stopReading(); });
 
   const questions = [
     {
@@ -317,6 +326,7 @@
 
   openPractice.hidden = false;
   openPractice.addEventListener("click", () => {
+    stopExample();
     stopReading();
     questionIndex = 0;
     renderQuestion();
