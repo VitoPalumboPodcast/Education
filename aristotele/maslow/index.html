@@ -36,7 +36,7 @@
   .level button:focus-visible span { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
   .level button[aria-pressed="true"] { background: #14594f; color: #fff; }
   .level-5 { --upper: 50%; --lower: 26.666667%; --color: #e7e0f2; }
-  .level-5 button { flex-direction: column; justify-content: flex-end; gap: .25rem; padding-bottom: .32rem; font-size: clamp(.69rem, 2.35vw, .95rem); }
+  .level-5 button { flex-direction: column; justify-content: flex-end; gap: .25rem; padding-bottom: .32rem; font-size: clamp(.69rem, 4cqw, .95rem); }
   .level-5 img { width: clamp(42px, 6.2vw, 62px); }
   .level-4 { --upper: 26.666667%; --lower: 20%; --color: #f5e3c1; }
   .level-3 { --upper: 20%; --lower: 13.333333%; --color: #f4e1e2; }
@@ -50,6 +50,7 @@
   .example { margin-top: .75rem; }
   [data-level] img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 9px; margin-top: .8rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .9rem; }
+  .pyramid-panel { container-type: inline-size; }
   .pyramid-panel .actions { justify-content: center; }
   #voice-message { margin-top: .55rem; text-align: center; }
   .button { min-height: 46px; padding: .55em .85em; border: 1px solid #14594f; border-radius: 10px; background: #14594f; color: #fff; font: 700 1rem/1.25 system-ui, sans-serif; cursor: pointer; }
