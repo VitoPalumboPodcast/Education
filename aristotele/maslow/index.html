@@ -29,8 +29,8 @@
   .stage { display: grid; gap: clamp(14px, 3vw, 28px); }
   .pyramid { display: grid; gap: 5px; padding: 0; margin: 0; list-style: none; text-align: center; }
   .level { display: block; margin-inline: auto; padding: 0; width: var(--width); color: #15342e; }
-  .level button { display: flex; align-items: center; justify-content: center; gap: .35rem; width: 100%; min-height: 45px; padding: .25rem; border: 0; border-radius: 6px; color: inherit; background: var(--color); font: 750 clamp(.9rem, 2.7vw, 1rem)/1.2 system-ui, sans-serif; }
-  .level button { cursor: pointer; }
+  .level button { display: grid; grid-template-columns: clamp(3.75rem, 9vw, 6.5rem) minmax(0, 1fr); align-items: center; gap: .55rem; width: 100%; min-height: 45px; padding: .4rem clamp(.45rem, 1.6vw, .85rem); border: 0; border-radius: 8px; color: inherit; background: var(--color); font: 750 clamp(.9rem, 2.7vw, 1rem)/1.2 system-ui, sans-serif; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+  .level img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 5px; }
   .level button:hover { box-shadow: inset 0 0 0 2px #507570; }
   .level button[aria-pressed="true"] { background: #14594f; color: #fff; box-shadow: inset 0 0 0 2px #14594f; }
   .level-5 { --width: 67%; --color: #e7e0f2; }
@@ -46,6 +46,8 @@
   .example { margin-top: .75rem; }
   [data-level] img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 9px; margin-top: .8rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .9rem; }
+  .pyramid-panel .actions { justify-content: center; }
+  #voice-message { margin-top: .55rem; text-align: center; }
   .button { min-height: 46px; padding: .55em .85em; border: 1px solid #14594f; border-radius: 10px; background: #14594f; color: #fff; font: 700 1rem/1.25 system-ui, sans-serif; cursor: pointer; }
   .button:hover { background: #0b443b; }
   .button.secondary { color: #14594f; background: transparent; }
@@ -62,7 +64,10 @@
   @media (min-width: 720px) {
     .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
     .pyramid { gap: 7px; padding-top: .3rem; }
-    .level button { min-height: 54px; }
+  }
+  @media (max-width: 420px), (min-width: 720px) and (max-width: 845px) {
+    .level-5 button { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .level-5 img { width: 5rem; max-width: 100%; }
   }
 </style>
 <noscript><style>.pyramid { display: none; } .stage { display: block; } #level-details > [hidden] { display: block !important; margin-top: 1.2rem; }</style></noscript>
@@ -75,17 +80,21 @@
   </nav>
   <header>
     <h1>La piramide di Maslow</h1>
-    <p>Lo psicologo Abraham Maslow ha descritto cinque gruppi di bisogni. Scegli un livello per leggere un esempio.</p>
+    <p>Lo psicologo Abraham Maslow ha descritto cinque gruppi di bisogni. Scegli un livello per vedere e ascoltare un esempio.</p>
   </header>
   <div id="study">
     <section class="stage" aria-label="I cinque livelli della piramide">
-      <ol class="pyramid" reversed aria-label="Livelli dalla cima alla base">
-        <li class="level level-5"><button type="button" data-select="5" aria-pressed="false" aria-controls="level-details">5 <span>Autorealizzazione</span></button></li>
-        <li class="level level-4"><button type="button" data-select="4" aria-pressed="false" aria-controls="level-details">4 <span>Stima</span></button></li>
-        <li class="level level-3"><button type="button" data-select="3" aria-pressed="false" aria-controls="level-details">3 <span>Appartenenza</span></button></li>
-        <li class="level level-2"><button type="button" data-select="2" aria-pressed="false" aria-controls="level-details">2 <span>Sicurezza</span></button></li>
-        <li class="level level-1"><button type="button" data-select="1" aria-pressed="true" aria-controls="level-details">1 <span>Bisogni fisiologici</span></button></li>
-      </ol>
+      <div class="pyramid-panel">
+        <ol class="pyramid" reversed aria-label="Livelli dalla cima alla base">
+          <li class="level level-5"><button type="button" data-select="5" aria-pressed="false" aria-controls="level-details"><img src="fornaio.webp" width="720" height="480" alt=""><span>5 Autorealizzazione</span></button></li>
+          <li class="level level-4"><button type="button" data-select="4" aria-pressed="false" aria-controls="level-details"><img src="hockey.webp" width="720" height="480" alt=""><span>4 Stima</span></button></li>
+          <li class="level level-3"><button type="button" data-select="3" aria-pressed="false" aria-controls="level-details"><img src="appartenenza.webp" width="720" height="480" alt=""><span>3 Appartenenza</span></button></li>
+          <li class="level level-2"><button type="button" data-select="2" aria-pressed="false" aria-controls="level-details"><img src="sicurezza.webp" width="720" height="480" alt=""><span>2 Sicurezza</span></button></li>
+          <li class="level level-1"><button type="button" data-select="1" aria-pressed="true" aria-controls="level-details"><img src="fisiologici.webp" width="720" height="480" alt=""><span>1 Bisogni fisiologici</span></button></li>
+        </ol>
+        <div class="actions" id="voice-controls" hidden><button class="button secondary" id="listen" type="button">Ascolta l’esempio</button></div>
+        <p role="status" id="voice-message" hidden></p>
+      </div>
       <div class="readout">
         <div id="level-details" aria-live="polite">
           <article data-level="1">
@@ -119,8 +128,6 @@
             <img src="fornaio.webp" width="720" height="480" loading="lazy" alt="Un giovane apprendista fornaio dà forma a una pagnotta.">
           </article>
         </div>
-        <div class="actions"><button class="button secondary" id="listen" type="button" hidden>Ascolta l’esempio</button></div>
-        <p role="status" id="voice-message" hidden></p>
       </div>
     </section>
     <section class="distinction" aria-labelledby="difference">
@@ -149,6 +156,7 @@
   const listen = document.querySelector("#listen");
   const voiceMessage = document.querySelector("#voice-message");
   const speech = window.speechSynthesis;
+  const canRead = Boolean(speech && "SpeechSynthesisUtterance" in window);
   let currentLevel = levels[0];
   let reading = null;
   let listeningLabel = "Ascolta l’esempio";
@@ -160,51 +168,54 @@
     listen.textContent = listeningLabel;
   }
 
+  function readExample() {
+    if (!canRead) return;
+    stopReading();
+    voiceMessage.hidden = true;
+    const parts = [...currentLevel.querySelectorAll("h2, p")].map(part => part.textContent.trim().replace(/[«»]/g, ""));
+    const text = parts.map(part => /[.!?]$/.test(part) ? part : part + ".").join(" ");
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "it-IT";
+    utterance.rate = 0.9;
+    const italian = speech.getVoices().find(voice => voice.lang.toLowerCase().startsWith("it"));
+    if (italian) utterance.voice = italian;
+    utterance.onend = () => {
+      if (reading !== utterance) return;
+      reading = null;
+      listeningLabel = "Riascolta l’esempio";
+      listen.textContent = listeningLabel;
+    };
+    utterance.onerror = () => {
+      if (reading !== utterance) return;
+      reading = null;
+      listen.textContent = listeningLabel;
+      voiceMessage.textContent = "Audio momentaneamente non disponibile. Puoi leggere l’esempio nella scheda.";
+      voiceMessage.hidden = false;
+    };
+    reading = utterance;
+    listen.textContent = "Ferma l’audio";
+    speech.speak(utterance);
+  }
+
   for (const button of levelButtons) {
     button.addEventListener("click", () => {
       const selected = levels.find(article => article.dataset.level === button.dataset.select);
-      if (currentLevel === selected) return;
-      stopReading();
-      currentLevel.hidden = true;
-      selected.hidden = false;
-      currentLevel = selected;
-      for (const other of levelButtons) other.setAttribute("aria-pressed", String(other === button));
-      listeningLabel = "Ascolta l’esempio";
-      listen.textContent = listeningLabel;
-      voiceMessage.hidden = true;
+      if (currentLevel !== selected) {
+        currentLevel.hidden = true;
+        selected.hidden = false;
+        currentLevel = selected;
+        for (const other of levelButtons) other.setAttribute("aria-pressed", String(other === button));
+        listeningLabel = "Ascolta l’esempio";
+      }
+      readExample();
     });
   }
 
-  if (speech && "SpeechSynthesisUtterance" in window) {
-    listen.hidden = false;
+  if (canRead) {
+    document.querySelector("#voice-controls").hidden = false;
     listen.addEventListener("click", () => {
-      if (reading) {
-        stopReading();
-        return;
-      }
-      voiceMessage.hidden = true;
-      const text = [...currentLevel.querySelectorAll("h2, p")].map(part => part.textContent).join(". ");
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "it-IT";
-      utterance.rate = 0.9;
-      const italian = speech.getVoices().find(voice => voice.lang.toLowerCase().startsWith("it"));
-      if (italian) utterance.voice = italian;
-      utterance.onend = () => {
-        if (reading !== utterance) return;
-        reading = null;
-        listeningLabel = "Riascolta l’esempio";
-        listen.textContent = listeningLabel;
-      };
-      utterance.onerror = () => {
-        if (reading !== utterance) return;
-        reading = null;
-        listen.textContent = listeningLabel;
-        voiceMessage.textContent = "Audio momentaneamente non disponibile. Puoi leggere l’esempio qui sopra.";
-        voiceMessage.hidden = false;
-      };
-      reading = utterance;
-      listen.textContent = "Ferma l’audio";
-      speech.speak(utterance);
+      if (reading) stopReading();
+      else readExample();
     });
     window.addEventListener("pagehide", stopReading);
   }
