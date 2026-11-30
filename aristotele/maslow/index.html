@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La piramide di Maslow</title>
+<meta name="description" content="Esplora i cinque livelli della piramide dei bisogni di Maslow e ripassa con esempi ed esercizi.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+  :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #162b3a; background: #f2f6f5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 980px; margin-inline: auto; padding: clamp(16px, 4vw, 44px); }
+  [hidden] { display: none !important; }
+  a { color: #174b64; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid #9e4b00; outline-offset: 3px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.12; }
+  h2 { font-size: clamp(1.3rem, 4.5vw, 1.65rem); line-height: 1.22; }
+  .topics { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.3rem; }
+  .topics a { padding: .4rem .7rem; border: 1px solid #b4c6c6; border-radius: 9px; color: #14594f; font-weight: 700; text-decoration: none; }
+  .topics a:hover { background: #dcefe8; }
+  .topics [aria-current="page"] { background: #14594f; border-color: #14594f; color: white; }
+  .topics [aria-current="page"]:hover { background: #0b443b; }
+  header { margin-bottom: 1.1rem; }
+  header p { max-width: 62ch; margin-top: .55rem; }
+  .stage, .exercise { padding: clamp(12px, 3vw, 24px); background: #fff; border: 1px solid #b4c6c6; border-radius: 18px; }
+  .stage { display: grid; gap: clamp(14px, 3vw, 28px); }
+  .pyramid { display: grid; gap: 5px; padding: 0; margin: 0; list-style: none; text-align: center; }
+  .level { display: block; margin-inline: auto; padding: 0; width: var(--width); color: #15342e; }
+  .level button { display: flex; align-items: center; justify-content: center; gap: .35rem; width: 100%; min-height: 45px; padding: .25rem; border: 0; border-radius: 6px; color: inherit; background: var(--color); font: 750 clamp(.9rem, 2.7vw, 1rem)/1.2 system-ui, sans-serif; }
+  .level button { cursor: pointer; }
+  .level button:hover { box-shadow: inset 0 0 0 2px #507570; }
+  .level button[aria-pressed="true"] { background: #14594f; color: #fff; box-shadow: inset 0 0 0 2px #14594f; }
+  .level-5 { --width: 67%; --color: #e7e0f2; }
+  .level-5::before { content: ""; display: block; width: 48%; height: clamp(21px, 4.5vw, 38px); margin: 0 auto 4px; background: var(--color); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .level-4 { --width: 75%; --color: #f5e3c1; }
+  .level-3 { --width: 84%; --color: #f4e1e2; }
+  .level-2 { --width: 92%; --color: #dcebf3; }
+  .level-1 { --width: 100%; --color: #dcefe8; }
+  .readout { min-width: 0; padding: clamp(12px, 3vw, 20px); background: #f2f6f5; border-radius: 13px; }
+  .readout h2 { color: #124d43; }
+  .readout p { margin-top: .55rem; }
+  .voice-line { font-weight: 750; }
+  .example { margin-top: .75rem; }
+  [data-level] img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 9px; margin-top: .8rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .9rem; }
+  .button { min-height: 46px; padding: .55em .85em; border: 1px solid #14594f; border-radius: 10px; background: #14594f; color: #fff; font: 700 1rem/1.25 system-ui, sans-serif; cursor: pointer; }
+  .button:hover { background: #0b443b; }
+  .button.secondary { color: #14594f; background: transparent; }
+  .button.secondary:hover { background: #dcefe8; }
+  .distinction { margin-block: 1rem; padding: .85rem 1rem; border-left: 4px solid #14594f; background: #e7f1ed; border-radius: 0 10px 10px 0; }
+  .distinction p { margin-top: .35rem; }
+  .exercise p { margin-top: .65rem; }
+  .exercise .choices { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+  .choices .button { min-width: 6.5rem; }
+  .choices [data-result="correct"] { border-color: #14594f; background: #dcefe8; box-shadow: inset 0 0 0 1px #14594f; }
+  .choices [data-result="retry"] { border-color: #80410b; color: #784111; background: #fff0d4; }
+  .feedback { min-height: 1.55em; }
+  .source { margin-top: 1.25rem; font-size: .9rem; }
+  @media (min-width: 720px) {
+    .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .pyramid { gap: 7px; padding-top: .3rem; }
+    .level button { min-height: 54px; }
+  }
+</style>
+<noscript><style>.pyramid { display: none; } .stage { display: block; } #level-details > [hidden] { display: block !important; margin-top: 1.2rem; }</style></noscript>
+</head>
+<body>
+<main>
+  <nav class="topics" aria-label="Argomenti">
+    <a href="../index.html">Aristotele</a>
+    <a href="index.html" aria-current="page">Maslow</a>
+  </nav>
+  <header>
+    <h1>La piramide di Maslow</h1>
+    <p>Lo psicologo Abraham Maslow ha descritto cinque gruppi di bisogni. Scegli un livello per leggere un esempio.</p>
+  </header>
+  <div id="study">
+    <section class="stage" aria-label="I cinque livelli della piramide">
+      <ol class="pyramid" reversed aria-label="Livelli dalla cima alla base">
+        <li class="level level-5"><button type="button" data-select="5" aria-pressed="false" aria-controls="level-details">5 <span>Autorealizzazione</span></button></li>
+        <li class="level level-4"><button type="button" data-select="4" aria-pressed="false" aria-controls="level-details">4 <span>Stima</span></button></li>
+        <li class="level level-3"><button type="button" data-select="3" aria-pressed="false" aria-controls="level-details">3 <span>Appartenenza</span></button></li>
+        <li class="level level-2"><button type="button" data-select="2" aria-pressed="false" aria-controls="level-details">2 <span>Sicurezza</span></button></li>
+        <li class="level level-1"><button type="button" data-select="1" aria-pressed="true" aria-controls="level-details">1 <span>Bisogni fisiologici</span></button></li>
+      </ol>
+      <div class="readout">
+        <div id="level-details" aria-live="polite">
+          <article data-level="1">
+            <h2>1. Bisogni fisiologici</h2>
+            <p class="voice-line">«Il mio corpo ha bisogno di mangiare, bere e riposare.»</p>
+            <p class="example">Dopo una passeggiata, una ragazza ha sete e beve un bicchiere d’acqua.</p>
+          </article>
+          <article data-level="2" hidden>
+            <h2>2. Sicurezza</h2>
+            <p class="voice-line">«Voglio sentirmi al sicuro.»</p>
+            <p class="example">Durante un temporale, un ragazzo si ripara in un edificio e si sente protetto.</p>
+          </article>
+          <article data-level="3" hidden>
+            <h2>3. Appartenenza</h2>
+            <p class="voice-line">«Voglio stare con gli altri e sentirmi parte del gruppo.»</p>
+            <p class="example">Una ragazza nuova in classe viene invitata a sedersi con i compagni durante l’intervallo e si sente accolta.</p>
+          </article>
+          <article data-level="4" hidden>
+            <h2>4. Stima</h2>
+            <p class="voice-line">«Mi sento capace e apprezzato.»</p>
+            <p class="example">Un ragazzo esulta dopo una bella partita di hockey su pista. I compagni e l’allenatore gli fanno i complimenti. È orgoglioso di come ha giocato.</p>
+            <img src="hockey.webp" width="720" height="480" loading="lazy" alt="Un giocatore di hockey su pista esulta con i compagni a fine partita.">
+          </article>
+          <article data-level="5" hidden>
+            <h2>5. Autorealizzazione</h2>
+            <p class="voice-line">«Sviluppo le mie capacità e realizzo un progetto che mi sta a cuore.»</p>
+            <p class="example">Un ragazzo sogna di diventare fornaio. Impara a fare il pane e, quando gli riesce meglio, si sente più vicino al suo progetto.</p>
+            <img src="fornaio.webp" width="720" height="480" loading="lazy" alt="Un giovane apprendista fornaio dà forma a una pagnotta.">
+          </article>
+        </div>
+        <div class="actions"><button class="button secondary" id="listen" type="button" hidden>Ascolta l’esempio</button></div>
+        <p role="status" id="voice-message" hidden></p>
+      </div>
+    </section>
+    <section class="distinction" aria-labelledby="difference">
+      <h2 id="difference">Stima e autorealizzazione</h2>
+      <p>La <strong>stima</strong> riguarda il sentirsi capaci e riconosciuti. L’<strong>autorealizzazione</strong> riguarda il coltivare capacità, passioni e progetti personali.</p>
+      <p>La stessa attività può rispondere a bisogni diversi. Conta il motivo per cui la persona la fa. Più bisogni possono essere presenti nello stesso momento.</p>
+    </section>
+    <button class="button" id="open-practice" type="button" aria-controls="practice" hidden>Vai agli esercizi</button>
+  </div>
+  <section class="exercise" id="practice" aria-labelledby="practice-title" hidden>
+    <h2 id="practice-title" tabindex="-1">Quale bisogno riconosci?</h2>
+    <p id="progress"></p>
+    <p id="scenario" tabindex="-1"></p>
+    <div class="choices" id="choices" role="group" aria-label="Scegli un bisogno"></div>
+    <p class="feedback" id="feedback" role="status"></p>
+    <div class="actions">
+      <button class="button" id="next" type="button" hidden></button>
+      <button class="button secondary" id="back" type="button">Torna alla piramide</button>
+    </div>
+  </section>
+  <p class="source">Fonte della teoria <a href="https://psychclassics.yorku.ca/Maslow/motivation.htm">Abraham Maslow, <i>A Theory of Human Motivation</i> (1943)</a>.</p>
+</main>
+<script>
+  const levels = [...document.querySelectorAll("[data-level]")];
+  const levelButtons = [...document.querySelectorAll("[data-select]")];
+  const listen = document.querySelector("#listen");
+  const voiceMessage = document.querySelector("#voice-message");
+  const speech = window.speechSynthesis;
+  let currentLevel = levels[0];
+  let reading = null;
+  let listeningLabel = "Ascolta l’esempio";
+
+  function stopReading() {
+    if (!reading) return;
+    reading = null;
+    speech.cancel();
+    listen.textContent = listeningLabel;
+  }
+
+  for (const button of levelButtons) {
+    button.addEventListener("click", () => {
+      const selected = levels.find(article => article.dataset.level === button.dataset.select);
+      if (currentLevel === selected) return;
+      stopReading();
+      currentLevel.hidden = true;
+      selected.hidden = false;
+      currentLevel = selected;
+      for (const other of levelButtons) other.setAttribute("aria-pressed", String(other === button));
+      listeningLabel = "Ascolta l’esempio";
+      listen.textContent = listeningLabel;
+      voiceMessage.hidden = true;
+    });
+  }
+
+  if (speech && "SpeechSynthesisUtterance" in window) {
+    listen.hidden = false;
+    listen.addEventListener("click", () => {
+      if (reading) {
+        stopReading();
+        return;
+      }
+      voiceMessage.hidden = true;
+      const text = [...currentLevel.querySelectorAll("h2, p")].map(part => part.textContent).join(". ");
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "it-IT";
+      utterance.rate = 0.9;
+      const italian = speech.getVoices().find(voice => voice.lang.toLowerCase().startsWith("it"));
+      if (italian) utterance.voice = italian;
+      utterance.onend = () => {
+        if (reading !== utterance) return;
+        reading = null;
+        listeningLabel = "Riascolta l’esempio";
+        listen.textContent = listeningLabel;
+      };
+      utterance.onerror = () => {
+        if (reading !== utterance) return;
+        reading = null;
+        listen.textContent = listeningLabel;
+        voiceMessage.textContent = "Audio momentaneamente non disponibile. Puoi leggere l’esempio qui sopra.";
+        voiceMessage.hidden = false;
+      };
+      reading = utterance;
+      listen.textContent = "Ferma l’audio";
+      speech.speak(utterance);
+    });
+    window.addEventListener("pagehide", stopReading);
+  }
+
+  const questions = [
+    {
+      scenario: "Durante l’intervallo, alcuni compagni invitano una ragazza a stare con loro. Lei è contenta di sentirsi parte del gruppo.",
+      choices: ["Sicurezza", "Appartenenza", "Stima"],
+      answer: "Appartenenza",
+      hint: "Pensa a quanto è importante per lei sentirsi inclusa.",
+      explanation: "È appartenenza. La ragazza si sente accolta dal gruppo."
+    },
+    {
+      scenario: "Un ragazzo presenta un lavoro in classe. È fiero di ciò che sa fare e si sente apprezzato quando riceve i complimenti.",
+      choices: ["Stima", "Autorealizzazione"],
+      answer: "Stima",
+      hint: "Pensa a come si sente quando gli altri riconoscono le sue capacità.",
+      explanation: "È stima. Il ragazzo si sente capace e riconosciuto."
+    },
+    {
+      scenario: "Un ragazzo si allena a hockey perché ama questo sport e vuole migliorare, anche quando nessuno lo guarda.",
+      choices: ["Stima", "Autorealizzazione"],
+      answer: "Autorealizzazione",
+      hint: "Pensa al suo obiettivo personale e alla sua passione.",
+      explanation: "È autorealizzazione. Si allena per coltivare la sua passione e sviluppare le sue capacità."
+    }
+  ];
+
+  const study = document.querySelector("#study");
+  const openPractice = document.querySelector("#open-practice");
+  const practice = document.querySelector("#practice");
+  const practiceTitle = document.querySelector("#practice-title");
+  const progress = document.querySelector("#progress");
+  const scenario = document.querySelector("#scenario");
+  const choices = document.querySelector("#choices");
+  const feedback = document.querySelector("#feedback");
+  const next = document.querySelector("#next");
+  const back = document.querySelector("#back");
+  let questionIndex = 0;
+
+  function renderQuestion() {
+    const question = questions[questionIndex];
+    choices.replaceChildren();
+    feedback.textContent = "";
+    progress.textContent = question ? `Domanda ${questionIndex + 1} di ${questions.length}` : "";
+    scenario.textContent = question ? question.scenario : "Hai completato gli esercizi. Puoi rifarli o tornare alla piramide.";
+    next.textContent = !question ? "Rifai gli esercizi" : questionIndex === questions.length - 1 ? "Concludi" : "Domanda successiva";
+    next.hidden = Boolean(question);
+    if (!question) return;
+
+    for (const label of question.choices) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button secondary";
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        for (const choice of choices.children) delete choice.dataset.result;
+        const correct = label === question.answer;
+        button.dataset.result = correct ? "correct" : "retry";
+        feedback.textContent = correct ? question.explanation : `Riprova. ${question.hint}`;
+        next.hidden = !correct;
+      });
+      choices.append(button);
+    }
+  }
+
+  openPractice.hidden = false;
+  openPractice.addEventListener("click", () => {
+    stopReading();
+    questionIndex = 0;
+    renderQuestion();
+    study.hidden = true;
+    practice.hidden = false;
+    practiceTitle.focus();
+  });
+  next.addEventListener("click", () => {
+    questionIndex = questionIndex === questions.length ? 0 : questionIndex + 1;
+    renderQuestion();
+    scenario.focus();
+  });
+  back.addEventListener("click", () => {
+    practice.hidden = true;
+    study.hidden = false;
+    openPractice.focus();
+  });
+</script>
+</body>
+</html>
