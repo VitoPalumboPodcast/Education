@@ -144,6 +144,8 @@
     <div class="choices" id="choices" role="group" aria-label="Scegli un bisogno"></div>
     <p class="feedback" id="feedback" role="status"></p>
     <div class="actions">
+      <button class="button secondary" id="listen-question" type="button" hidden>Ascolta la domanda</button>
+      <button class="button secondary" id="listen-feedback" type="button" hidden>Ascolta il riscontro</button>
       <button class="button" id="next" type="button" hidden></button>
       <button class="button secondary" id="back" type="button">Torna alla piramide</button>
     </div>
@@ -159,13 +161,16 @@
   const canRead = Boolean(speech && "SpeechSynthesisUtterance" in window);
   let currentLevel = levels[0];
   let reading = null;
+  let readingButton = null;
+  let readingLabel = "";
   let listeningLabel = "Ascolta l’esempio";
 
   function stopReading() {
     if (!reading) return;
     reading = null;
     speech.cancel();
-    listen.textContent = listeningLabel;
+    readingButton.textContent = readingLabel;
+    readingButton = null;
   }
 
   function readExample() {
@@ -174,6 +179,17 @@
     voiceMessage.hidden = true;
     const parts = [...currentLevel.querySelectorAll("h2, p")].map(part => part.textContent.trim().replace(/[«»]/g, ""));
     const text = parts.map(part => /[.!?]$/.test(part) ? part : part + ".").join(" ");
+    speak(text, listen, listeningLabel, () => {
+      listeningLabel = "Riascolta l’esempio";
+      listen.textContent = listeningLabel;
+    }, () => {
+      voiceMessage.textContent = "Audio momentaneamente non disponibile. Puoi leggere l’esempio nella scheda.";
+      voiceMessage.hidden = false;
+    });
+  }
+
+  function speak(text, control, label, onEnd, onError) {
+    stopReading();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "it-IT";
     utterance.rate = 0.9;
@@ -181,19 +197,20 @@
     if (italian) utterance.voice = italian;
     utterance.onend = () => {
       if (reading !== utterance) return;
-      reading = null;
-      listeningLabel = "Riascolta l’esempio";
-      listen.textContent = listeningLabel;
+      reading = readingButton = null;
+      control.textContent = label;
+      onEnd?.();
     };
     utterance.onerror = () => {
       if (reading !== utterance) return;
-      reading = null;
-      listen.textContent = listeningLabel;
-      voiceMessage.textContent = "Audio momentaneamente non disponibile. Puoi leggere l’esempio nella scheda.";
-      voiceMessage.hidden = false;
+      reading = readingButton = null;
+      control.textContent = label;
+      onError?.();
     };
     reading = utterance;
-    listen.textContent = "Ferma l’audio";
+    readingButton = control;
+    readingLabel = label;
+    control.textContent = "Ferma l’audio";
     speech.speak(utterance);
   }
 
@@ -252,14 +269,19 @@
   const scenario = document.querySelector("#scenario");
   const choices = document.querySelector("#choices");
   const feedback = document.querySelector("#feedback");
+  const listenQuestion = document.querySelector("#listen-question");
+  const listenFeedback = document.querySelector("#listen-feedback");
   const next = document.querySelector("#next");
   const back = document.querySelector("#back");
   let questionIndex = 0;
 
   function renderQuestion() {
+    stopReading();
     const question = questions[questionIndex];
     choices.replaceChildren();
     feedback.textContent = "";
+    listenQuestion.hidden = !canRead || !question;
+    listenFeedback.hidden = true;
     progress.textContent = question ? `Domanda ${questionIndex + 1} di ${questions.length}` : "";
     scenario.textContent = question ? question.scenario : "Hai completato gli esercizi. Puoi rifarli o tornare alla piramide.";
     next.textContent = !question ? "Rifai gli esercizi" : questionIndex === questions.length - 1 ? "Concludi" : "Domanda successiva";
@@ -272,15 +294,26 @@
       button.className = "button secondary";
       button.textContent = label;
       button.addEventListener("click", () => {
+        stopReading();
         for (const choice of choices.children) delete choice.dataset.result;
         const correct = label === question.answer;
         button.dataset.result = correct ? "correct" : "retry";
         feedback.textContent = correct ? question.explanation : `Riprova. ${question.hint}`;
+        listenFeedback.hidden = !canRead;
         next.hidden = !correct;
       });
       choices.append(button);
     }
   }
+
+  function readPractice(control, text) {
+    if (readingButton === control) stopReading();
+    else speak(text, control, control.textContent);
+  }
+  listenQuestion.addEventListener("click", () => {
+    readPractice(listenQuestion, `${scenario.textContent} Quale bisogno riconosci? ${questions[questionIndex].choices.join(". ")}.`);
+  });
+  listenFeedback.addEventListener("click", () => readPractice(listenFeedback, feedback.textContent));
 
   openPractice.hidden = false;
   openPractice.addEventListener("click", () => {
@@ -297,6 +330,7 @@
     scenario.focus();
   });
   back.addEventListener("click", () => {
+    stopReading();
     practice.hidden = true;
     study.hidden = false;
     openPractice.focus();
