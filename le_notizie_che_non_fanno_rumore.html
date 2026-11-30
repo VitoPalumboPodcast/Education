@@ -1260,13 +1260,9 @@ button.front-continues {
 }
 .frame-handle-top {top:-.39rem}
 .frame-handle-bottom {bottom:-.39rem}
-.frame-resize-outline {
-  position:absolute;
-  z-index:5;
-  pointer-events:none;
-  inset:0;
-  outline:2px dashed var(--accent);
-  background:#76284113;
+.frame-cell[data-resizing] {
+  outline:2px solid var(--accent);
+  outline-offset:-2px;
 }
 .cover-measure {
   position:fixed;
@@ -1392,7 +1388,7 @@ button.front-continues {
   .print-root .frame-grid {
     gap:.25rem .7rem;
   }
-  .frame-handle,.frame-resize-outline {
+  .frame-handle {
     display:none!important;
   }
 }
@@ -2435,7 +2431,9 @@ function lettura() {
       const step = horizontal ? (grid.clientWidth + columnGap) / (mobile ? (frame.units-minimumWidth)/.45 || 1 : frame.units)
         : Math.max(18,cell.offsetHeight / frame.h + rowGap);
       ignoreClick = false;
-      gesture = {at:horizontal ? event.clientX : event.clientY,step,grid,ghosts:[],id:event.pointerId,units:0};
+      const cover = grid.closest('.frame-cover');
+      const cells = new Map([...grid.querySelectorAll('.frame-cell')].map(node => [node.dataset.id,node]));
+      gesture = {at:horizontal ? event.clientX : event.clientY,step,cover,cells,changed:new Set(),id:event.pointerId,units:0};
       handle.setPointerCapture(event.pointerId);
     });
     handle.addEventListener('pointermove',event => {
@@ -2447,25 +2445,32 @@ function lettura() {
       const units = (changes.get(frame.id)?.[extent] ?? frame[extent])-frame[extent];
       if (units === gesture.units) return;
       gesture.units = units;
-      gesture.ghosts.forEach(ghost => ghost.remove());
-      gesture.ghosts = [];
-      for (const [id,next] of changes) {
-        const target = [...gesture.grid.children].find(node => node.dataset.id === id);
-        if (!target) continue;
-        const old = frames.find(item => item.id === id);
-        const edge = horizontal ? (next.x === old.x ? 'right' : 'left') : (next.y === old.y ? 'bottom' : 'top');
-        const ghost = el('div',{class:'frame-resize-outline','aria-hidden':'true'});
-        ghost.style.setProperty(edge,((old[extent]-next[extent])*gesture.step)+'px');
-        target.append(ghost);
-        gesture.ghosts.push(ghost);
+      // Mantieni montate le maniglie durante il gesto e salva solo al rilascio.
+      for (const old of frames) {
+        const next = changes.get(old.id);
+        if (!next && !gesture.changed.has(old.id)) continue;
+        const target = gesture.cells.get(old.id);
+        target.style.cssText = frameStyle(next || old);
+        target.toggleAttribute('data-resizing',Boolean(next));
       }
+      gesture.changed = new Set(changes.keys());
+      fitFront(gesture.cover);
     });
     const finish = event => {
       if (gesture?.id !== event.pointerId) return;
-      const {ghosts,units} = gesture;
+      const {changed,cells,cover,units} = gesture;
       gesture = null;
-      ghosts.forEach(ghost => ghost.remove());
-      if (event.type === 'pointerup' && units) apply(side,units);
+      if (event.type === 'pointerup' && units) {
+        apply(side,units);
+      } else if (changed.size) {
+        for (const old of frames) {
+          if (!changed.has(old.id)) continue;
+          const target = cells.get(old.id);
+          target.style.cssText = frameStyle(old);
+          target.removeAttribute('data-resizing');
+        }
+        fitFront(cover);
+      }
     };
     for (const event of ['pointerup','pointercancel','lostpointercapture']) handle.addEventListener(event,finish);
     handle.addEventListener('keydown',event => {
@@ -4538,13 +4543,6 @@ function wireCoverMovement(paper,edition,help,announce,onCommit) {
 }
 
 // Le scelte di copertina restano distinte dai contenuti completi.
-function modelThumbnail(id,model) {
-  const articles = Array.from({length:5},(_,index) => ({id:String(index),images:index === 0 ? [{}] : [],type:index === 2 ? 'Editoriale' : ''}));
-  const layout = articles.map(entryFor);
-  const sample = {model:id,columns:model.columns,articles,layout};
-  const frames = R.framePlan(sample);
-  return frameThumbnail(frames,R.unitsFor(sample),id === 'photo-overlay');
-}
 function frameThumbnail(frames,units,overlay=false) {
   const rows = Math.max(1,...frames.map(frame => frame.y+frame.h));
   return el('span',{class:'model-sample','aria-hidden':'true',style:'--model-units:'+units+';--model-rows:'+rows},
@@ -4561,12 +4559,23 @@ const pageArrangements = [
 function arrangementFrames(frames,preset) {
   const {columns,featured,perRow} = preset;
   const ordered = [...frames].sort((a,b) => Number(b.section === 'opening')-Number(a.section === 'opening') || a.y-b.y || a.x-b.x);
+  const leadCount = Math.min(ordered.length,featured.length);
   const firstFreeRow = Math.max(...featured.map(([,y,,h]) => y+h));
-  const width = columns/perRow;
+  const units = columns*R.columnUnits;
   return ordered.map(({id,section},index) => {
-    const rest = index-featured.length;
-    const [x,y,w,h] = featured[index] ?? [rest%perRow*width,firstFreeRow+Math.floor(rest/perRow)*9,width,9];
-    return {id,section,x:x*R.columnUnits,y,w:w*R.columnUnits,h};
+    if (index < leadCount) {
+      const [x,y,w,h] = featured[index];
+      if (leadCount === 1) return {id,section,x:0,y:0,w:units,h};
+      // A mosaico con due notizie, la spalla occupa tutta l’altezza disponibile.
+      if (leadCount < featured.length) return {id,section,x:x*R.columnUnits,y:0,w:w*R.columnUnits,h:firstFreeRow};
+      return {id,section,x:x*R.columnUnits,y,w:w*R.columnUnits,h};
+    }
+    const rest = index-leadCount;
+    const row = Math.floor(rest/perRow);
+    const position = rest%perRow;
+    const count = Math.min(perRow,ordered.length-leadCount-row*perRow);
+    const x = Math.floor(position*units/count);
+    return {id,section,x,y:firstFreeRow+row*9,w:Math.floor((position+1)*units/count)-x,h:9};
   });
 }
 function showCompose() {
@@ -4576,7 +4585,7 @@ function showCompose() {
   const preview = el('div',{class:'composer-preview',id:'compose-preview'});
   const paper = el('div',{class:'compose-paper'});
   const moveHelp = el('p',{class:'hint',id:'move-layout-help'},
-    'Seleziona un riquadro per mostrare le maniglie. Trascina la maniglia di spostamento su un altro riquadro o usa le frecce. Apri dal titolo i comandi completi.');
+    'Tocca un riquadro per mostrare i bordi di ridimensionamento. Per spostarlo, trascina la presa a puntini su un altro riquadro. Da tastiera usa Invio sulla presa, poi le frecce. Il titolo apre la modifica.');
   const moveNotice = el('p',{class:'sr',role:'status','aria-live':'polite'});
   const cancelMove = wireCoverMovement(paper,target,moveHelp,moveNotice,(layout,id,focus) => {
     target.layout = layout;
@@ -4704,8 +4713,8 @@ function showCompose() {
       changeFrame(id,side,units,focus && 'handle-'+focus)}));
     preview.replaceChildren(...[
       el('div',{class:'preview-bar'},el('span',{class:'kicker'},'Anteprima della prima pagina'),
-        el('span',{class:'hint'},models[target.model]+' · '+columns+(columns === 1 ? ' colonna' : ' colonne')+' · '+total+' di '+limit+' riquadri')),
-      total > 0 && moveHelp,moveNotice,paper,
+        el('span',{class:'hint'},columns+(columns === 1 ? ' colonna' : ' colonne')+' · '+total+' di '+limit+' riquadri')),
+      total > 1 ? moveHelp : total === 1 && tip('Seleziona il riquadro per ridimensionarlo. Aggiungi un secondo articolo in prima pagina per poterli riordinare.'),moveNotice,paper,
       (total >= 6 || wordLoad > 780 || photos >= 4 || height > 29 || largeCover) && el('p',{class:'notice'},'La pagina è densa e potrebbe occupare più fogli in stampa. Riduci le fotografie o le sintesi, prova il modello essenziale o sposta qualche notizia nelle pagine interne.'),
       reflection].filter(Boolean));
   }
@@ -4753,15 +4762,8 @@ function showCompose() {
         bankOpen = false; touch(); selectArticle(item.id);
       },'primary small')));
     } else archive.append(tip(bank.length ? 'Per aggiungere altre notizie, libera uno dei sette riquadri.' : 'Le notizie pubblicate sono già in prima pagina.'));
-    const model = el('details',{class:'card',open:modelOpen},el('summary',{},'Testata, modelli e colonne'),
+    const model = el('details',{class:'card',open:modelOpen},el('summary',{},'Colonne e testata della prima pagina'),
       el('div',{class:'stack tool-content'},
-      el('fieldset',{},el('legend',{},'Modelli editoriali'),el('div',{class:'model-options'},Object.entries(R.layoutModels).map(([id,preset]) =>
-        el('label',{class:'model-option'},input('editorial-model',id,{type:'radio',class:'sr','aria-label':preset.name,
-          checked:target.model === id,'data-compose':'model-'+id,onchange:() => {
-            target.model = id;
-            R.changeColumns(target,preset.columns);
-            modelOpen=true;touch();draw('model-'+id);
-          }}),modelThumbnail(id,preset),el('span',{},preset.name))))),
       field('Numero di colonne',select([1,2,3,4,5,6].map(n => [n,n+(n === 1 ? ' colonna' : ' colonne')]),R.columnCount(target),
         {'data-compose':'columns',onchange:event => {
           R.changeColumns(target,Number(event.target.value));
@@ -4870,11 +4872,16 @@ function showCompose() {
               current.bodyMode=event.target.value; current.showSummary=current.bodyMode === 'summary'; touch(); renderPreview();
             }})),
           tip('Nello sfoglio digitale l’articolo si apre per intero. In stampa il testo prosegue dal punto raggiunto in prima pagina.')),
-        section('image','Fotografia e inquadratura',
+        section('image','Foto e titolo dell’articolo selezionato',
           article.images.length ? el('div',{class:'stack'},
             checkbox('Mostra la fotografia',current.showPhoto,{onchange:mark('showPhoto')}),
-            field('Titolo e fotografia',select([['auto','Secondo il modello'],['overlay','Testo sulla foto'],['separate','Testo separato dalla foto']],
-              current.photoText || 'auto',{'aria-label':'Titolo e fotografia',onchange:read('photoText')}),'Con Testo sulla foto puoi mostrare anche l’occhiello e la sintesi.'),
+            field('Posizione del titolo',select([['separate','Separato dalla foto'],['overlay','Sulla foto']],
+              current.photoText === 'overlay' || current.photoText !== 'separate' && target.model === 'photo-overlay' && frame.section === 'opening'
+                ? 'overlay' : 'separate',{'aria-label':'Posizione del titolo','data-compose':'title-on-photo',onchange:event => {
+                  current.photoText = event.target.value;
+                  if (current.photoText === 'overlay') current.showPhoto = true;
+                  detailsOpen = 'image'; touch(); draw('title-on-photo');
+                }}),'Vale solo per questo riquadro in prima pagina. «Sulla foto» rende visibile anche la fotografia.'),
             field('Colore del testo sulla foto',select([['white','Bianco'],['black','Nero']],current.overlayInk || 'white',
               {'aria-label':'Colore del testo sulla foto',onchange:read('overlayInk')}),
               'Per il testo senza fascia, scegli il nero su una zona chiara o il bianco su una zona scura.'),
