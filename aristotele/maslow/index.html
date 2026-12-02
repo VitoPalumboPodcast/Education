@@ -33,7 +33,7 @@
   .level button { display: flex; align-items: center; justify-content: center; gap: .45rem; width: 100%; height: 100%; padding: .25rem; border: 0; border-bottom: 2px solid white; color: inherit; background: var(--color); font: 750 clamp(.82rem, 2.5vw, 1rem)/1.15 system-ui, sans-serif; cursor: pointer; clip-path: polygon(var(--upper) 0, calc(100% - var(--upper)) 0, calc(100% - var(--lower)) 100%, var(--lower) 100%); }
   .level img { display: block; width: clamp(42px, 7vw, 66px); height: auto; aspect-ratio: 3 / 2; border-radius: 5px; }
   .level button:hover { filter: brightness(.93); }
-  .level button:focus-visible span { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+  .level button:focus-visible .level-copy { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
   .level button[aria-pressed="true"] { background: #173d5c; color: #fff; }
   .level-5 { --upper: 50%; --lower: 26.666667%; --color: #e8f0f3; }
   .level-5 button { flex-direction: column; justify-content: flex-end; gap: .25rem; padding-bottom: .32rem; font-size: clamp(.69rem, 4cqw, .95rem); }
@@ -43,6 +43,8 @@
   .level-2 { --upper: 13.333333%; --lower: 6.666667%; --color: #f3eee4; }
   .level-1 { --upper: 6.666667%; --lower: 0%; --color: #e8f0f3; }
   .level-1 button { border-bottom: 0; }
+  .physiological-photos { display: flex; flex: none; gap: .25rem; }
+  .physiological-photos img { width: clamp(30px, 12cqw, 66px); }
   .level .level-copy { display: grid; gap: .1rem; text-align: center; }
   .level .level-copy small { font-size: .73rem; font-weight: 500; }
   .level-5 .level-copy small { order: -1; }
@@ -94,7 +96,7 @@
           <li class="level level-4"><button type="button" data-select="4" aria-label="4 Stima" aria-describedby="cue-4" aria-pressed="false" aria-controls="level-details"><img src="hockey.webp" width="720" height="480" alt=""><span class="level-copy"><b>Stima</b><small id="cue-4">riconoscimento</small></span></button></li>
           <li class="level level-3"><button type="button" data-select="3" aria-label="3 Appartenenza" aria-describedby="cue-3" aria-pressed="false" aria-controls="level-details"><img src="appartenenza.webp" width="720" height="480" alt=""><span class="level-copy"><b>Appartenenza</b><small id="cue-3">legami</small></span></button></li>
           <li class="level level-2"><button type="button" data-select="2" aria-label="2 Sicurezza" aria-describedby="cue-2" aria-pressed="false" aria-controls="level-details"><img src="sicurezza.webp" width="720" height="480" alt=""><span class="level-copy"><b>Sicurezza</b><small id="cue-2">protezione</small></span></button></li>
-          <li class="level level-1"><button type="button" data-select="1" aria-label="1 Bisogni fisiologici" aria-describedby="cue-1" aria-pressed="true" aria-controls="level-details"><img src="fisiologici.webp" width="720" height="480" alt=""><span class="level-copy"><b>Bisogni fisiologici</b><small id="cue-1">sonno, fame e sete</small></span></button></li>
+          <li class="level level-1"><button type="button" data-select="1" aria-label="1 Bisogni fisiologici" aria-describedby="cue-1" aria-pressed="true" aria-controls="level-details"><span class="physiological-photos"><img src="mangiare.webp" width="240" height="160" alt=""><img src="fisiologici.webp" width="720" height="480" alt=""><img src="dormire.webp" width="240" height="160" alt=""></span><span class="level-copy"><b>Bisogni fisiologici</b><small id="cue-1">sonno, fame e sete</small></span></button></li>
         </ol>
         <p class="recall"><strong>Da ricordare</strong><br>Corpo · Sicurezza · Appartenenza · Stima · Autorealizzazione.</p>
         <audio id="voice-track" preload="none"></audio>
