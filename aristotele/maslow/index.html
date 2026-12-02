@@ -158,7 +158,7 @@
       <button class="button secondary" id="back" type="button">Torna alla piramide</button>
     </div>
   </section>
-  <p class="source">Fonte della teoria <a href="https://psychclassics.yorku.ca/Maslow/motivation.htm">Abraham Maslow, <i>A Theory of Human Motivation</i> (1943)</a>. Narrazione dei livelli con la voce Enea di <a href="https://elevenlabs.io/">elevenlabs.io</a>.</p>
+  <p class="source">Fonte della teoria <a href="https://psychclassics.yorku.ca/Maslow/motivation.htm">Abraham Maslow, <i>A Theory of Human Motivation</i> (1943)</a>. Narrazione con la voce Enea di <a href="https://elevenlabs.io/">elevenlabs.io</a>.</p>
 </main>
 <script>
   const levels = [...document.querySelectorAll("[data-level]")];
@@ -166,19 +166,17 @@
   const listen = document.querySelector("#listen");
   const voiceMessage = document.querySelector("#voice-message");
   const voiceTrack = document.querySelector("#voice-track");
-  const speech = window.speechSynthesis;
-  const canRead = Boolean(speech && "SpeechSynthesisUtterance" in window);
+  const practiceAudio = new Audio();
+  practiceAudio.preload = "none";
   let currentLevel = levels[0];
-  let reading = null;
   let readingButton = null;
   let readingLabel = "";
   let listeningLabel = "Ascolta l’esempio";
   let playRequest = 0;
 
   function stopReading() {
-    if (!reading) return;
-    reading = null;
-    speech.cancel();
+    practiceAudio.pause();
+    if (!readingButton) return;
     readingButton.textContent = readingLabel;
     readingButton = null;
   }
@@ -205,25 +203,6 @@
     listen.textContent = "Ferma l’audio";
     try { await voiceTrack.play(); }
     catch (error) { if (request === playRequest && error.name !== "AbortError") showAudioError(); }
-  }
-
-  function speak(text, control, label) {
-    stopReading();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "it-IT";
-    utterance.rate = 0.9;
-    const italian = speech.getVoices().find(voice => voice.lang.toLowerCase().startsWith("it"));
-    if (italian) utterance.voice = italian;
-    utterance.onend = utterance.onerror = () => {
-      if (reading !== utterance) return;
-      reading = readingButton = null;
-      control.textContent = label;
-    };
-    reading = utterance;
-    readingButton = control;
-    readingLabel = label;
-    control.textContent = "Ferma l’audio";
-    speech.speak(utterance);
   }
 
   for (const button of levelButtons) {
@@ -290,13 +269,14 @@
   const next = document.querySelector("#next");
   const back = document.querySelector("#back");
   let questionIndex = 0;
+  let feedbackTrack = "";
 
   function renderQuestion() {
     stopReading();
     const question = questions[questionIndex];
     choices.replaceChildren();
     feedback.textContent = "";
-    listenQuestion.hidden = !canRead || !question;
+    listenQuestion.hidden = !question;
     listenFeedback.hidden = true;
     progress.textContent = question ? `Domanda ${questionIndex + 1} di ${questions.length}` : "";
     scenario.textContent = question ? question.scenario : "Hai completato gli esercizi. Puoi rifarli o tornare alla piramide.";
@@ -315,21 +295,30 @@
         const correct = label === question.answer;
         button.dataset.result = correct ? "correct" : "retry";
         feedback.textContent = correct ? question.explanation : `Riprova. ${question.hint}`;
-        listenFeedback.hidden = !canRead;
+        feedbackTrack = correct ? "risposta" : "riprova";
+        listenFeedback.hidden = false;
         next.hidden = !correct;
       });
       choices.append(button);
     }
   }
 
-  function readPractice(control, text) {
-    if (readingButton === control) stopReading();
-    else speak(text, control, control.textContent);
+  async function readPractice(control, track) {
+    const wasPlaying = readingButton === control;
+    stopReading();
+    if (wasPlaying) return;
+    readingButton = control;
+    readingLabel = control.textContent;
+    control.textContent = "Ferma l’audio";
+    practiceAudio.src = `${track}-${questionIndex + 1}.mp3`;
+    try { await practiceAudio.play(); }
+    catch (error) {
+      if (readingButton === control && error.name !== "AbortError") stopReading();
+    }
   }
-  listenQuestion.addEventListener("click", () => {
-    readPractice(listenQuestion, `${scenario.textContent} Quale bisogno riconosci? ${questions[questionIndex].choices.join(". ")}.`);
-  });
-  listenFeedback.addEventListener("click", () => readPractice(listenFeedback, feedback.textContent));
+  practiceAudio.addEventListener("ended", stopReading);
+  listenQuestion.addEventListener("click", () => readPractice(listenQuestion, "domanda"));
+  listenFeedback.addEventListener("click", () => readPractice(listenFeedback, feedbackTrack));
 
   openPractice.hidden = false;
   openPractice.addEventListener("click", () => {

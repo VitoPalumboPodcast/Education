@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aristotele | Potenza e atto · Audio elevenlabs.io</title>
 <meta name="description" content="Una breve lezione illustrata e narrata in italiano su potenza e atto in Aristotele.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <style>
   :root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif; color: #162b3a; background: #f2f6f5; }
   * { box-sizing: border-box; }
@@ -135,40 +135,33 @@
   const beanPhoto = document.querySelector("#bean-photo");
   const readAnswer = document.querySelector("#read-answer");
   const answerAudioMessage = document.querySelector("#answer-audio-message");
-  const speech = window.speechSynthesis;
-  let answerReading = null;
+  const answerTrack = new Audio("soluzione-fagiolo.mp3");
+  answerTrack.preload = "none";
   beanPhoto.src = answer.querySelector("img").src;
   function stopAnswerAudio() {
-    if (!answerReading) return;
-    answerReading = null;
-    speech.cancel();
+    answerTrack.pause();
+    if (answerTrack.currentTime > 0) answerTrack.currentTime = 0;
     readAnswer.textContent = "Ascolta la soluzione";
   }
-  if (speech && "SpeechSynthesisUtterance" in window) {
-    document.querySelector("#answer-voice").hidden = false;
-    readAnswer.addEventListener("click", () => {
-      if (answerReading) {
-        stopAnswerAudio();
-        return;
-      }
-      player.pause();
-      answerAudioMessage.hidden = true;
-      const voice = new SpeechSynthesisUtterance(answer.querySelector("p").textContent);
-      voice.lang = "it-IT";
-      voice.rate = 0.9;
-      voice.onend = voice.onerror = event => {
-        if (answerReading !== voice) return;
-        answerReading = null;
-        readAnswer.textContent = "Ascolta la soluzione";
-        answerAudioMessage.hidden = event.type !== "error";
-      };
-      answerReading = voice;
-      readAnswer.textContent = "Ferma l’audio";
-      speech.speak(voice);
-    });
-    answer.addEventListener("toggle", () => { if (!answer.open) stopAnswerAudio(); });
-    window.addEventListener("pagehide", stopAnswerAudio);
-  }
+  document.querySelector("#answer-voice").hidden = false;
+  readAnswer.addEventListener("click", async () => {
+    if (!answerTrack.paused) {
+      stopAnswerAudio();
+      return;
+    }
+    player.pause();
+    answerAudioMessage.hidden = true;
+    readAnswer.textContent = "Ferma l’audio";
+    try { await answerTrack.play(); }
+    catch (error) {
+      if (error.name === "AbortError") return;
+      stopAnswerAudio();
+      answerAudioMessage.hidden = false;
+    }
+  });
+  answerTrack.addEventListener("ended", stopAnswerAudio);
+  answer.addEventListener("toggle", () => { if (!answer.open) stopAnswerAudio(); });
+  window.addEventListener("pagehide", stopAnswerAudio);
   const transcript = document.querySelector("#transcript");
   const cards = [...animals.querySelectorAll(".animal-card")];
   const explanations = [...transcript.querySelectorAll("[data-animal-explanation]")];
