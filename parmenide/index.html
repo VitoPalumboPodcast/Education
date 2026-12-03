@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Parmenide · Laboratorio dell’Essere</title>
+<style>:root{font:112.5%/1.5 Verdana,Arial,sans-serif;color:#202b35;background:#fafaf7;--ink:#202b35;--muted:#465766;--blue:#376c92;--dark:#234b6b;--stroke:#a8b8c5;--paper:#fff;--focus:#554486}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+.wrap{width:min(100% - 2rem,75rem);margin-inline:auto}
+p,h1,h2,h3{margin:0}
+p+p{margin-top:.5rem}
+h1{font-size:clamp(1.48rem,3vw,1.8rem);line-height:1.2}
+h2{font-size:1.16rem;line-height:1.3}
+h3{font-size:1rem}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;top:.3rem;left:.3rem;transform:translateY(-160%);z-index:5;background:white;padding:.5rem}
+.skip:focus{transform:none}
+.mast{background:#e8f1f8;border-bottom:1px solid #aac2d4}
+.mast-inner,.preferences,.controls,.actions,.navigation,#levels,#modules{display:flex;flex-wrap:wrap;gap:.45rem}
+.mast-inner{justify-content:space-between;align-items:center;padding-block:.65rem}
+.eyebrow{font-size:.77rem;line-height:1.4;font-weight:700;letter-spacing:.045em;color:var(--dark)}
+.brand{font-size:1.3rem;font-weight:700;margin:0}
+button,.button,select{min-height:44px;font:inherit;font-size:.86rem;font-weight:700;line-height:1.25;color:var(--dark);padding:.45rem .68rem;border:1px solid #7894aa;border-radius:.42rem;background:white;text-align:left;overflow-wrap:anywhere}
+button,.button,summary{cursor:pointer}
+.button{display:inline-flex;align-items:center;text-decoration:none}
+button:hover:enabled,.button:hover{background:#edf4fa}
+button:disabled{background:#eceff1;color:#56626d;border-color:#a6adb3;cursor:default}
+.primary,button[aria-current="step"],button[aria-pressed="true"]{background:var(--dark);color:white;border-color:var(--dark)}
+.primary:hover:enabled,button[aria-current="step"]:hover,button[aria-pressed="true"]:hover{background:#183b57}
+#modules{margin-block:1rem .7rem}
+.intro{margin-bottom:.8rem}
+.intro h1{margin:.16rem 0 .45rem}
+#intro-text{max-width:65ch;color:var(--muted)}
+#levels{margin-top:.65rem}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-bottom:.75rem;scroll-margin-top:.5rem}
+.principles>div{background:#e7f2fb;border:1px solid #acc6d9;border-left:4px solid var(--blue);border-radius:.5rem;padding:.53rem .65rem}
+.principles strong{display:block;font-size:.95rem;line-height:1.35}
+.principles .linked,.principles .speaking{outline:2px solid var(--blue);outline-offset:-2px}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:.75rem}
+.panel{min-width:0;background:var(--paper);border:1px solid var(--stroke);border-radius:.65rem;padding:.8rem}
+.dialogue{background:#f2f7fb;min-height:12.8rem}
+.speaker{display:flex;justify-content:space-between;gap:.5rem;font-weight:700;margin:.3rem 0}
+#turn,.fine,#audio-status{font-size:.79rem;color:var(--muted)}
+#transcript{min-height:4.5em;margin-bottom:.55rem}
+#audio-status{margin-top:.45rem;min-height:1.3em}
+.dialogue .fine{margin-top:.6rem}
+.lab h2,.response h2{margin-bottom:.5rem}
+.response{margin-top:.75rem}.response p{max-width:65ch;margin-bottom:.45rem}
+.choices{display:flex;flex-wrap:wrap;gap:.45rem}
+.choices button{max-width:100%}
+.actions,.navigation{margin-block:.65rem}
+.navigation{justify-content:space-between}
+#feedback{font-weight:700;color:var(--dark);min-height:1.5em;margin-top:.35rem}
+.chain{display:grid;gap:.35rem;margin-top:.65rem;padding:0;list-style:none}
+.step{--fill:#f3f4f5;--edge:#66717b;display:grid;grid-template-columns: minmax(7.7rem,25%) 1fr;align-items:center;gap:.4rem;border:1px solid var(--stroke);border-left:4px solid var(--edge);background:var(--fill);border-radius:.35rem;padding:.36rem .55rem;min-height:3.15rem;overflow-wrap:anywhere}
+.step:nth-child(1){--fill:#fff4d5;--edge:#977000}
+.step:nth-child(3){--fill:#fce9e6;--edge:#a63c30}
+.step:nth-child(4){--fill:#eaf5eb;--edge:#397346}
+.step.pending{background:#f7f8f9;border-left-color:#93a0aa}
+.step.speaking{outline:2px solid var(--focus);outline-offset:-2px}
+.step.revealed{animation:appear .18s ease-out}
+.step-label{font-size:.79rem;font-weight:bold}
+.step-label small{display:block;color:var(--muted);font-size:.73rem}
+.step-body{min-width:0;font-size:.9rem}
+.step-body button{margin-top:.3rem}
+.muted{color:var(--muted)}
+.reserve{margin-top:.75rem}
+.reserve-list{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.tile{flex:1 1 11rem;color:var(--ink);border-color:#66717b}
+.tile[aria-pressed="true"]{color:white}
+.branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.55rem}
+.branch,.concept,.ticket{border:1px solid #aeb9c4;border-radius:.4rem;padding:.6rem;background:#f3f4f5}
+.branch span{display:block;color:var(--muted);font-size:.86rem}
+.concept{margin-top:.6rem;background:#f0ebf8;border-color:#6d518f}
+.room-svg{display:block;width:100%;height:auto;max-height:10rem;background:#f3f7fa;border-radius:.4rem;margin:.5rem 0}
+.ticket{margin-top:.5rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-style:dashed;font-weight:700}
+.ticket span{font-size:.82rem;color:var(--muted)}
+.teacher{border-top:1px solid var(--stroke);padding:.65rem 0 1.4rem;margin-top:.9rem;color:var(--muted);font-size:.85rem}
+.teacher summary{min-height:44px;padding:.4rem 0;font-weight:700}
+.teacher label{display:block;margin:.4rem 0}
+.teacher input{inline-size:1.1em;block-size:1.1em}
+.teacher .controls{margin-top:.55rem}
+textarea{display:block;width:100%;min-height:4.3rem;padding:.45rem;border:1px solid #7894aa;border-radius:.35rem;font:inherit;color:var(--ink)}
+@keyframes appear{from{opacity:.55}to{opacity:1}}
+@media(max-width:46rem){.layout{grid-template-columns:minmax(0,1fr)}.dialogue{grid-row:1;min-height:0}#transcript{min-height:0}}
+@media(max-width:30rem){:root{font-size:100%}.wrap{width:calc(100% - 1rem)}.principles>div{padding:.35rem}.step{grid-template-columns:1fr;gap:.1rem}.step-label small{display:inline;margin-left:.35rem}.preferences button,.preferences a{font-size:.79rem}.branches{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+html.reduced *,html.reduced *::before,html.reduced *::after{animation:none!important}
+@media print{.preferences,#modules,#levels,.dialogue,.teacher,button,.actions,.navigation,.skip{display:none!important}body{background:white}.layout{display:block}.wrap{width:100%}.step,.principles,.panel{break-inside:avoid}*{print-color-adjust:exact}}
+
+/* A single reading column, with persistent access to context. */
+:root{font-family:system-ui,"Segoe UI",sans-serif;background:#f4f6f7;--dark:#173c48;--blue:#47717a;--stroke:#c8d3d5;--focus:#315b9a}
+.wrap{width:min(100% - 2rem,47rem)}
+.mast{position:sticky;top:0;z-index:3;background:#fff;border-bottom-color:#dbe4e5}
+.mast-inner{min-height:3.4rem;gap:.45rem}
+.mast .brand{padding:.15rem 0;border:0;background:transparent;color:var(--ink);font-weight:760}
+.mast button:not(.brand),.menu>summary{white-space:nowrap}
+.menu{position:relative}
+.menu>summary{list-style:none;padding:.46rem .68rem;display:grid;place-items:center;min-height:44px;font-size:.86rem;font-weight:700;color:var(--dark);border:1px solid #7894aa;border-radius:.42rem}
+.menu>summary::-webkit-details-marker{display:none}
+#modules{position:absolute;top:calc(100% + .35rem);right:0;width:min(17rem,89vw);display:grid;z-index:4;padding:.5rem;margin:0;background:white;box-shadow:0 12px 35px #203c4921;border:1px solid var(--stroke);border-radius:.6rem}
+.menu:not([open]) #modules{display:none}
+.intro{margin:clamp(1.1rem,4vw,2.4rem) 0 .8rem}
+.intro h1{font-size:clamp(1.65rem,5vw,2.48rem);letter-spacing:-.03em;line-height:1.13}
+.eyebrow{letter-spacing:.025em}
+.lesson{padding:clamp(.85rem,3.8vw,1.8rem);box-shadow:0 4px 16px #243c4609}
+.dialogue{border:0;background:transparent;min-height:0;padding:0}
+.speaker{margin:0 0 .4rem;color:#436872;font-size:.85rem}
+#transcript{min-height:0;font-size:clamp(1.02rem,2.8vw,1.25rem);max-width:57ch;margin:0 0 .85rem}
+.lab:has(#activity[hidden]+#board[hidden]){display:none}
+.response{margin:.65rem 0}
+.response .choices{display:grid;gap:.5rem}
+.response .choices>button{padding:.65rem .8rem}
+.actions:empty,.navigation:empty,#feedback:empty,#levels:empty{display:none}
+#feedback{font-size:.9rem}
+.teacher{margin-top:1rem}
+dialog.principles:not([open]){display:none}
+dialog.principles[open]{top:1rem;margin:auto;width:min(35rem,calc(100% - 2rem));padding:1.1rem;background:white;border:1px solid var(--stroke);border-radius:.7rem;grid-template-columns:1fr;color:var(--ink);box-shadow:0 15px 65px #14374440}
+dialog::backdrop{background:#13273066}
+.room{min-height:clamp(8.5rem,27vw,13.4rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:clamp(.3rem,2vw,.7rem);border:1px solid #c8d3d5;border-radius:.5rem;background:linear-gradient(to bottom,#eef3f1 0 69%,#d4dfd9 69% 70%,#e0e8e3 70% 100%);padding:clamp(.35rem,2.5vw,.9rem);margin-bottom:.55rem}
+.room button{display:grid;align-items:center;text-align:center;padding:.3rem;line-height:1.2}
+.room button img{width:100%;aspect-ratio:1;object-fit:contain;display:block;margin-bottom:.3rem}
+.room .empty-room{grid-column:1/-1;text-align:center;color:#3b5e59;font-weight:600}
+.ticket-photo{width:min(15rem,100%);display:block;margin:auto}
+.elea{margin:.6rem 0 0;max-width:26rem}
+.elea svg{width:100%;display:block}
+.elea figcaption{font-size:.77rem;margin-top:.4rem;color:var(--muted)}
+.positions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0 0 .55rem}
+.position{min-height:7rem;position:relative;background:#fff;border:1px dashed #7f9a9f;border-radius:.5rem;display:grid;align-items:center;justify-items:center}
+.position strong{position:absolute;top:.35rem;left:.55rem}
+.position img{width:min(100%,8.6rem);padding:.5rem}
+.logic-highlight{display:flex;align-items:center;gap:.7rem;padding:.65rem;border-left:4px solid #977000;border-radius:.35rem;background:#fff4d5}
+.logic-2{background:#f3f4f5;border-color:#66717b}
+.logic-3{background:#fce9e6;border-color:#a63c30}
+.logic-4{background:#eaf5eb;border-color:#397346}
+.inference{padding:.7rem;border-radius:.55rem;background:#f1f5f4;text-align:center}
+.inference button{margin-top:.55rem}
+.root-question,.conclusion,.contradiction{display:block;font-weight:750}
+.fork{position:relative;margin-top:1.05rem}
+.fork::before{content:"";position:absolute;left:25%;right:25%;top:-.55rem;height:.55rem;border:1px solid #779291;border-bottom:0}
+.fork:has(.branch:only-child){grid-template-columns:1fr}
+.fork:has(.branch:only-child)::before{left:50%;right:auto;border-right:0}
+.branch{background:white;font-size:.91rem}
+.branch span{margin-top:.3rem}
+.branch-result{font-weight:700}
+.connector{position:relative;color:#884135;margin:.3rem 0;font-weight:700;font-size:.84rem}
+.principle-quote{background:#e7f2fb}
+.conclusion,.contradiction{padding:.45rem;margin-top:.55rem;border-radius:.35rem;background:#eaf5eb;color:#254d32}
+.contradiction{background:#fce9e6;color:#77342a}
+.inference.speaking{outline:2px solid var(--focus)}
+@media(max-width:30rem){.wrap{width:calc(100% - 1rem)}.mast .brand{font-size:1.1rem}.mast button:not(.brand),.menu>summary{font-size:.78rem;padding-inline:.42rem}.room button{font-size:.72rem}.fork{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Vai all’attività</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <button class="brand" id="home" type="button">Parmenide</button>
+    <div class="preferences">
+      <button id="principles-link" type="button" aria-haspopup="dialog">I due principi</button>
+      <details class="menu" id="menu"><summary>Percorso</summary><nav aria-label="Percorso di Parmenide" id="modules"></nav></details>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="content">
+  <section class="intro">
+    <p id="part" class="eyebrow"></p>
+    <h1 id="question" tabindex="-1"></h1>
+    <p id="intro-text"></p>
+    <div id="levels" role="group" aria-label="Livello di autonomia"></div>
+  </section>
+  <dialog class="principles" id="principles" aria-labelledby="principles-title">
+    <h2 id="principles-title">I due principi di Parmenide</h2>
+    <div id="p1"><span class="eyebrow">Principio 1</span><strong>L’Essere è e non può non essere.</strong></div>
+    <div id="p2"><span class="eyebrow">Principio 2</span><strong>Il non Essere non è e non può essere.</strong></div>
+    <form method="dialog"><button type="submit">Chiudi</button></form>
+  </dialog>
+  <div class="lesson panel">
+    <aside class="panel dialogue" aria-label="Dialogo e audio">
+      <div class="speaker"><span id="speaker"></span><span id="turn" hidden></span></div>
+      <p id="transcript" aria-live="polite"></p>
+      <div class="controls" id="player">
+        <button id="sound" type="button" aria-pressed="false">Suono disattivo</button>
+        <button id="listen" type="button" class="primary">Ascolta</button>
+        <button id="pause" type="button" disabled>Pausa</button>
+        <button id="repeat" type="button">Ripeti</button>
+      </div>
+      <p id="audio-status" role="status"></p>
+    </aside>
+    <section class="lab" aria-label="Attività filosofica">
+      <div id="activity"></div>
+      <div id="board"></div>
+    </section>
+    <section id="response" class="response" aria-label="Risposta"></section>
+    <p id="feedback" role="status"></p>
+    <div id="actions" class="actions"></div>
+    <div id="navigation" class="navigation"></div>
+  </div>
+  <details class="teacher">
+    <summary>Preferenze e strumenti del docente</summary>
+    <button id="motion" type="button" aria-pressed="false">Animazioni ridotte</button>
+    <label><input id="focus-mode" type="checkbox"> Ricostruzione con una tessera alla volta</label>
+    <label for="observation">Osservazione della spiegazione</label>
+    <select id="observation">
+      <option value="not_observed">Non osservata</option>
+      <option value="model">Spiega con il modello</option>
+      <option value="hint">Spiega con un indizio</option>
+      <option value="independent">Spiega in autonomia</option>
+    </select>
+    <div class="controls"><button id="export" type="button">Esporta resoconto anonimo</button><button id="reset" type="button">Ricomincia l’attività</button></div>
+    <p class="fine">I dialoghi sono ricostruzioni didattiche. Le immagini degli oggetti sono generate con ChatGPT.</p>
+  </details>
+</main>
+<script id="lesson-data" type="application/json">{"clips":{"C01":{"role":"G","text":"L'Essere è e non può non essere. Il non Essere non è e non può essere."},"C02":{"role":"G","text":"Proviamo a ragionare come Parmenide. Non devi essere per forza d'accordo con lui."},"C03":{"role":"G","text":"Quale frase dobbiamo considerare come ipotesi?"},"C04":{"role":"G","text":"Se accetti questa ipotesi, che cosa dovrebbe succedere?"},"C05":{"role":"G","text":"Quale principio entra in conflitto con questa conseguenza?"},"C06":{"role":"G","text":"Ora rifiuta l'ipotesi che ha portato alla contraddizione. Che cosa concludi?"},"C07":{"role":"G","text":"L'ordine delle frasi è coerente. Ora prova a spiegare il collegamento con le tue parole."},"C08":{"role":"G","text":"Controlliamo un passaggio alla volta. Puoi cambiare posizione alle tessere."},"C09":{"role":"G","text":"Puoi riprovare, chiedere un indizio oppure vedere il modello spiegato."},"C10":{"role":"G","text":"Hai scelto di vedere il modello. Segui i passaggi e poi prova a ricostruirli."},"C12":{"role":"G","text":"Fermiamoci qui. Puoi riascoltare oppure continuare quando vuoi."},"C13":{"role":"G","text":"Racconta il ragionamento usando se, ma e quindi."},"C14":{"role":"G","text":"La parola filosofica dà un nome alla conclusione che abbiamo ricavato."},"M01_01":{"role":"G","text":"Togli gli oggetti dalla stanza. Che cosa rimane?"},"M01_02":{"role":"I","text":"Non ci sono più mobili. Però ci sono ancora lo spazio, le pareti e l'aria."},"M01_03":{"role":"G","text":"Una stanza senza mobili è il nulla assoluto?"},"M01_04":{"role":"G","text":"No. Mancano alcune cose, ma ne esistono altre. Il nulla assoluto sarebbe assenza di qualsiasi realtà. Non possiamo mostrarlo come un oggetto."},"M01_05":{"role":"P","text":"Per me l'Essere è, e il non Essere non è."},"M01_06":{"role":"G","text":"Pensa a un foglio bianco. Non ci sono parole scritte. Ma è davvero il nulla?"},"M02_01":{"role":"G","text":"Nel nostro gioco tutti i biglietti validi hanno un timbro. Questo biglietto non ha il timbro."},"M02_02":{"role":"I","text":"Supponiamo che questo biglietto sia valido."},"M02_03":{"role":"G","text":"Se fosse valido, che cosa dovrebbe avere?"},"M02_04":{"role":"G","text":"Dovrebbe avere il timbro, perché è la regola."},"M02_05":{"role":"I","text":"Ma il biglietto non ha il timbro. L'ipotesi contraddice la regola."},"M02_06":{"role":"G","text":"Se la regola è vera, che cosa possiamo concludere?"},"M02_07":{"role":"G","text":"Il biglietto non è valido. Abbiamo rifiutato l'ipotesi perché porta a una contraddizione."},"M02_08":{"role":"G","text":"Questo procedimento si chiama ragionamento per assurdo. Si assume il contrario della tesi e si verifica se porta a una contraddizione."},"M03_01":{"role":"G","text":"L'Essere, cioè la realtà in senso assoluto, può avere un inizio? Proviamo a immaginare che sia nato."},"M03_02":{"role":"I","text":"Supponiamo che l'Essere sia nato."},"M03_03":{"role":"G","text":"Se fosse nato, da dove potrebbe derivare?"},"M03_04":{"role":"P","text":"Se prima non esisteva, dovrebbe derivare dal nulla. Se derivasse dall'Essere, l'Essere esisterebbe già."},"M03_05":{"role":"P","text":"Ma il non Essere non è e non può essere. Dal nulla non può nascere qualcosa."},"M03_06":{"role":"G","text":"Quale principio esclude la nascita dal nulla?"},"M03_07":{"role":"P","text":"Quindi l'Essere non può essere nato."},"M03_08":{"role":"G","text":"Ingenerato significa non nato, senza inizio. Questa è la conclusione di Parmenide."},"M03_09":{"role":"G","text":"Ricostruisci la catena. Poi spiega perché l'Essere non può derivare dal nulla, secondo Parmenide."},"M00_01":{"role":"G","text":"Parmenide è un filosofo greco vissuto a Elea, nella Magna Grecia, tra il sesto e il quinto secolo avanti Cristo."},"M11_01":{"role":"G","text":"Sposta il pallone da A a B. Osserva dove si trova prima e dopo."},"M11_03":{"role":"I","text":"Il pallone non è più in A. Si trova in B."},"M11_04":{"role":"I","text":"Dire che non è più in A significa forse dire che il pallone non esiste?"},"M11_05":{"role":"I","text":"No. Ha cambiato posizione, ma esiste ancora."},"M11_06":{"role":"G","text":"Abbiamo distinto non essere in un luogo da non esistere affatto. Possiamo discutere il passaggio del ragionamento di Parmenide senza credere di aver confutato tutta la sua filosofia."}},"approved":{}}</script>
+<script>"use strict";
+const { clips, approved } = JSON.parse(document.querySelector("#lesson-data").textContent);
+Object.assign(clips, {
+  about: { role: "G", text: "Parmenide studia l’Essere, cioè la realtà in senso assoluto. Si chiede se questa realtà possa cambiare. Eraclito, invece, cerca un ordine nel cambiamento." },
+  challenge: { role: "G", text: "Supponiamo che l’Essere sia nato. Prima non esisteva, quindi dovrebbe derivare dal nulla. Quale passaggio entra in conflitto con i principi?" }
+});
+const roles = { G: "Guida", P: "Parmenide", I: "Interlocutore" };
+const logic = [["E se…?", "Ipotesi"], ["Allora…", "Conseguenza"], ["Ma…", "Contraddizione"], ["Quindi…", "Conclusione"]];
+const modules = {
+  M00: {
+    nav: "Chi è Parmenide?", question: "Chi è Parmenide?", intro: "",
+    stages: [{ clip: "M00_01", title: "Parmenide a Elea" }, { clip: "about", title: "Essere e divenire" }]
+  },
+  M01: {
+    nav: "Il nulla", question: "Che cos’è il nulla?", intro: "Svuota una stanza e osserva che cosa rimane.",
+    stages: [
+      { clip: "M01_01", type: "room", title: "Svuota la stanza" },
+      { clip: "M01_01", type: "predict", title: "Che cosa rimane?", prompt: "Descrivi quello che resta nella stanza." },
+      { clip: "M01_02", title: "Lo spazio rimane" },
+      { clip: "M01_03", type: "choice", title: "È il nulla?", choices: ["Sì, perché non ci sono mobili.", "No, perché esistono ancora stanza e spazio.", "No, perché la stanza potrebbe essere arredata di nuovo."], correct: 1, hint: "Distingui ciò che esiste già da ciò che potrebbe esistere." },
+      { clip: "M01_04", title: "Il nulla assoluto" }, { clip: "M01_05", title: "I due principi" },
+      { clip: "M01_06", type: "oral", model: "Il foglio esiste ancora, anche se mancano le parole." }
+    ]
+  },
+  M02: {
+    nav: "L’assurdo", question: "Come si ragiona per assurdo?", intro: "Un biglietto senza timbro mette alla prova un’ipotesi.",
+    chain: ["M02_02", "M02_04", "M02_05", "M02_07"],
+    stages: [
+      { clip: "M02_01" }, { clip: "M02_02", reveal: 1 },
+      { clip: "M02_03", type: "choice", choices: ["Una firma.", "Una data.", "Un timbro."], correct: 2, hint: "Rileggi la regola del gioco." },
+      { clip: "M02_04", reveal: 2 }, { clip: "M02_05", reveal: 3 },
+      { clip: "M02_06", type: "choice", choices: ["Il biglietto non è valido.", "Il biglietto è valido anche senza timbro.", "Non possiamo applicare la regola."], correct: 0, hint: "Può essere valido un biglietto a cui manca ciò che la regola richiede?" },
+      { clip: "M02_07", reveal: 4 }, { clip: "M02_08", concept: true }
+    ]
+  },
+  M03: {
+    nav: "La nascita", question: "L’Essere può nascere?", intro: "Parmenide visse a Elea, nella Magna Grecia. Qui seguiamo il suo ragionamento sulla realtà in senso assoluto.",
+    chain: ["M03_02", "M03_04", "M03_05", "M03_07"],
+    stages: [
+      { clip: "M03_01", type: "predict", title: "L’Essere può nascere?" },
+      { clip: "M03_02", reveal: 1, title: "L’ipotesi" },
+      { clip: "M03_03", type: "choice", title: "Da dove nascerebbe?", choices: ["Soltanto dall’acqua.", "Dall’Essere oppure dal non Essere.", "Da un momento futuro."], correct: 1, hint: "Prima della nascita, che cosa potrebbe esserci?" },
+      { clip: "M03_04", reveal: 2, title: "Due possibilità" }, { clip: "M03_05", reveal: 3, title: "La contraddizione" },
+      { clip: "M03_06", type: "choice", title: "Quale principio?", choices: ["Principio 1", "Nessuno dei due", "Principio 2"], correct: 2, hint: "Quale principio parla del non Essere?" },
+      { clip: "M03_07", reveal: 4, title: "La conclusione" }, { clip: "M03_08", concept: true, title: "Ingenerato" },
+      { clip: "M03_09", type: "oral", title: "Spiega il nesso", model: "Per Parmenide, dal nulla non può nascere qualcosa. E se l’Essere derivasse dall’Essere, allora esisterebbe già." }
+    ]
+  },
+  challenge: {
+    nav: "Scopri la contraddizione", question: "Scopri la contraddizione", intro: "",
+    stages: [
+      { clip: "challenge", type: "choice", choices: ["Supponiamo che l’Essere sia nato.", "L’Essere dovrebbe derivare dal nulla.", "L’Essere esisterebbe già."], correct: 1, hint: "In quale frase il nulla viene trattato come origine?" },
+      { clip: "M03_06", type: "choice", title: "Quale principio?", choices: ["Principio 2", "Principio 1", "Nessuno dei due"], correct: 0, hint: "Cerca il principio che parla del non Essere." },
+      { clip: "C06", type: "choice", title: "Che cosa concludi?", choices: ["L’Essere nasce dal nulla.", "Per Parmenide, l’Essere non può essere nato.", "L’Essere nasce dall’Essere già presente."], correct: 1, hint: "Rifiuta l’ipotesi da cui sei partito." },
+      { clip: "M03_08", title: "Ingenerato" }
+    ]
+  },
+  M11: {
+    nav: "Un’obiezione", question: "Non essere qui", intro: "",
+    stages: [
+      { clip: "M11_01", type: "move", title: "Sposta il pallone" },
+      { clip: "M11_04", type: "choice", title: "Il pallone esiste ancora?", choices: ["No, perché ha lasciato A.", "Sì, perché si trova ancora in B.", "Lo spostamento non permette di dirlo."], correct: 1, hint: "Guarda il punto B." },
+      { clip: "M11_05", title: "Due significati" },
+      { clip: "M11_06", title: "Discuti il passaggio" }
+    ]
+  }
+};
+const levels = { guided: "Comprendo", rebuild: "Ricostruisco", reason: "Ragiono" };
+const firstModule = "M00";
+const hintSequence = ["C03", "C04", "C05", "C06"];
+function tileText(id) {
+  if (id === "M02_07") return "Il biglietto non è valido.";
+  return clips[id].text;
+}
+
+const $ = id => document.getElementById(id);
+let sound = false;
+let reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let single = false;
+let currentClip;
+let voice;
+let audioToken = 0;
+let dialogueStatus = "";
+let state;
+const records = [];
+
+function randomOrder(chain) {
+  const pool = [...chain];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  if (pool.every((id, i) => id === chain[i])) pool.push(pool.shift());
+  return pool;
+}
+
+function openModule(id, level = "guided", focus = true) {
+  stopAudio();
+  feedback("");
+  const module = modules[id];
+  state = { id, level, step: 0, clip: level === "guided" ? module.stages[0].clip : id === "M03" ? "M03_09" : "C02",
+    answers: {}, objects: ["Sedia", "Tavolo", "Pianta"], open: {}, done: false, slots: Array(4).fill(null),
+    pool: module.chain ? randomOrder(module.chain) : [], selected: null, undo: [], help: 0, attempts: 0,
+    result: "not_observed", checked: false, principle: false, model: false, explanation: false,
+    secondBranch: false, ballAtB: false };
+  $("observation").value = "not_observed";
+  render();
+  if (focus) $("question").focus();
+}
+
+function node(tag, copy, className) {
+  const el = document.createElement(tag);
+  if (copy) el.textContent = copy;
+  if (className) el.className = className;
+  return el;
+}
+
+function button(parent, label, action, settings = {}) {
+  const control = node("button", label, settings.primary ? "primary" : "");
+  control.type = "button";
+  if (settings.disabled) control.disabled = true;
+  if (settings.pressed !== undefined) control.setAttribute("aria-pressed", String(settings.pressed));
+  if (settings.current) control.setAttribute("aria-current", "step");
+  if (settings.key) control.dataset.key = settings.key;
+  control.addEventListener("click", action);
+  parent.append(control);
+  return control;
+}
+
+function redraw(key) {
+  const previous = key || document.activeElement?.dataset.key;
+  render();
+  if (previous) [...document.querySelectorAll("[data-key]")].find(el => el.dataset.key === previous)?.focus({ preventScroll: true });
+}
+
+function say(id) {
+  stopAudio();
+  state.clip = id;
+}
+
+function stopAudio() {
+  audioToken++;
+  voice?.pause();
+  voice = undefined;
+  dialogueStatus = "";
+  document.querySelectorAll(".speaking").forEach(el => el.classList.remove("speaking"));
+}
+
+function syncPlayer() {
+  $("player").hidden = !approved[currentClip];
+  $("sound").textContent = sound ? "Suono attivo" : "Suono disattivo";
+  $("sound").setAttribute("aria-pressed", String(sound));
+  $("listen").disabled = !sound || !approved[currentClip];
+  $("repeat").disabled = $("listen").disabled;
+  $("pause").disabled = !voice || voice.paused;
+  $("listen").textContent = voice?.paused && voice.currentTime > 0 && !voice.ended ? "Riprendi audio" : "Ascolta";
+  $("audio-status").textContent = dialogueStatus;
+  $("audio-status").hidden = !dialogueStatus;
+}
+
+function illuminate() {
+  if (currentClip === "C01") {
+    $("p1").classList.add("speaking");
+    $("p2").classList.add("speaking");
+  }
+  document.querySelector(`[data-line="${currentClip}"]`)?.classList.add("speaking");
+}
+
+async function play(repeat = false) {
+  if (!sound || !approved[currentClip]) return;
+  if (repeat) stopAudio();
+  if (!voice) {
+    const token = ++audioToken;
+    voice = new Audio(approved[currentClip].file);
+    voice.addEventListener("ended", () => {
+      if (token !== audioToken) return;
+      dialogueStatus = "Ascolto terminato.";
+      document.querySelectorAll(".speaking").forEach(el => el.classList.remove("speaking"));
+      syncPlayer();
+    });
+  }
+  const token = audioToken;
+  try {
+    await voice.play();
+    if (token !== audioToken) return;
+    dialogueStatus = "In riproduzione.";
+    illuminate();
+  } catch {
+    if (token !== audioToken) return;
+    stopAudio();
+    dialogueStatus = "Audio non disponibile. Puoi leggere e continuare.";
+  }
+  syncPlayer();
+}
+
+function renderDialogue() {
+  const id = state.clip;
+  if (currentClip !== id) stopAudio();
+  currentClip = id;
+  $("speaker").textContent = roles[clips[id].role];
+  if ($("transcript").textContent !== clips[id].text) $("transcript").textContent = clips[id].text;
+  $("turn").textContent = state.level === "guided" ? `Passaggio ${state.step + 1}/${modules[state.id].stages.length}` : levels[state.level];
+  if (voice && !voice.paused) illuminate();
+  syncPlayer();
+}
+
+function renderRoom(parent) {
+  const room = node("div", "", "room");
+  room.setAttribute("aria-label", "Stanza con pareti e pavimento");
+  if (!state.objects.length) room.append(node("p", "Stanza senza mobili", "empty-room"));
+  parent.append(room);
+  if (state.step !== 0 || state.done || state.answers[0]?.skipped) return;
+  for (const object of state.objects) {
+    const control = button(room, "Togli " + object.toLowerCase(), () => {
+      state.objects = state.objects.filter(value => value !== object);
+      if (state.objects.length) redraw("room-" + state.objects[0]);
+      else advance();
+    }, { key: "room-" + object });
+    const img = node("img");
+    img.src = "assets/img/" + object.toLowerCase() + ".png";
+    img.alt = "";
+    control.prepend(img);
+  }
+  button(parent, "Togli tutti", () => { state.objects = []; advance(); }, { key: "room-all" });
+}
+
+function renderScene(parent, stage) {
+  parent.replaceChildren();
+  if (state.done || state.level !== "guided") return;
+  if (state.id === "M00" && state.step === 0) {
+    const map = node("figure", "", "elea");
+    map.innerHTML = '<svg viewBox="0 0 390 176" role="img" aria-label="Carta schematica. Elea, segnata con un punto, è nel sud della penisola italiana, sul mar Tirreno."><rect width="390" height="176" rx="14" fill="#eff6f8"/><path d="M0 0H142L156 21L147 43L160 65L179 79L191 100L214 107L229 130L247 137L254 149L248 155L230 142L231 158L214 169L203 157L215 143L197 126L175 118L158 98L140 85L127 61L102 52L80 58L70 43H0Z M302 0H390V93L371 82L350 89L327 69L310 63L299 43L290 29Z M155 161L191 157L211 166L187 176H154Z" fill="#dbe5d3" stroke="#75896f" stroke-width="1"/><circle cx="181" cy="111" r="5" fill="#984735"/><path d="M175 114L141 133" fill="none" stroke="#984735" stroke-width="2"/><text x="104" y="146" fill="#70382c" font-size="16" font-family="Arial" font-weight="700">Elea</text><text x="76" y="38" fill="#3c5440" font-size="14" font-family="Arial">Italia</text></svg><figcaption>Costa tirrenica dell’Italia meridionale. Carta schematica.</figcaption>';
+    parent.append(map);
+    return;
+  }
+  if (state.id === "M01" && state.step < 3) return renderRoom(parent);
+  if (state.id === "M02" && state.step === 0) {
+    const img = node("img", "", "ticket-photo");
+    img.src = "assets/img/biglietto.png";
+    img.alt = "Un biglietto di carta senza timbro";
+    parent.append(img);
+    return;
+  }
+  if (state.id === "M11" && state.step <= 1) {
+    const field = node("div", "", "positions");
+    const ball = node("img");
+    ball.src = "assets/img/pallone.png";
+    ball.alt = state.ballAtB ? "Pallone nel punto B" : "Pallone nel punto A";
+    for (const letter of ["A", "B"]) {
+      const position = node("div", "", "position");
+      position.append(node("strong", letter));
+      if ((letter === "B") === state.ballAtB) position.append(ball);
+      field.append(position);
+    }
+    parent.append(field);
+    if (state.step === 0) button(parent, "Sposta in B", () => { state.ballAtB = true; advance(); }, { key: "move-ball" });
+    return;
+  }
+  if (state.id !== "M03" || ![2, 3, 4].includes(stage.reveal)) return;
+  const diagram = node("div", "", "inference");
+  const shown = stage.reveal;
+  if (shown === 3) {
+    const claim = node("div", "L’Essere dovrebbe derivare dal nulla.", "branch");
+    const relation = node("p", "Entra in conflitto con", "connector");
+    const principle = node("div", "Il non Essere non è e non può essere.", "branch principle-quote");
+    const label = node("strong", "Contraddizione", "contradiction");
+    label.dataset.line = stage.clip;
+    diagram.append(claim, relation, principle, label);
+    parent.append(diagram);
+    return;
+  }
+  diagram.append(node("p", "Da dove nascerebbe l’Essere?", "root-question"));
+  const branches = node("div", "", "branches fork");
+  const options = [["Dall’Essere", "L’Essere esiste già."], ["Dal non Essere", shown === 4 ? "Il non Essere non è." : "Dovrebbe derivare dal nulla."]];
+  for (const [i, [label, consequence]] of options.entries()) {
+    if (i === 1 && shown === 2 && !state.secondBranch) break;
+    const branch = node("div", "", "branch");
+    branch.append(node("strong", label), node("span", consequence));
+    if (shown === 4) branch.append(node("span", i ? "Contraddizione" : "Non è una nascita.", "branch-result"));
+    branches.append(branch);
+  }
+  diagram.append(branches);
+  if (shown === 2 && !state.secondBranch) button(diagram, "Mostra l’altro ramo", () => { state.secondBranch = true; redraw("next"); }, { key: "other-branch" });
+  if (shown === 4) diagram.append(node("strong", "L’Essere non può essere nato.", "conclusion"));
+  diagram.dataset.line = stage.clip;
+  parent.append(diagram);
+}
+
+function stash() {
+  state.undo.push({ slots: [...state.slots], selected: state.selected });
+}
+
+function place(id, target) {
+  const module = modules[state.id];
+  if (state.level !== "rebuild" || !module.chain.includes(id) || state.model || state.done || state.slots[target] === id) return;
+  stash();
+  const from = state.slots.indexOf(id);
+  if (from >= 0) state.slots[from] = state.slots[target];
+  state.slots[target] = id;
+  state.selected = null;
+  state.checked = state.principle = state.explanation = false;
+  state.result = "not_observed";
+  feedback("Tessera spostata.");
+  redraw("tile-in-" + target);
+}
+
+function remove(target) {
+  stash();
+  state.slots[target] = null;
+  state.selected = null;
+  state.checked = state.principle = state.explanation = false;
+  state.result = "not_observed";
+  feedback("Tessera rimessa nella riserva.");
+  redraw("slot-" + target);
+}
+
+function enableDrag(el, id) {
+  el.draggable = true;
+  el.addEventListener("dragstart", event => {
+    event.dataTransfer.setData("text/plain", id);
+    event.dataTransfer.effectAllowed = "move";
+  });
+}
+
+function renderChain(parent, shown) {
+  const module = modules[state.id];
+  parent.replaceChildren();
+  if (!module.chain) return;
+  if (state.level === "guided") {
+    const stage = module.stages[state.step];
+    if (!stage.reveal || (state.id === "M03" && stage.reveal > 1) || state.done) return;
+    const row = node("div", "", "logic-highlight logic-" + stage.reveal);
+    row.dataset.line = stage.clip;
+    row.append(node("strong", logic[stage.reveal - 1][0]), node("span", logic[stage.reveal - 1][1]));
+    parent.append(row);
+    return;
+  }
+  const chain = node("ol", "", "chain");
+  chain.setAttribute("aria-label", "Passaggi del ragionamento");
+  parent.append(chain);
+  const rebuild = state.level === "rebuild" && !state.model;
+  logic.forEach(([label, role], i) => {
+    const step = node("li", "", "step");
+    const title = node("div", label, "step-label");
+    title.append(node("small", role));
+    const body = node("div", "", "step-body");
+    step.append(title, body);
+    chain.append(step);
+    if (i < shown) {
+      const id = module.chain[i];
+      step.dataset.line = id;
+      body.append(node("p", tileText(id)));
+      if (id === state.clip) step.classList.add("revealed");
+      if (state.id === "M03" && i === 2) body.append(node("p", "Principio richiamato: principio 2.", "fine"));
+    } else if (rebuild) {
+      const id = state.slots[i];
+      if (id) {
+        const selected = button(body, tileText(id), () => { state.selected = state.selected === id ? null : id; redraw(); }, { pressed: state.selected === id, key: "tile-in-" + i, disabled: state.done });
+        if (!state.done) enableDrag(selected, id);
+        const erase = button(body, "Rimuovi", () => remove(i), { key: "remove-" + i, disabled: state.done });
+        erase.setAttribute("aria-label", "Rimuovi da " + role.toLowerCase());
+      }
+      if (!id || (state.selected && state.selected !== id)) {
+        const target = button(body, "Sposta qui", () => {
+          if (state.selected) place(state.selected, i);
+          else feedback("Seleziona prima una tessera dalla riserva.");
+        }, { key: "slot-" + i, disabled: state.done });
+        target.setAttribute("aria-label", "Sposta qui: " + role.toLowerCase());
+      }
+      if (!state.done) {
+        step.addEventListener("dragover", event => event.preventDefault());
+        step.addEventListener("drop", event => { event.preventDefault(); place(event.dataTransfer.getData("text/plain"), i); });
+      }
+    } else if (state.level === "reason") {
+      const input = node("textarea");
+      input.setAttribute("aria-label", role + " (facoltativo)");
+      input.placeholder = "Scrivi se preferisci";
+      input.value = state.open[i] || "";
+      input.addEventListener("input", () => { state.open[i] = input.value; });
+      body.append(input);
+    } else {
+      step.classList.add("pending");
+      body.append(node("p", "Da scoprire", "muted"));
+    }
+  });
+  if (!rebuild) return;
+  const reserve = node("section", "", "reserve");
+  reserve.append(node("h3", "Riserva delle tessere"));
+  const unused = state.pool.filter(id => !state.slots.includes(id));
+  if (!unused.length) reserve.append(node("p", "Tutte le tessere sono sul banco.", "fine"));
+  const list = node("div", "", "reserve-list");
+  reserve.append(list);
+  for (const id of (single ? unused.slice(0, 1) : unused)) {
+    const tile = button(list, tileText(id), () => {
+      state.selected = state.selected === id ? null : id;
+      redraw();
+    }, { pressed: state.selected === id, key: "tile-" + id, disabled: state.done });
+    tile.classList.add("tile");
+    if (!state.done) enableDrag(tile, id);
+  }
+  if (single && unused.length > 1) button(list, "Altra tessera", () => {
+    const first = state.pool.indexOf(unused[0]);
+    state.pool.push(...state.pool.splice(first, 1));
+    state.selected = null;
+    redraw();
+  }, { key: "rotate" });
+  parent.append(reserve);
+}
+
+function feedback(message) { $("feedback").textContent = message || ""; }
+function guidedShown() {
+  const stages = modules[state.id].stages;
+  return Math.max(0, ...stages.slice(0, state.step + 1).map(stage => stage.reveal || 0));
+}
+
+function choice(parent, stage, answer, prefix) {
+  const choices = node("div", "", "choices");
+  stage.choices.forEach((text, i) => button(choices, text, () => answer(i), { key: prefix + i }));
+  parent.append(choices);
+}
+
+function renderGuided(stage, answer, parent, actions) {
+  if (!stage.type) return;
+  parent.hidden = false;
+  if (stage.type === "move") return;
+  if (stage.type === "room") {
+    parent.hidden = true;
+  } else if (stage.type === "choice") {
+    if (!answer?.resolved) choice(parent, stage, i => {
+      state.attempts++;
+      const correct = i === stage.correct;
+      if (!correct) state.help = Math.max(1, state.help);
+      state.answers[state.step] = { resolved: correct, attempted: true, objective: correct ? "corretta" : "da_rivedere" };
+      feedback(correct ? "Puoi continuare." : stage.hint);
+      redraw();
+      if (correct) $("navigation").querySelector("button.primary")?.focus({ preventScroll: true });
+    }, "answer-");
+  } else if (!answer?.resolved) {
+    parent.append(node("p", stage.prompt || (stage.type === "predict" ? "Formula una prima risposta. Puoi dirla a voce oppure annotarla." : "Spiega il collegamento a voce. Puoi anche annotare la tua risposta.")));
+    const input = node("textarea");
+    input.setAttribute("aria-label", "Nota facoltativa");
+    input.value = state.open["step" + state.step] || "";
+    input.addEventListener("input", () => { state.open["step" + state.step] = input.value; });
+    parent.append(input);
+    button(parent, stage.type === "predict" ? "Ho formulato un’ipotesi" : "Ho spiegato", () => {
+      state.answers[state.step] = { resolved: true, attempted: true };
+      if (stage.type === "oral") state.explanation = true;
+      feedback("Puoi continuare.");
+      redraw();
+      $("navigation").querySelector("button.primary")?.focus({ preventScroll: true });
+    }, { key: "answered" });
+  }
+  if (!answer?.resolved) button(actions, "Passa", () => {
+    state.answers[state.step] = { resolved: false, skipped: true };
+    stopAudio();
+    feedback("Puoi riprendere la domanda o scegliere come continuare.");
+    redraw("resume");
+  }, { key: "pass" });
+}
+
+function activeRecord() {
+  const choices = Object.entries(state.answers).filter(([, answer]) => answer.objective)
+    .map(([index, answer]) => ({ battuta: modules[state.id].stages[index].clip, esito: answer.objective }));
+  return { modulo: state.id, livello: levels[state.level], tipo_compito: state.level === "rebuild" ? "tessere" : state.level === "reason" ? "spiegazione" : "dialogo",
+    esito_oggettivo: state.result, aiuto_massimo: "H" + state.help, tentativi: state.attempts,
+    prove_guidate: choices, modello_mostrato: state.help === 3, verbalizzazione_dichiarata: state.explanation, osservazione_docente: $("observation").value };
+}
+
+function finish() {
+  stopAudio();
+  state.done = true;
+  say("C12");
+  records.push(activeRecord());
+  feedback("Attività terminata.");
+  redraw();
+  $("navigation").querySelector("button.primary")?.focus({ preventScroll: true });
+}
+
+function advance() {
+  const stages = modules[state.id].stages;
+  if (state.step >= stages.length - 1) return finish();
+  state.step++;
+  say(stages[state.step].clip);
+  feedback("");
+  redraw();
+  const control = $("response").hidden ? $("navigation").querySelector("button.primary") : $("response").querySelector("button,textarea");
+  control?.focus({ preventScroll: true });
+}
+
+function checkChain() {
+  const chain = modules[state.id].chain;
+  if (state.slots.includes(null)) return feedback("Colloca tutte e quattro le tessere, poi controlla.");
+  state.attempts++;
+  const mismatch = chain.findIndex((id, i) => id !== state.slots[i]);
+  state.checked = mismatch === -1;
+  state.result = state.checked ? "ordine_coerente" : "ordine_da_rivedere";
+  say(state.checked ? (state.id === "M03" ? "M03_06" : "C07") : "C08");
+  feedback(state.checked ? "L’ordine è coerente. Ora spiega il collegamento." : "Rivedi il passaggio «" + logic[mismatch][1] + "».");
+  redraw();
+}
+
+function help() {
+  state.help = Math.min(2, state.help + 1);
+  const chain = modules[state.id].chain;
+  const index = chain.findIndex((id, i) => id !== state.slots[i]);
+  const step = index < 0 ? 2 : index;
+  const cues = ["Cerca la frase che inizia con «Supponiamo».", "Chiediti che cosa seguirebbe se l’ipotesi fosse vera.", "Cerca la frase che richiama il principio o la regola.", "Cerca la conclusione che rifiuta l’ipotesi."];
+  say(state.help === 1 ? hintSequence[step] : state.id === "M03" ? "C05" : "C09");
+  feedback(state.help === 1 ? "Quale frase svolge il ruolo di " + logic[step][1].toLowerCase() + "?" : cues[step]);
+  redraw("hint");
+}
+
+function model() {
+  state.help = 3;
+  state.model = true;
+  say("C10");
+  feedback("Modello mostrato su richiesta.");
+  redraw();
+  $("response").querySelector("button")?.focus({ preventScroll: true });
+}
+
+function renderPractice(parent, actions) {
+  parent.hidden = false;
+  const module = modules[state.id];
+  if (state.model) {
+    parent.append(node("h2", "Il modello"));
+    parent.append(node("p", "Scegli un passaggio per leggere o ascoltare la spiegazione."));
+    const group = node("div", "", "choices");
+    module.chain.forEach((id, i) => button(group, logic[i][1], () => { say(id); redraw(); }, { key: "model-" + i }));
+    parent.append(group);
+    button(actions, "Riprendi il tentativo", () => { state.model = false; say(state.id === "M03" ? "M03_09" : "C02"); feedback(""); redraw(); }, { key: "retry" });
+    return;
+  }
+  if (state.level === "rebuild" && !state.checked) {
+    parent.append(node("h2", "Ricostruisci la catena"));
+    parent.append(node("p", "Seleziona una tessera e poi «Sposta qui». Puoi anche trascinarla."));
+    button(actions, "Controlla", checkChain, { key: "check", primary: true });
+    button(actions, "Annulla", () => {
+      const previous = state.undo.pop();
+      if (!previous) return;
+      Object.assign(state, previous);
+      state.checked = state.principle = false;
+      state.result = "not_observed";
+      feedback("Ultimo spostamento annullato.");
+      redraw("check");
+    }, { key: "undo", disabled: !state.undo.length });
+  } else if (state.level === "rebuild" && state.id === "M03" && !state.principle) {
+    parent.append(node("h2", "Quale principio esclude la nascita dal nulla?"));
+    const stage = module.stages.find(value => value.clip === "M03_06");
+    choice(parent, stage, i => {
+      state.attempts++;
+      state.principle = i === stage.correct;
+      if (state.principle) { state.result = "ordine_e_principio_coerenti"; say("C13"); }
+      feedback(state.principle ? "Il ragionamento richiama il principio 2." : stage.hint);
+      redraw();
+      if (state.principle) parent.querySelector("button")?.focus({ preventScroll: true });
+    }, "principle-");
+  } else {
+    parent.append(node("h2", state.level === "reason" && state.id === "M02" ? "Un pass senza codice" : "Spiega il perché"));
+    parent.append(node("p", state.level === "reason" && state.id === "M02"
+      ? "Tutti i pass autorizzati hanno un codice. Questo pass non lo ha. Che cosa concludi e perché?"
+      : state.level === "reason"
+        ? "Collega i passaggi usando «se», «ma» e «quindi». Spiega a voce o usa gli spazi sopra."
+        : "Spiega a voce quale principio entra in gioco e perché. Usa «se», «ma» e «quindi»."));
+    button(parent, "Ho spiegato", () => { state.explanation = true; finish(); }, { key: "oral-finished", primary: true });
+  }
+  if (state.level === "rebuild") button(actions, "Indizio", help, { key: "hint" });
+  button(actions, "Mostra modello", model, { key: "model" });
+  button(actions, "Passa", finish, { key: "practice-pass" });
+}
+
+function render() {
+  const module = modules[state.id];
+  const stage = module.stages[state.step];
+  const nav = $("modules"), levelNav = $("levels"), response = $("response"), actions = $("actions"), navigation = $("navigation");
+  for (const el of [nav, levelNav, response, actions, navigation]) el.replaceChildren();
+  for (const [id, info] of Object.entries(modules)) button(nav, info.nav, () => { $("menu").open = false; openModule(id); }, { current: id === state.id, key: id });
+  $("part").textContent = state.level === "guided"
+    ? `${module.nav} · ${state.step + 1} di ${module.stages.length}`
+    : `${module.nav} · ${levels[state.level]}`;
+  $("question").textContent = state.level === "guided" && !state.done ? stage.title || module.question : module.question;
+  $("intro-text").hidden = true;
+  levelNav.hidden = !module.chain;
+  if (module.chain && (state.step === 0 || state.level !== "guided")) for (const [id, label] of Object.entries(levels)) button(levelNav, label, () => openModule(state.id, id), { pressed: id === state.level, key: id });
+  const shown = state.model ? 4 : state.level === "guided" ? guidedShown() : 0;
+  $("p2").classList.toggle("linked", state.id === "M03" && (shown >= 3 || state.principle));
+  renderScene($("activity"), stage);
+  renderChain($("board"), shown);
+  $("activity").hidden = !$("activity").hasChildNodes();
+  $("board").hidden = !$("board").hasChildNodes();
+  response.hidden = true;
+  if (state.done) {
+    response.hidden = false;
+    response.append(node("h2", "Com’è andata?"));
+    response.append(node("p", state.explanation ? "Hai terminato la spiegazione. Puoi rivedere il tuo ragionamento con il docente." : "Puoi riprendere l’attività quando vuoi."));
+    for (const label of ["Mi è chiaro", "Voglio riprovare", "Ne parlo col docente"]) {
+      button(response, label, () => { state.self = label; redraw(); }, { pressed: state.self === label, key: label });
+    }
+    button(navigation, "Ricomincia", () => openModule(state.id, state.level), { key: "restart" });
+    const next = { M00: "M01", M01: "M02", M02: "M03", challenge: "M11" }[state.id];
+    if (next) button(navigation, "Prosegui · " + modules[next].nav, () => openModule(next), { primary: true });
+    if (state.id === "M03") {
+      if (state.level !== "reason") button(navigation, state.level === "guided" ? "Ricostruisci la catena" : "Prova in autonomia", () => openModule("M03", state.level === "guided" ? "rebuild" : "reason"), { primary: true });
+      button(navigation, "Scopri la contraddizione", () => openModule("challenge"), { primary: state.level === "reason" });
+    }
+  } else if (state.level !== "guided") {
+    renderPractice(response, actions);
+  } else {
+    const answer = state.answers[state.step];
+    if (answer?.skipped && !answer.resolved) {
+      response.hidden = false;
+      response.append(node("h2", "Domanda in pausa"));
+      button(response, "Riprendi", () => { delete state.answers[state.step]; say(stage.clip); feedback(""); redraw(); (response.querySelector("button,textarea") || $("activity").querySelector("button:enabled"))?.focus(); }, { key: "resume" });
+      button(response, "Mostra il modello", () => {
+        state.help = 3;
+        if (stage.model) { state.answers[state.step] = { resolved: true, model: true }; feedback(stage.model); redraw(); }
+        else {
+          if (stage.type === "room") state.objects = [];
+          if (stage.type === "move") state.ballAtB = true;
+          advance();
+        }
+      }, { key: "guided-model" });
+      button(response, "Termina qui", finish, { key: "end-now" });
+    } else {
+      renderGuided(stage, answer, response, actions);
+      const waiting = (stage.type && !answer?.resolved) || (stage.clip === "M03_04" && !state.secondBranch);
+      button(navigation, state.step === module.stages.length - 1 ? "Concludi" : "Avanti", advance, { primary: true, disabled: Boolean(waiting), key: "next" });
+    }
+    if (state.step > 0) button(navigation, "Indietro", () => {
+      state.step--;
+      say(module.stages[state.step].clip);
+      feedback("");
+      redraw();
+    }, { key: "back" });
+  }
+  renderDialogue();
+}
+
+$("sound").addEventListener("click", () => { sound = !sound; if (!sound) stopAudio(); syncPlayer(); });
+$("listen").addEventListener("click", () => play());
+$("repeat").addEventListener("click", () => play(true));
+$("pause").addEventListener("click", () => {
+  voice?.pause();
+  document.querySelectorAll(".speaking").forEach(el => el.classList.remove("speaking"));
+  dialogueStatus = "In pausa.";
+  syncPlayer();
+});
+function motionPreference() {
+  document.documentElement.classList.toggle("reduced", reduced);
+  $("motion").setAttribute("aria-pressed", String(reduced));
+}
+$("motion").addEventListener("click", () => { reduced = !reduced; motionPreference(); });
+$("principles-link").addEventListener("click", () => {
+  $("principles").showModal();
+});
+$("home").addEventListener("click", () => openModule(firstModule));
+$("focus-mode").addEventListener("change", event => { single = event.target.checked; state.selected = null; redraw(); });
+$("reset").addEventListener("click", () => { feedback(""); openModule(state.id, state.level); });
+$("export").addEventListener("click", () => {
+  const recordsToSave = state.done ? [...records.slice(0, -1), activeRecord()] : [...records, activeRecord()];
+  const url = URL.createObjectURL(new Blob([JSON.stringify(recordsToSave, null, 2)], { type: "application/json" }));
+  const link = node("a");
+  link.href = url;
+  link.download = "parmenide-resoconto.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+motionPreference();
+openModule(firstModule, "guided", false);
+</script>
+</body>
+</html>
