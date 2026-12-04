@@ -37,7 +37,7 @@ const DraggableSolver: React.FC<DraggableSolverProps> = ({
   
   const initializedRef = useRef<string | null>(null);
 
-  const kOptions = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 10];
+  const kOptions = [...new Set([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 10, ...sideA.concat(sideB).flatMap(m => m && m.hasX && Number.isSafeInteger(m.coeff) && m.coeff !== 0 ? [m.coeff, -m.coeff] : [])])].sort((a,b) => a-b);
 
   useEffect(() => {
     const initStateKey = JSON.stringify({ initialEquation, initialSideA, initialSideB, initialOperator });
@@ -94,8 +94,11 @@ const DraggableSolver: React.FC<DraggableSolverProps> = ({
     const activeA = a.filter(m => m && m.coeff !== 0);
     const activeB = b.filter(m => m && m.coeff !== 0);
     
-    const xOnLeft = activeA.length === 1 && activeA[0].hasX && activeA[0].coeff === 1 && activeA[0].den === 1 && activeB.length === 1 && !activeB[0].hasX;
-    const xOnRight = activeB.length === 1 && activeB[0].hasX && activeB[0].coeff === 1 && activeB[0].den === 1 && activeA.length === 1 && !activeA[0].hasX;
+    // Zero is a valid isolated value, but an uninitialized side is not.
+    if (!a.length || !b.length) return false;
+    const isConstant = (terms: Monomial[]) => terms.length === 0 || (terms.length === 1 && !terms[0].hasX);
+    const xOnLeft = activeA.length === 1 && activeA[0].hasX && activeA[0].coeff === 1 && activeA[0].den === 1 && isConstant(activeB);
+    const xOnRight = activeB.length === 1 && activeB[0].hasX && activeB[0].coeff === 1 && activeB[0].den === 1 && isConstant(activeA);
     
     return xOnLeft || xOnRight;
   }, []);
@@ -384,12 +387,12 @@ const DraggableSolver: React.FC<DraggableSolverProps> = ({
                   if (operator === ">") newOp = "<"; else if (operator === "<") newOp = ">";
                   else if (operator === "≥") newOp = "≤"; else if (operator === "≤") newOp = "≥";
                 }
-                const transform = (list: Monomial[]) => list.map(m => (!m ? m : (showKInput === 'mul' ? { ...m, coeff: m.coeff * k } : { ...m, den: m.den * k })));
+                const transform = (list: Monomial[]) => list.map(m => (!m ? m : (showKInput === 'mul' ? { ...m, coeff: m.coeff * k } : { ...m, coeff: m.coeff * Math.sign(k), den: m.den * Math.abs(k) })));
                 const na = transform(sideA), nb = transform(sideB);
                 setSideA(na); setSideB(nb); setOperator(newOp);
                 const nextIsSimplified = showKInput === 'mul' ? isSimplified : false;
                 if (showKInput === 'div') setIsSimplified(false);
-                onStepComplete(getEquationLatex(na, nb, newOp), `Operazione di ${showKInput === 'mul' ? 'moltiplicazione' : 'divisione'} per ${k}${k < 0 ? '. Il verso cambia!' : ''}`, generateNextGuidance(na, nb, nextIsSimplified));
+                onStepComplete(getEquationLatex(na, nb, newOp), `Operazione di ${showKInput === 'mul' ? 'moltiplicazione' : 'divisione'} per ${k}${k < 0 && operator !== '=' ? '. Il verso cambia!' : ''}`, generateNextGuidance(na, nb, nextIsSimplified));
                 setShowKInput(null);
               }} className="px-12 py-5 bg-indigo-600 text-white rounded-2xl font-black text-xl hover:bg-indigo-500 transition-all shadow-lg active:scale-95 flex items-center gap-3">
                 ESEGUI {showKInput === 'mul' ? '×' : '÷'} {kValue}

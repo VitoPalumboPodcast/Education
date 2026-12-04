@@ -12,6 +12,9 @@ const ProblemSelector: React.FC<ProblemSelectorProps> = ({ onSelect, currentType
     { id: ProblemType.QUADRATIC_EQUATION, label: 'Equazioni 2° grado', icon: 'x²' },
     { id: ProblemType.EQUATION, label: 'Equazioni', icon: '∑' },
     { id: ProblemType.INEQUALITY, label: 'Disequazioni', icon: '≶' },
+    { id: ProblemType.PARENTHESES_EQUATION, label: 'Equazioni con parentesi', icon: '(=)' },
+    { id: ProblemType.PARENTHESES_INEQUALITY, label: 'Disequazioni con parentesi', icon: '(≶)' },
+    { id: ProblemType.INEQUALITY_NUMBER_LINE, label: 'Soluzioni sulla retta reale', icon: '↔' },
     { id: ProblemType.FRACTIONAL_INEQUALITY, label: 'Diseq. Fratte (Visual)', icon: '👁️' },
     { id: ProblemType.FRACTIONAL_INEQUALITY_CLASSIC, label: 'Diseq. Fratte (Classic)', icon: '📝' },
     { id: ProblemType.FRACTIONAL_EQUATION, label: 'Eq. Fratte', icon: 'f(x)=0' },
@@ -38,7 +41,7 @@ const ProblemSelector: React.FC<ProblemSelectorProps> = ({ onSelect, currentType
           }`}
         >
           <span className="text-lg">{t.icon}</span>
-          <span className="hidden sm:inline">{t.label}</span>
+          <span className="inline">{t.label}</span>
         </button>
       ))}
     </div>

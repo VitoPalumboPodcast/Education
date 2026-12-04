@@ -1,5 +1,6 @@
 
 import { ProblemType, MathProblem, Step, Difficulty, InequalitySolution, Monomial } from '../types';
+import { makeLinearProblem } from '../components/linearParentheses.js';
 
 /**
  * Calcola il massimo comun divisore
@@ -82,6 +83,10 @@ export const generateProblem = (type: ProblemType, difficulty: Difficulty = Diff
   const id = Math.random().toString(36).substr(2, 9);
   
   switch (type) {
+    case ProblemType.PARENTHESES_EQUATION:
+    case ProblemType.PARENTHESES_INEQUALITY:
+    case ProblemType.INEQUALITY_NUMBER_LINE:
+      return makeLinearProblem(type, difficulty);
     case ProblemType.QUADRATIC_EQUATION:
       return { id, type, difficulty, title: 'Equazioni di secondo grado', operator: '=', steps: [], finalResult: '', metadata: {} };
     case ProblemType.EQUATION: {

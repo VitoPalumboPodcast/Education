@@ -4,6 +4,7 @@ import { ProblemType, Difficulty, SolvingMode, MathProblem } from './types';
 import { generateProblem } from './services/mathService';
 import ProblemSelector from './components/ProblemSelector';
 import DraggableSolver from './components/DraggableSolver';
+import { createLinearExercise } from './components/linearParentheses.js';
 import LineExercise from './components/LineExercise';
 import SystemExercise from './components/SystemExercise';
 import InteractiveLine from './components/InteractiveLine';
@@ -22,6 +23,8 @@ import QuadraticExercise from './components/QuadraticExercise';
  * Main Application Component
  * Manages the state of the current math problem and coordinates the various exercise components.
  */
+const LinearParenthesesExercise = createLinearExercise(React, DraggableSolver);
+
 const App: React.FC = () => {
   const [problem, setProblem] = useState<MathProblem | null>(null);
   const [problemType, setProblemType] = useState<ProblemType>(ProblemType.QUADRATIC_EQUATION);
@@ -53,6 +56,10 @@ const App: React.FC = () => {
     switch (problem.type) {
       case ProblemType.QUADRATIC_EQUATION:
         return <QuadraticExercise key={problem.id} difficulty={difficulty} onComplete={onComplete} />;
+      case ProblemType.PARENTHESES_EQUATION:
+      case ProblemType.PARENTHESES_INEQUALITY:
+      case ProblemType.INEQUALITY_NUMBER_LINE:
+        return <LinearParenthesesExercise key={problem.id} problem={problem} onComplete={onComplete} setVoiceMessage={setVoiceMessage} />;
       case ProblemType.EQUATION:
       case ProblemType.INEQUALITY:
         return (

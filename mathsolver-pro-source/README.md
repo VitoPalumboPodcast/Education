@@ -14,6 +14,6 @@ Le formule del capitolo usano il carattere matematico serif dell'app. Le frazion
 
 La versione pubblica usa la sintesi vocale del browser. Non richiede chiavi API.
 
+## Equazioni e disequazioni di primo grado con parentesi
 
-
-
+Tre nuove attività mantengono le precedenti: equazioni con parentesi, disequazioni con parentesi e soluzioni sulla retta reale. L'apertura delle parentesi richiede due prodotti per gruppo, con controllo dei segni; poi si passa al risolutore a trascinamento. Se la x si annulla, si verifica il confronto numerico (tutti i reali o nessuna soluzione). Nelle disequazioni si individua il confine, il verso e l'inclusione; infine si selezionano i valori della retta che soddisfano la soluzione. Sono previsti tre livelli e soluzioni anche frazionarie. Il modulo `components/linearParentheses.js` contiene la logica matematica e l'interfaccia riutilizzabile. Eseguire `npm run test:linear` per i controlli matematici automatici.
