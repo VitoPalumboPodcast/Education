@@ -1,8 +1,56 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Parmenide – Una domanda alla volta</title>
 <style>
-*{box-sizing:border-box}html{background:#fff;color:#202b35;font:100%/1.45 Arial,Verdana,sans-serif}body{margin:0}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #185b9b;outline-offset:4px}button:disabled{opacity:.3;cursor:default}main{max-width:950px;margin:auto;padding:clamp(16px,4vw,48px) 20px 10px;min-height:calc(100dvh - 105px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,3vw,30px)}h1{font-size:clamp(1.7rem,4.7vw,3rem);line-height:1.2;max-width:24ch;text-align:center;margin:0;text-wrap:balance}p{margin:0}.lead{font-size:clamp(1.15rem,2.7vw,1.65rem);max-width:36ch;text-align:center}.visual{width:min(100%,630px);display:grid;place-items:center;gap:12px}.single{width:min(55%,220px);height:clamp(100px,20vw,200px);object-fit:contain}.answers{display:grid;gap:12px;width:min(100%,690px)}.answers button{font-size:clamp(1.12rem,2.9vw,1.55rem);text-align:left;padding:14px 20px;border:1.5px solid #aebac5;border-radius:12px;background:white;min-height:54px}.answers button:hover{background:#eef4f8;border-color:#416580}.chain{width:min(100%,660px);display:grid;gap:7px}.step{border-left:5px solid #81909c;border-radius:8px;padding:10px 14px;background:#f4f5f6;font-size:clamp(1.05rem,2.5vw,1.4rem);line-height:1.35}.step b{display:block;font-size:.78em;margin-bottom:3px}.hyp{background:#fff4d5;border-color:#a47b10}.rule{background:#e8f2fa;border-color:#376c92}.conflict{background:#fcece8;border-color:#a54035}.conclusion{background:#eaf5ed;border-color:#47805a}.concept{background:#f1eafa;border-color:#79599b}.arrow{text-align:center;font-size:20px;line-height:1;color:#64727d}.feedback{max-width:37ch;text-align:center;font-size:clamp(1.2rem,2.9vw,1.8rem);line-height:1.4}.feedback strong{display:block;margin-bottom:10px}.ok{color:#245e35}.wrong{color:#963d32}.neutral{color:#234b6b}.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #edf0f2;display:flex;align-items:center;justify-content:center;gap:clamp(22px,6vw,65px);padding:12px 12px max(12px,env(safe-area-inset-bottom))}.nav button{display:grid;place-items:center;width:58px;height:58px;border:1px solid #bac5cd;border-radius:50%;background:#fff;color:#294a63}.nav button:hover:enabled{background:#edf4f9}.nav svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.motion{display:flex;gap:12px;align-items:center;width:100%;justify-content:center}.position{flex:1;max-width:220px;border-bottom:2px solid #b6c1ca;text-align:center;padding:5px 0;min-height:95px;display:grid;place-items:center}.position img{width:80px;height:80px;object-fit:contain}.position span{font-size:.9rem}.branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.branch .step{font-size:clamp(1rem,2.3vw,1.25rem)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}details{max-width:690px;margin:12px auto;padding:10px 20px;color:#41515d;font-size:.9rem}details summary{cursor:pointer}details label{display:block;margin:10px 0}details button{min-height:44px;background:white;border:1px solid #b2bec7;border-radius:8px;padding:8px}.audio-note{font-size:.95rem;text-align:center;color:#506372;max-width:45ch}@media(max-width:500px){main{justify-content:flex-start;padding-top:24px;min-height:calc(100dvh - 85px)}.nav button{height:50px;width:50px}.branch{gap:6px}.step{padding:9px 10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}[hidden]{display:none!important}
+*{box-sizing:border-box}html{background:#fff;color:#202b35;font:100%/1.45 Arial,Verdana,sans-serif}body{margin:0}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #185b9b;outline-offset:4px}button:disabled{opacity:.3;cursor:default}main{max-width:950px;margin:auto;padding:clamp(16px,4vw,48px) 20px 10px;min-height:calc(100dvh - 105px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,3vw,30px)}h1{font-size:clamp(1.7rem,4.7vw,3rem);line-height:1.2;max-width:24ch;text-align:center;margin:0;text-wrap:balance}p{margin:0}.lead{font-size:clamp(1.15rem,2.7vw,1.65rem);max-width:36ch;text-align:center}.visual{width:min(100%,630px);display:grid;place-items:center;gap:12px}.single{width:min(55%,220px);height:clamp(100px,20vw,200px);object-fit:contain}.answers{display:grid;gap:12px;width:min(100%,690px)}.answers button{font-size:clamp(1.12rem,2.9vw,1.55rem);text-align:left;padding:14px 20px;border:1.5px solid #aebac5;border-radius:12px;background:white;min-height:54px}.answers button:hover{background:#eef4f8;border-color:#416580}.chain{width:min(100%,660px);display:grid;gap:7px}.step{border-left:5px solid #81909c;border-radius:8px;padding:10px 14px;background:#f4f5f6;font-size:clamp(1.05rem,2.5vw,1.4rem);line-height:1.35}.step b{display:block;font-size:.78em;margin-bottom:3px}.hyp{background:#fff4d5;border-color:#a47b10}.rule{background:#e8f2fa;border-color:#376c92}.conflict{background:#fcece8;border-color:#a54035}.conclusion{background:#eaf5ed;border-color:#47805a}.concept{background:#f1eafa;border-color:#79599b}.arrow{text-align:center;font-size:20px;line-height:1;color:#64727d}.feedback{max-width:37ch;text-align:center;font-size:clamp(1.2rem,2.9vw,1.8rem);line-height:1.4}.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #edf0f2;display:flex;align-items:center;justify-content:center;gap:clamp(22px,6vw,65px);padding:12px 12px max(12px,env(safe-area-inset-bottom))}.nav button{display:grid;place-items:center;width:58px;height:58px;border:1px solid #bac5cd;border-radius:50%;background:#fff;color:#294a63}.nav button:hover:enabled{background:#edf4f9}.nav svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.motion{display:flex;gap:12px;align-items:center;width:100%;justify-content:center}.position{flex:1;max-width:220px;border-bottom:2px solid #b6c1ca;text-align:center;padding:5px 0;min-height:95px;display:grid;place-items:center}.position img{width:80px;height:80px;object-fit:contain}.position span{font-size:.9rem}.branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.branch .step{font-size:clamp(1rem,2.3vw,1.25rem)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}details{max-width:690px;margin:12px auto;padding:10px 20px;color:#41515d;font-size:.9rem}details summary{cursor:pointer}details label{display:block;margin:10px 0}details button{min-height:44px;background:white;border:1px solid #b2bec7;border-radius:8px;padding:8px}.audio-note{font-size:.95rem;text-align:center;color:#506372;max-width:45ch}@media(max-width:500px){main{justify-content:flex-start;padding-top:24px;min-height:calc(100dvh - 85px)}.nav button{height:50px;width:50px}.branch{gap:6px}.step{padding:9px 10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}[hidden]{display:none!important}
 .square-recap{width:72px;height:72px}
+/* ATTRIBUTE_STYLES */
+.attribute-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  width: min(100%, 22rem);
+  min-height: 3.8rem;
+  margin: .25rem auto;
+  color: #234a56;
+  font-size: .9rem;
+  text-align: center;
+}
+.art-birth span, .art-end span, .art-now span {
+  padding: .4rem .6rem;
+  border-radius: .4rem;
+  border: 1px solid #9db8bd;
+}
+.art-birth span:last-child, .art-end span:last-child {
+  border-style: dashed;
+}
+.art-now span:nth-child(2) {
+  background: #d3ebe6;
+  font-weight: 750;
+}
+.art-end span:nth-child(2) {
+  border: 0;
+  padding-inline: 0;
+}
+.art-whole span, .art-gap span {
+  width: 43%;
+  height: 2rem;
+  background: #c3ded9;
+  border: 1px solid #58847d;
+  border-radius: .3rem;
+}
+.art-whole span { width: 86%; }
+.art-gap { gap: 1rem; }
+.art-colour span:first-child, .art-colour span:last-child, .art-limit span {
+  display: block;
+  width: 2.9rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.art-colour span:first-child { background: #bf571e; }
+.art-colour span:last-child { background: #365f8a; }
+.art-limit span { border: 3px solid #47717a; background: #edf4f4; }
+/* END_ATTRIBUTE_STYLES */
 .room {
   position: relative;
   isolation: isolate;
@@ -63,7 +111,7 @@
 </style></head><body>
 <main id="main" aria-labelledby="q"><h1 id="q" tabindex="-1"></h1><div id="visual" class="visual" hidden></div><div id="reply" class="answers" hidden></div><p id="status" class="audio-note" role="status" aria-live="polite" hidden></p></main>
 <nav class="nav" aria-label="Navigazione"><button id="back" title="Passaggio precedente" aria-label="Passaggio precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="audio" title="Ascolta o ripeti" aria-label="Ascolta o ripeti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id="next" title="Passaggio successivo" aria-label="Passaggio successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></nav>
-<details id="teacher" hidden><summary>Impostazioni del docente</summary><p>Nei dialoghi con voci <a href="https://elevenlabs.io/">ElevenLabs</a>, Sara è la guida, Umberto interpreta Parmenide e Lorenzo fa l’interlocutore. La sezione sugli attributi usa la voce italiana Paola di Piper.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
+<details id="teacher" hidden><summary>Impostazioni del docente</summary><p>Narrazione in italiano con la voce Nicola di <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
 <script>
 'use strict';
 /* Fotografie già presenti nella precedente versione; incorporate per funzionare offline. */
@@ -139,43 +187,32 @@ const origins=[
   step('','DALL’ESSERE','Ci sarebbe già qualcosa che esiste. L’Essere, quindi, ci sarebbe già.'),
   step('conflict','DAL NON ESSERE','Per Parmenide il nulla non può dare origine a qualcosa.')
 ];
+const attributes = /* ATTRIBUTE_DATA */ [{"id":"nascita","title":"Ingenerato","question":"Da dove nascerebbe l’Essere?","visual":"birth","choices":[["Da qualcosa che esiste già.","Seguiamo questa ipotesi. Ciò da cui nasce esisterebbe già, quindi l’Essere non avrebbe un inizio. L’altra possibilità sarebbe il nulla, da cui per Parmenide non può nascere niente. L’Essere è ingenerato."],["Dal nulla.","Seguiamo questa ipotesi. Per far nascere qualcosa, il nulla dovrebbe agire come se esistesse. Ma per Parmenide il nulla non può esistere. Se invece partiamo da qualcosa che esiste già, l’Essere è già presente. Per questo è ingenerato, cioè senza inizio."]]},{"id":"fine","title":"Imperituro","question":"Se l’Essere finisse, che cosa resterebbe?","visual":"end","choices":[["Resterebbe il nulla.","È quello che accadrebbe se finisse: al suo posto ci sarebbe il nulla. Ma per Parmenide il non Essere non esiste. L’Essere è imperituro, cioè non può smettere di esistere."],["Resterebbe ancora l’Essere.","Se restasse l’Essere, allora non sarebbe davvero finito. Per finire dovrebbe lasciare il posto al nulla. Per Parmenide il nulla non può esistere, quindi l’Essere è imperituro."]]},{"id":"presente","title":"Eterno presente","question":"Quale parola usa Parmenide per l’Essere?","visual":"now","choices":[["Era.","«Era» ci porta a un passato che non è più. Nel poema la parola decisiva è «è». L’Essere è tutto insieme, ora. Questo è il suo eterno presente."],["È.","«È» indica che l’Essere è tutto insieme, ora. «Era» lo collocherebbe in un passato che non è più e «sarà» in un futuro che non è ancora. Ecco perché si parla di eterno presente."]]},{"id":"pieno","title":"Pieno e indivisibile","question":"Che cosa separerebbe due parti dell’Essere?","visual":"gap","choices":[["Uno spazio vuoto.","Un vuoto potrebbe separare due parti. Ma quel vuoto sarebbe un punto in cui non c’è Essere. Per Parmenide il nulla non esiste. L’Essere è pieno, continuo e indivisibile: non si interrompe e non si spezza."],["Qualcosa che esiste.","Se ciò che sta in mezzo esiste, fa ancora parte dell’Essere e il tutto resta unito. Per interromperlo davvero servirebbe un vuoto. Parmenide lo esclude. Perciò l’Essere è pieno, continuo e indivisibile."]]},{"id":"unico","title":"Unico","question":"L’Essere forma un solo tutto?","visual":"whole","choices":[["Sì, è un tutto solo.","Ciò che esiste appartiene all’Essere. E fuori da esso non possiamo mettere il nulla come se fosse qualcosa. Per Parmenide l’Essere è uno, un tutto che resta unito."],["Potrebbero esserci due realtà separate.","Immaginiamo cosa starebbe tra loro. Se esiste, fa ancora parte dell’Essere. Se è il nulla, non può separarle. Così Parmenide arriva all’idea di un solo tutto."]]},{"id":"immobile","title":"Immobile","question":"Se l’Essere riempie tutto, dove può spostarsi?","visual":"ball","choices":[["Potrebbe andare in un posto vuoto.","Un posto vuoto funziona nell’esempio del pallone. Per l’Essere, però, quel posto sarebbe uno spazio in cui non c’è Essere. Nel ragionamento il nulla è escluso. Perciò l’Essere resta fermo, cioè immobile."],["Non avrebbe un posto vuoto in cui andare.","Se tutto è pieno di Essere, non resta uno spazio libero dove possa andare. Così possiamo capire perché il poema descrive l’Essere fermo entro i suoi limiti."]]},{"id":"immutabile","title":"Immutabile","question":"Se l’Essere cambiasse, resterebbe uguale a sé?","visual":"colour","choices":[["Resterebbe uguale.","Un oggetto può restare lo stesso anche se cambia colore. Eppure una sua caratteristica è diventata diversa. Parmenide esclude questa differenza per l’Essere: esso resta uguale a sé. Per questo è immutabile, o inalterabile."],["Avrebbe qualcosa di diverso.","Cambiare vuol dire diventare in qualche modo diversi da prima. Per Parmenide l’Essere rimane sempre uguale a sé, quindi è immutabile, o inalterabile."]]},{"id":"limite","title":"Finito e compiuto","question":"Che cosa significa che l’Essere ha un limite?","visual":"limit","choices":[["Ha un confine ed è completo.","Nel poema il limite esprime completezza. L’Essere è finito perché ha un limite ed è compiuto perché non gli manca nulla."],["Finirà e smetterà di esistere.","La parola «finito» può far pensare alla fine nel tempo. Qui indica un limite. L’Essere non si spegne: è compiuto, cioè completo in ogni direzione."]]},{"id":"sfera","title":"La sfera","question":"Che cosa mostra il paragone con la sfera?","visual":"sphere","choices":[["Che l’Essere è uguale da ogni parte.","I raggi dal centro alla superficie hanno la stessa lunghezza. Con questa immagine Parmenide mostra che l’Essere è uniforme e completo in ogni direzione."],["Che l’Essere rotola come il pallone.","Una sfera può far pensare a un pallone che rotola. Qui il confronto riguarda altro: le distanze dal centro alla superficie sono uguali. Parmenide usa questa immagine per spiegare che nell’Essere non c’è qualcosa in più da un lato e in meno dall’altro."]]}] /* END_ATTRIBUTE_DATA */;
 const questions=[
-{id:'q01',q:'Che cosa c’è in questa stanza?',view:'room',hint:'Osserva e nomina gli oggetti. Non è una verifica.'},
+{id:'q01',q:'Che cosa c’è in questa stanza?',view:'room',hint:'Osserva e nomina gli oggetti.'},
 {id:'q02',q:'Che cosa resta se togliamo tutti gli oggetti?',view:'remove',hint:'Tocca un oggetto per toglierlo. Poi osserva la stanza.'},
-{id:'q03',q:'Una stanza senza mobili è il nulla assoluto?',view:'empty',options:[['Sì','Una stanza senza mobili è vuota di oggetti, ma esistono ancora le pareti, l’aria e lo spazio.',false],['No','Esatto: ci sono ancora le pareti, l’aria e lo spazio.',true],['Non saprei','Considera le pareti e lo spazio: esistono ancora. Perciò la stanza non è il nulla assoluto.',null]]},
+{id:'q03',q:'Una stanza senza mobili è il nulla assoluto?',view:'empty',options:[['Sì','La stanza è vuota di mobili. Guardando meglio, però, trovi ancora le pareti, l’aria e lo spazio. Il nulla assoluto sarebbe l’assenza di tutto.'],['No','Le pareti, l’aria e lo spazio ci sono ancora. Per questo la stanza rimane qualcosa, anche senza mobili.'],['Non saprei','Partiamo da quello che vedi. Le pareti e lo spazio ci sono ancora. Perciò la stanza non è il nulla assoluto.']]},
 {id:'q04',q:'Che cos’è il nulla assoluto?',text:'È l’assenza di tutto. Nella stanza vuota, invece, ci sono ancora le pareti e lo spazio.'},
 {id:'q05',q:'Che cosa studia Parmenide?',text:'Nella stanza vuota c’è ancora qualcosa. Parmenide chiama «Essere» tutto ciò che esiste. Si chiede se l’Essere abbia avuto un inizio.'},
 {id:'q06',q:'Da quali idee parte Parmenide?',chain:[step('rule','L’ESSERE',P1),step('rule','IL NON ESSERE',P2)],text:'Qui «non Essere» significa che non esiste proprio nulla.'},
-{id:'q07a',q:'Quanti lati ha questa figura?',view:'square',options:[['Tre','Conta i lati: in alto, a destra, in basso e a sinistra. Sono quattro.',false],['Quattro','Esatto: la figura ha quattro lati.',true]]},
-{id:'q07',q:'Questa figura può essere un triangolo?',view:'square',chain:[step('rule','REGOLA','Un triangolo ha esattamente tre lati.')],options:[['Sì','Se fosse un triangolo, avrebbe tre lati. Ma ne ha quattro: l’ipotesi è in contraddizione con la regola.',false],['No','Esatto: se fosse un triangolo avrebbe tre lati, ma ne ha quattro.',true]]},
+{id:'q07a',q:'Quanti lati ha questa figura?',view:'square',options:[['Tre','Seguiamo il contorno fino a tornare al punto di partenza. C’è un lato in alto, uno a destra, uno in basso e uno a sinistra. Sono quattro.'],['Quattro','Li troviamo in alto, a destra, in basso e a sinistra. Teniamo a mente questo numero.']]},
+{id:'q07',q:'Questa figura può essere un triangolo?',view:'square',chain:[step('rule','REGOLA','Un triangolo ha esattamente tre lati.')],options:[['Sì','Proviamo a immaginare che sia un triangolo. Dovrebbe avere tre lati. Ma ne abbiamo contati quattro. L’ipotesi entra in conflitto con la regola, quindi la figura non è un triangolo.'],['No','Se fosse un triangolo avrebbe tre lati. I lati sono quattro, quindi possiamo scartare l’ipotesi.']]},
 {id:'q08',q:'Come funziona il ragionamento per assurdo?',view:'square-recap',chain:[step('hyp','E SE…?','Se la figura fosse un triangolo, avrebbe tre lati.'),step('conflict','MA…','La figura ha quattro lati.'),step('conclusion','QUINDI…','Non può essere un triangolo.')]},
 {id:'q09',q:'L’Essere può nascere?',text:'Hai immaginato che il quadrato fosse un triangolo. Contare i lati ti ha mostrato che era impossibile. Ora prova lo stesso ragionamento con l’Essere.'},
-{id:'q11',q:'Da dove potrebbe nascere l’Essere?',chain:[H],options:[['Dall’Essere o dal non Essere','Esatto. O nasce da qualcosa che esiste già, oppure nasce dal nulla.',true],['Soltanto dal nulla','Considera queste due possibilità: nascere da qualcosa che esiste già oppure nascere dal nulla.',false],['Non so','Considera queste due possibilità: nascere da qualcosa che esiste già oppure nascere dal nulla.',null]]},
-{id:'q12',q:'E se l’Essere derivasse da qualcosa che esiste già?',chain:[step('rule','PRINCIPIO DI PARMENIDE',P1)],options:[['L’Essere ci sarebbe già','Esatto. Se qualcosa esisteva già, l’Essere non avrebbe avuto un inizio.',true],['L’Essere nascerebbe dal nulla','Se qualcosa esisteva già, l’Essere non avrebbe avuto un inizio.',false]]},
-{id:'q13',q:'L’Essere può nascere dal nulla?',chain:[step('hyp','IPOTESI','Supponiamo che dal nulla nasca qualcosa.'),R],options:[['Sì','Per Parmenide, il non Essere non esiste e non può dare origine a qualcosa.',false],['No','Esatto. Per Parmenide, il non Essere non esiste e non può dare origine a qualcosa.',true]]},
-{id:'q14',q:'Che cosa conclude Parmenide?',branch:origins,options:[['L’Essere non può nascere','Esatto. Se c’era già, non stava nascendo. E dal nulla non può nascere.',true],['L’Essere è nato dal nulla','Per Parmenide, il nulla non può dare origine all’Essere.',false]]},
+{id:'q11',q:'Da dove potrebbe nascere l’Essere?',chain:[H],options:[['Dall’Essere o dal non Essere','Abbiamo due possibilità da esaminare: qualcosa esisteva già oppure non c’era nulla.'],['Soltanto dal nulla','Il nulla è una possibilità da esaminare. Consideriamo anche l’altro caso: prima della nascita qualcosa esisteva già.'],['Non so','Partiamo chiedendoci che cosa ci sarebbe prima. O ci sarebbe qualcosa che esiste già, oppure non ci sarebbe nulla.']]},
+{id:'q12',q:'E se l’Essere derivasse da qualcosa che esiste già?',chain:[step('rule','PRINCIPIO DI PARMENIDE',P1)],options:[['L’Essere ci sarebbe già','Se prima esisteva qualcosa, l’Essere c’era già. Quindi non stava iniziando a esistere.'],['L’Essere nascerebbe dal nulla','Qui siamo partiti da qualcosa che esiste già. Quindi l’Essere c’era già prima. Nel passaggio successivo esaminiamo il caso del nulla.']]},
+{id:'q13',q:'L’Essere può nascere dal nulla?',chain:[step('hyp','IPOTESI','Supponiamo che dal nulla nasca qualcosa.'),R],options:[['Sì','Se dal nulla nascesse qualcosa, il nulla dovrebbe dare origine all’Essere. Ma per Parmenide ciò che non esiste non può dare origine a nulla. Scartiamo questa ipotesi.'],['No','Se il non Essere non esiste, non può dare origine all’Essere. Anche questa ipotesi quindi cade.']]},
+{id:'q14',q:'Che cosa conclude Parmenide?',branch:origins,options:[['L’Essere non può nascere','Se c’era già, non stava iniziando a esistere. E dal nulla non può nascere. Le due ipotesi portano alla stessa conclusione.'],['L’Essere è nato dal nulla','Seguiamo questa ipotesi. Il nulla dovrebbe essere capace di dare origine a qualcosa, ma per Parmenide il nulla non è. E se qualcosa esisteva già, l’Essere c’era già. Quindi non può nascere.']]},
 {id:'q15',q:'Perché l’Essere non può nascere?',branch:origins,text:'Per queste due ragioni Parmenide dice che l’Essere è ingenerato, cioè che non ha avuto un inizio.'},
-{id:'q16',q:'E se l’Essere smettesse di esistere?',chain:[step('hyp','E SE…?','Supponiamo che l’Essere finisca.'),R],options:[['Dopo ci sarebbe il non Essere','È quello che seguirebbe se l’Essere finisse. Ma per Parmenide il non Essere non esiste.',true],['Continuerebbe a esistere','Se continuasse a esistere, non sarebbe finito.',false]]},
-{id:'q17',q:'L’Essere può finire, secondo Parmenide?',chain:[step('','ALLORA…','Dopo la fine ci sarebbe il non Essere.'),R],options:[['Sì','Per Parmenide no: il non Essere non può esistere.',false],['No','Esatto. L’Essere non può cessare di esistere: è imperituro.',true]]},
+{id:'q16',q:'E se l’Essere smettesse di esistere?',chain:[step('hyp','E SE…?','Supponiamo che l’Essere finisca.'),R],options:[['Dopo ci sarebbe il non Essere','È quello che seguirebbe se l’Essere finisse. Ma per Parmenide il non Essere non esiste. Quindi l’Essere non può finire.'],['Continuerebbe a esistere','Se continuasse a esistere, non sarebbe finito. Per finire dovrebbe lasciare il posto al nulla, che per Parmenide non può esistere.']]},
+{id:'q17',q:'L’Essere può finire, secondo Parmenide?',chain:[step('','ALLORA…','Dopo la fine ci sarebbe il non Essere.'),R],options:[['Sì','Se finisse, al suo posto ci sarebbe il non Essere. Il principio di Parmenide esclude questa possibilità. Per questo l’Essere è imperituro.'],['No','L’Essere non può lasciare il posto al nulla. Per questo lo chiamiamo imperituro, cioè non può smettere di esistere.']]},
 {id:'q18',q:'Che cosa significa eterno?',chain:[step('concept','INGENERATO','Non ha un inizio.'),step('concept','IMPERITURO','Non ha una fine.'),step('conclusion','ETERNO','L’Essere non nasce e non finisce, secondo Parmenide.')]},
 {id:'q22',q:'Perché Parmenide dice che l’Essere è eterno?',chain:[R],text:'Spiegalo a voce o per iscritto. «L’Essere non può nascere perché…». Poi aggiungi «L’Essere non può finire perché…».'},
 {id:'q19',q:'Una cosa può cambiare e continuare a esistere?',view:'ball',text:'Osserva lo stesso pallone prima e dopo lo spostamento.'},
-{id:'q20',q:'Il pallone ha smesso di esistere quando si è spostato?',view:'ball',options:[['Sì','Guarda il pallone dopo lo spostamento. Lo vedi ancora, in un altro posto.',false],['No','Esatto. Il pallone esiste ancora, anche se ha cambiato posizione.',true]]},
+{id:'q20',q:'Il pallone ha smesso di esistere quando si è spostato?',view:'ball',options:[['Sì','Può sembrarlo se guardi soltanto il punto A, che ora è vuoto. Nel punto B, però, c’è lo stesso pallone. Ha cambiato posizione e continua a esistere.'],['No','Lo stesso pallone si trova nel punto B. È cambiato il posto che occupa, mentre il pallone continua a esistere.']]},
 {id:'q21',q:'Che cosa cambia quando il pallone si sposta?',view:'ball',text:'Cambia il posto in cui si trova. Il pallone continua a esistere.'},
 {id:'attr_poema',q:'Sulla natura',text:'Nel poema, una dea spiega a Parmenide che l’Essere è e il non Essere non è. Immaginiamo il contrario di alcune caratteristiche. Se l’ipotesi va contro il principio, la scartiamo. È il ragionamento per assurdo.'},
-{id:'attr_nascita',q:'Ingenerato',text:'L’Essere non è mai nato. Se nascesse da qualcosa che esiste già, esisterebbe già. Se nascesse dal nulla, il nulla darebbe origine a qualcosa. Per Parmenide, entrambe le ipotesi sono impossibili.'},
-{id:'attr_fine',q:'Imperituro',text:'L’Essere non può finire. Se finisse, al suo posto ci sarebbe il non Essere. Ma per Parmenide il non Essere non esiste.'},
-{id:'attr_presente',q:'Eterno presente',text:'Per Parmenide l’Essere è tutto insieme, ora. «Era» indica ciò che non è più. «Sarà» indica ciò che non è ancora. L’Essere è eterno perché è sempre presente, senza un passaggio dal passato al futuro.'},
-{id:'attr_pieno',q:'Pieno e indivisibile',text:'Nell’Essere non ci sono vuoti. Un vuoto sarebbe un punto in cui non c’è Essere. Per questo Parmenide dice che l’Essere è pieno e continuo, cioè senza interruzioni. È indivisibile, cioè non si può spezzare in parti separate.'},
-{id:'attr_unico',q:'Unico',text:'Immagina due realtà separate. Se ciò che le separa esiste, fa parte dell’Essere. Il nulla, invece, non può separarle perché non esiste. Per Parmenide l’Essere è un tutto solo.'},
-{id:'attr_immobile',q:'Immobile',text:'Il pallone si sposta. Per l’Essere il discorso è diverso. Se riempie tutto, non c’è un posto vuoto in cui l’Essere possa andare. Per Parmenide l’Essere rimane fermo.'},
-{id:'attr_immutabile',q:'Immutabile',text:'Immagina che l’Essere diventi qualcosa che prima non era. Vorrebbe dire che prima gli mancava qualcosa. Per Parmenide l’Essere resta uguale a sé. Per questo lo chiamiamo immutabile, oppure inalterabile.'},
-{id:'attr_limite',q:'Finito e compiuto',text:'Finito vuol dire che ha un limite. Compiuto vuol dire che è completo. Per Parmenide il limite mostra che l’Essere è completo in ogni direzione.'},
-{id:'attr_sfera',q:'La sfera',view:'sphere',text:'Parmenide paragona l’Essere a una sfera. La distanza dal centro alla superficie è la stessa in ogni direzione. La sfera aiuta a capire che l’Essere è uniforme da ogni parte.'},
-{id:'attr_confronto',q:'Che cosa mostra la sfera?',view:'sphere',options:[
-  ['L’Essere è uguale da ogni parte.','Esatto. Come i raggi che vanno dal centro al bordo, l’Essere è uguale in ogni direzione.',true],
-  ['L’Essere rotola come il pallone.','Pensa alla distanza dal centro alla superficie. Il paragone serve a spiegare che l’Essere è uguale in ogni direzione.',false]
-]},
+...attributes.map(item=>({ id:'attr_'+item.id, title:item.title, q:item.question, view:item.visual, options:item.choices })),
 {id:'attr_parole',q:'Spiega una caratteristica',text:'Scegli una parola: imperituro, immobile o indivisibile. Spiega che cosa significa. Poi prova a dire che cosa accadrebbe se, per Parmenide, fosse vero il contrario.',source:'https://parmenides.com/about_parmenides/ParmenidesPoem.html'}
 ];
 let index=location.hash==='#attributi'?questions.findIndex(question=>question.id==='attr_poema'):0;
@@ -183,6 +220,34 @@ let answers={}, removed=new Set(), optionsOnly=false, audioOn=false, token=0, cu
 const emptyRoomText='Ci sono ancora le pareti, l’aria e lo spazio.';
 const $=id=>document.getElementById(id);
 const node=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
+/* ATTRIBUTE_VISUALS */
+function attributeVisual(kind) {
+  const picture = node("div", "", "attribute-picture art-" + kind);
+  const captions = {
+    birth: "Due ipotesi per ciò che c’era prima della nascita.",
+    end: "A sinistra c’è l’Essere. A destra c’è una casella da completare.",
+    now: "Era, è, sarà. Il presente è evidenziato.",
+    gap: "Due fasce interrotte da uno spazio.",
+    whole: "Una sola fascia unita.",
+    colour: "Due cerchi della stessa forma, uno arancione e uno blu.",
+    limit: "Il bordo racchiude una figura."
+  };
+  if (!captions[kind]) return null;
+  picture.setAttribute("role", "img");
+  picture.setAttribute("aria-label", captions[kind]);
+  const pieces = {
+    birth: ["Qualcosa esiste già", "Non c’è nulla"],
+    end: ["L’Essere", "→", "?"],
+    now: ["Era", "È", "Sarà"],
+    gap: ["", ""],
+    whole: [""],
+    colour: ["", "→", ""],
+    limit: [""]
+  };
+  for (const label of pieces[kind]) picture.append(node("span", label));
+  return picture;
+}
+/* END_ATTRIBUTE_VISUALS */
 function image(key,cls){const i=node('img','',cls);i.src=photo[key];i.alt=key;return i;}
 function block(s){const n=node('div','', 'step '+s.type);n.append(node('b',s.label),node('span',s.text));return n;}
 function chain(items){const n=node('div','','chain');items.forEach((s,i)=>{if(i)n.append(node('div','↓','arrow'));n.append(block(s));});return n;}
@@ -238,7 +303,7 @@ function stop(){token++;if(currentAudio){currentAudio.pause();currentAudio=null;
 function currentSpeech(){
   const question=questions[index];
   const answer=answers[question.id];
-  if(answer!==undefined)return { clip:question.id+'_r'+(answer+1), versioned:true, text:question.options[answer][1] };
+  if(answer!==undefined)return { clip:question.id+'_r'+(answer+1), text:question.options[answer][1] };
   if(question.view==='remove'&&removed.size===3)return { clip:question.id+'_vuota', text:emptyRoomText };
   const sentence=text=>/[.!?]$/.test(text)?text:text+'.';
   const choices=(question.options||[]).map(option=>sentence(option[0]));
@@ -256,10 +321,9 @@ function speak(){
   const status=$('status'), button=$('audio');
   status.hidden=true;
   audioOn=true;
-  const {clip,text,versioned}=currentSpeech();
+  const {clip,text}=currentSpeech();
   const request=token;
-  const revision=versioned&&location.protocol!=='file:'?'?v=3':'';
-  const player=new Audio('assets/audio/'+clip+'.mp3'+revision);
+  const player=new Audio('assets/audio/nicola/'+clip+'.mp3');
   currentAudio=player;
 
   function done(){
@@ -294,7 +358,7 @@ function speak(){
 function render(focus=true){
   const question=questions[index], answer=answers[question.id];
   const visual=$('visual'), reply=$('reply');
-  $('q').textContent=question.q;
+  $('q').textContent=question.title||question.q;
   visual.replaceChildren();
   reply.replaceChildren();
   $('status').textContent='';
@@ -303,6 +367,8 @@ function render(focus=true){
   if(question.view==='square'||question.view==='square-recap')visual.append(drawSquare(question.view==='square-recap'));
   if(question.view==='ball')visual.append(drawBall());
   if(question.view==='sphere')visual.append(drawSphere());
+  const picture=attributeVisual(question.view);
+  if(picture)visual.append(picture);
   if(question.chain)visual.append(chain(question.chain));
   if(question.branch){
     const choices=node('div','','branch');
@@ -310,6 +376,7 @@ function render(focus=true){
     visual.append(choices);
   }
   if(answer===undefined){
+    if(question.title)visual.append(node('p',question.q,'lead'));
     if(question.text)visual.append(node('p',question.text,'lead'));
     if(question.source){
       const source=node('a','Sulla natura · frammento 8');
@@ -331,11 +398,11 @@ function render(focus=true){
       reply.append(choice);
     });
   }else{
-    const [,explanation,correct]=question.options[answer];
+    const [,explanation]=question.options[answer];
     const feedback=node('div','','feedback');
     feedback.tabIndex=-1;
-    feedback.append(node('strong',correct===true?'Risposta corretta':correct===false?'Risposta da rivedere':'Ragioniamo insieme',correct===true?'ok':correct===false?'wrong':'neutral'),node('p',explanation));
-    const retry=node('button','Rivedi le risposte');
+    feedback.append(node('p',explanation));
+    const retry=node('button','Esplora un’altra ipotesi');
     retry.onclick=()=>{
       delete answers[question.id];
       optionsOnly=true;
