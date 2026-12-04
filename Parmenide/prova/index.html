@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Parmenide – Una domanda alla volta · Audio elevenlabs.io</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Parmenide – Una domanda alla volta</title>
 <style>
 *{box-sizing:border-box}html{background:#fff;color:#202b35;font:100%/1.45 Arial,Verdana,sans-serif}body{margin:0}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #185b9b;outline-offset:4px}button:disabled{opacity:.3;cursor:default}main{max-width:950px;margin:auto;padding:clamp(16px,4vw,48px) 20px 10px;min-height:calc(100dvh - 105px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,3vw,30px)}h1{font-size:clamp(1.7rem,4.7vw,3rem);line-height:1.2;max-width:24ch;text-align:center;margin:0;text-wrap:balance}p{margin:0}.lead{font-size:clamp(1.15rem,2.7vw,1.65rem);max-width:36ch;text-align:center}.visual{width:min(100%,630px);display:grid;place-items:center;gap:12px}.single{width:min(55%,220px);height:clamp(100px,20vw,200px);object-fit:contain}.answers{display:grid;gap:12px;width:min(100%,690px)}.answers button{font-size:clamp(1.12rem,2.9vw,1.55rem);text-align:left;padding:14px 20px;border:1.5px solid #aebac5;border-radius:12px;background:white;min-height:54px}.answers button:hover{background:#eef4f8;border-color:#416580}.chain{width:min(100%,660px);display:grid;gap:7px}.step{border-left:5px solid #81909c;border-radius:8px;padding:10px 14px;background:#f4f5f6;font-size:clamp(1.05rem,2.5vw,1.4rem);line-height:1.35}.step b{display:block;font-size:.78em;margin-bottom:3px}.hyp{background:#fff4d5;border-color:#a47b10}.rule{background:#e8f2fa;border-color:#376c92}.conflict{background:#fcece8;border-color:#a54035}.conclusion{background:#eaf5ed;border-color:#47805a}.concept{background:#f1eafa;border-color:#79599b}.arrow{text-align:center;font-size:20px;line-height:1;color:#64727d}.feedback{max-width:37ch;text-align:center;font-size:clamp(1.2rem,2.9vw,1.8rem);line-height:1.4}.feedback strong{display:block;margin-bottom:10px}.ok{color:#245e35}.wrong{color:#963d32}.neutral{color:#234b6b}.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #edf0f2;display:flex;align-items:center;justify-content:center;gap:clamp(22px,6vw,65px);padding:12px 12px max(12px,env(safe-area-inset-bottom))}.nav button{display:grid;place-items:center;width:58px;height:58px;border:1px solid #bac5cd;border-radius:50%;background:#fff;color:#294a63}.nav button:hover:enabled{background:#edf4f9}.nav svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.motion{display:flex;gap:12px;align-items:center;width:100%;justify-content:center}.position{flex:1;max-width:220px;border-bottom:2px solid #b6c1ca;text-align:center;padding:5px 0;min-height:95px;display:grid;place-items:center}.position img{width:80px;height:80px;object-fit:contain}.position span{font-size:.9rem}.branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.branch .step{font-size:clamp(1rem,2.3vw,1.25rem)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}details{max-width:690px;margin:12px auto;padding:10px 20px;color:#41515d;font-size:.9rem}details summary{cursor:pointer}details label{display:block;margin:10px 0}details button{min-height:44px;background:white;border:1px solid #b2bec7;border-radius:8px;padding:8px}.audio-note{font-size:.95rem;text-align:center;color:#506372;max-width:45ch}@media(max-width:500px){main{justify-content:flex-start;padding-top:24px;min-height:calc(100dvh - 85px)}.nav button{height:50px;width:50px}.branch{gap:6px}.step{padding:9px 10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}[hidden]{display:none!important}
 .square-recap{width:72px;height:72px}
@@ -41,10 +41,29 @@
   background: transparent;
 }
 .room-furniture button:hover img { filter: brightness(.94); }
+.sphere {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0;
+  text-align: center;
+  color: #41515d;
+}
+.sphere-section {
+  width: 104px;
+  aspect-ratio: 1;
+  border: 2px solid #47717a;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #173c48 0 4px, transparent 5px),
+    linear-gradient(transparent calc(50% - 1px), #47717a calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(90deg, transparent calc(50% - 1px), #47717a calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    #edf4f4;
+}
 </style></head><body>
 <main id="main" aria-labelledby="q"><h1 id="q" tabindex="-1"></h1><div id="visual" class="visual" hidden></div><div id="reply" class="answers" hidden></div><p id="status" class="audio-note" role="status" aria-live="polite" hidden></p></main>
 <nav class="nav" aria-label="Navigazione"><button id="back" title="Passaggio precedente" aria-label="Passaggio precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="audio" title="Ascolta o ripeti" aria-label="Ascolta o ripeti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id="next" title="Passaggio successivo" aria-label="Passaggio successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></nav>
-<details id="teacher" hidden><summary>Impostazioni del docente</summary><p>Audio didattico di <a href="https://elevenlabs.io/">elevenlabs.io</a>. Sara è la guida, Umberto interpreta Parmenide e Lorenzo fa l’interlocutore.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
+<details id="teacher" hidden><summary>Impostazioni del docente</summary><p>Nei dialoghi con voci <a href="https://elevenlabs.io/">ElevenLabs</a>, Sara è la guida, Umberto interpreta Parmenide e Lorenzo fa l’interlocutore. La sezione sugli attributi usa la voce italiana Paola di Piper.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
 <script>
 'use strict';
 /* Fotografie già presenti nella precedente versione; incorporate per funzionare offline. */
@@ -142,9 +161,25 @@ const questions=[
 {id:'q22',q:'Perché Parmenide dice che l’Essere è eterno?',chain:[R],text:'Spiegalo a voce o per iscritto. «L’Essere non può nascere perché…». Poi aggiungi «L’Essere non può finire perché…».'},
 {id:'q19',q:'Una cosa può cambiare e continuare a esistere?',view:'ball',text:'Osserva lo stesso pallone prima e dopo lo spostamento.'},
 {id:'q20',q:'Il pallone ha smesso di esistere quando si è spostato?',view:'ball',options:[['Sì','Guarda il pallone dopo lo spostamento. Lo vedi ancora, in un altro posto.',false],['No','Esatto. Il pallone esiste ancora, anche se ha cambiato posizione.',true]]},
-{id:'q21',q:'Che cosa cambia quando il pallone si sposta?',view:'ball',text:'Cambia il posto in cui si trova. Il pallone continua a esistere.'}
+{id:'q21',q:'Che cosa cambia quando il pallone si sposta?',view:'ball',text:'Cambia il posto in cui si trova. Il pallone continua a esistere.'},
+{id:'attr_poema',q:'Sulla natura',text:'Nel poema, una dea spiega a Parmenide che l’Essere è e il non Essere non è. Immaginiamo il contrario di alcune caratteristiche. Se l’ipotesi va contro il principio, la scartiamo. È il ragionamento per assurdo.'},
+{id:'attr_nascita',q:'Ingenerato',text:'L’Essere non è mai nato. Se nascesse da qualcosa che esiste già, esisterebbe già. Se nascesse dal nulla, il nulla darebbe origine a qualcosa. Per Parmenide, entrambe le ipotesi sono impossibili.'},
+{id:'attr_fine',q:'Imperituro',text:'L’Essere non può finire. Se finisse, al suo posto ci sarebbe il non Essere. Ma per Parmenide il non Essere non esiste.'},
+{id:'attr_presente',q:'Eterno presente',text:'Per Parmenide l’Essere è tutto insieme, ora. «Era» indica ciò che non è più. «Sarà» indica ciò che non è ancora. L’Essere è eterno perché è sempre presente, senza un passaggio dal passato al futuro.'},
+{id:'attr_pieno',q:'Pieno e indivisibile',text:'Nell’Essere non ci sono vuoti. Un vuoto sarebbe un punto in cui non c’è Essere. Per questo Parmenide dice che l’Essere è pieno e continuo, cioè senza interruzioni. È indivisibile, cioè non si può spezzare in parti separate.'},
+{id:'attr_unico',q:'Unico',text:'Immagina due realtà separate. Se ciò che le separa esiste, fa parte dell’Essere. Il nulla, invece, non può separarle perché non esiste. Per Parmenide l’Essere è un tutto solo.'},
+{id:'attr_immobile',q:'Immobile',text:'Il pallone si sposta. Per l’Essere il discorso è diverso. Se riempie tutto, non c’è un posto vuoto in cui l’Essere possa andare. Per Parmenide l’Essere rimane fermo.'},
+{id:'attr_immutabile',q:'Immutabile',text:'Immagina che l’Essere diventi qualcosa che prima non era. Vorrebbe dire che prima gli mancava qualcosa. Per Parmenide l’Essere resta uguale a sé. Per questo lo chiamiamo immutabile, oppure inalterabile.'},
+{id:'attr_limite',q:'Finito e compiuto',text:'Finito vuol dire che ha un limite. Compiuto vuol dire che è completo. Per Parmenide il limite mostra che l’Essere è completo in ogni direzione.'},
+{id:'attr_sfera',q:'La sfera',view:'sphere',text:'Parmenide paragona l’Essere a una sfera. La distanza dal centro alla superficie è la stessa in ogni direzione. La sfera aiuta a capire che l’Essere è uniforme da ogni parte.'},
+{id:'attr_confronto',q:'Che cosa mostra la sfera?',view:'sphere',options:[
+  ['L’Essere è uguale da ogni parte.','Esatto. Come i raggi che vanno dal centro al bordo, l’Essere è uguale in ogni direzione.',true],
+  ['L’Essere rotola come il pallone.','Pensa alla distanza dal centro alla superficie. Il paragone serve a spiegare che l’Essere è uguale in ogni direzione.',false]
+]},
+{id:'attr_parole',q:'Spiega una caratteristica',text:'Scegli una parola: imperituro, immobile o indivisibile. Spiega che cosa significa. Poi prova a dire che cosa accadrebbe se, per Parmenide, fosse vero il contrario.',source:'https://parmenides.com/about_parmenides/ParmenidesPoem.html'}
 ];
-let index=0, answers={}, removed=new Set(), optionsOnly=false, audioOn=false, token=0, currentAudio=null;
+let index=location.hash==='#attributi'?questions.findIndex(question=>question.id==='attr_poema'):0;
+let answers={}, removed=new Set(), optionsOnly=false, audioOn=false, token=0, currentAudio=null;
 const emptyRoomText='Ci sono ancora le pareti, l’aria e lo spazio.';
 const $=id=>document.getElementById(id);
 const node=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
@@ -191,16 +226,25 @@ function drawRoom(mode){
 }
 function drawSquare(compact){const n=node('div','',compact?'square-recap':'single');n.innerHTML='<svg viewBox="0 0 160 160" role="img" aria-label="Figura geometrica con quattro lati uguali" style="width:100%;height:100%;display:block"><rect x="22" y="22" width="116" height="116" rx="0" fill="none" stroke="#294a63" stroke-width="4" stroke-linejoin="miter"/></svg>';return n;}
 function drawBall(){const n=node('div','','motion');const a=node('div','','position'),b=node('div','','position');a.append(image('pallone'),node('span','Prima: A'));b.append(image('pallone'),node('span','Dopo: B'));n.append(a,node('span','→'),b);return n;}
+function drawSphere(){
+  const figure=node('figure','','sphere');
+  const section=node('div','','sphere-section');
+  section.setAttribute('role','img');
+  section.setAttribute('aria-label','Sezione circolare di una sfera con raggi uguali dal centro al bordo.');
+  figure.append(section,node('figcaption','I raggi hanno la stessa lunghezza.'));
+  return figure;
+}
 function stop(){token++;if(currentAudio){currentAudio.pause();currentAudio=null;}if('speechSynthesis' in window)speechSynthesis.cancel();$('audio').setAttribute('aria-pressed','false');}
 function currentSpeech(){
   const question=questions[index];
   const answer=answers[question.id];
   if(answer!==undefined)return { clip:question.id+'_r'+(answer+1), versioned:true, text:question.options[answer][1] };
   if(question.view==='remove'&&removed.size===3)return { clip:question.id+'_vuota', text:emptyRoomText };
-  const choices=(question.options||[]).map(option=>option[0]+'.');
+  const sentence=text=>/[.!?]$/.test(text)?text:text+'.';
+  const choices=(question.options||[]).map(option=>sentence(option[0]));
   if(optionsOnly&&choices.length)return { clip:question.id+'_opzioni', text:choices.join(' ') };
   const readSteps=steps=>(steps||[]).map(step=>step.label+' '+step.text);
-  return { clip:question.id, text:[question.q,...readSteps(question.chain),...readSteps(question.branch),question.text,question.hint,...choices].filter(Boolean).join(' ') };
+  return { clip:question.id, text:[sentence(question.q),...readSteps(question.chain),...readSteps(question.branch),question.text,question.hint,...choices].filter(Boolean).join(' ') };
 }
 
 function playAutomatically(){
@@ -258,6 +302,7 @@ function render(focus=true){
   if(['room','empty','remove'].includes(question.view))visual.append(drawRoom(question.view));
   if(question.view==='square'||question.view==='square-recap')visual.append(drawSquare(question.view==='square-recap'));
   if(question.view==='ball')visual.append(drawBall());
+  if(question.view==='sphere')visual.append(drawSphere());
   if(question.chain)visual.append(chain(question.chain));
   if(question.branch){
     const choices=node('div','','branch');
@@ -266,6 +311,11 @@ function render(focus=true){
   }
   if(answer===undefined){
     if(question.text)visual.append(node('p',question.text,'lead'));
+    if(question.source){
+      const source=node('a','Sulla natura · frammento 8');
+      source.href=question.source;
+      visual.append(source);
+    }
     if(question.view==='remove')visual.append(node('p',removed.size===3?emptyRoomText:'Tocca un oggetto per toglierlo.','lead'));
     question.options?.forEach(([label],i)=>{
       const choice=node('button',label);
