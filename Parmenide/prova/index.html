@@ -106,26 +106,71 @@ const questions=[
 {id:'q20',q:'Il pallone ha smesso di esistere quando si è spostato?',view:'ball',options:[['Sì','Guarda il pallone dopo lo spostamento. Lo vedi ancora, in un altro posto.',false],['No','Esatto. Il pallone esiste ancora, anche se ha cambiato posizione.',true]]},
 {id:'q21',q:'Che cosa cambia quando il pallone si sposta?',view:'ball',text:'Cambia il posto in cui si trova. Il pallone continua a esistere.'}
 ];
-let index=0, answers={}, removed=new Set(), audioOn=false, token=0, currentAudio=null;
+let index=0, answers={}, removed=new Set(), optionsOnly=false, audioOn=false, token=0, currentAudio=null;
+const emptyRoomText='Ci sono ancora le pareti, l’aria e lo spazio.';
 const $=id=>document.getElementById(id);
 const node=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
 function image(key,cls){const i=node('img','',cls);i.src=photo[key];i.alt=key;return i;}
 function block(s){const n=node('div','', 'step '+s.type);n.append(node('b',s.label),node('span',s.text));return n;}
 function chain(items){const n=node('div','','chain');items.forEach((s,i)=>{if(i)n.append(node('div','↓','arrow'));n.append(block(s));});return n;}
-function drawRoom(mode){const r=node('div','','room');r.innerHTML='<svg viewBox="0 0 400 126" role="img" aria-label="Stanza con pareti e pavimento"><path d="M1 1H399V125H1Z" fill="#fff" stroke="#c6ccd1"/><path d="M1 125 70 88V1M399 125 330 88V1M70 88H330" fill="none" stroke="#b3bcc2" stroke-width="1.5"/></svg>';const objs=node('div','','objects');if(mode!=='empty'){for(const k of ['sedia','tavolo','pianta']){if(mode==='remove'&&removed.has(k))continue;const im=image(k);if(mode==='remove'){const b=node('button','','remove');b.setAttribute('aria-label','Togli '+k);b.append(im);im.style.width='100%';im.style.maxWidth='140px';b.addEventListener('click',()=>{removed.add(k);render(false);if(removed.size===3){$('next').focus();}});objs.append(b);}else objs.append(im);}}r.append(objs);return r;}
+function drawRoom(mode){
+  const room=node('div','','room');
+  room.innerHTML='<svg viewBox="0 0 400 126" role="img" aria-label="Stanza con pareti e pavimento"><path d="M1 1H399V125H1Z" fill="#fff" stroke="#c6ccd1"/><path d="M1 125 70 88V1M399 125 330 88V1M70 88H330" fill="none" stroke="#b3bcc2" stroke-width="1.5"/></svg>';
+  const objects=node('div','','objects');
+  for(const name of ['sedia','tavolo','pianta']){
+    if(mode==='empty'||(mode==='remove'&&removed.has(name)))continue;
+    const picture=image(name);
+    if(mode==='room'){
+      objects.append(picture);
+      continue;
+    }
+    const control=node('button','','remove');
+    control.setAttribute('aria-label','Togli '+name);
+    control.append(picture);
+    picture.style.width='100%';
+    picture.style.maxWidth='140px';
+    control.addEventListener('click',()=>{
+      removed.add(name);
+      render(false);
+      const target=$('visual').querySelector('.remove')||$('next');
+      target.focus();
+      if(removed.size===3){
+        stop();
+        playAutomatically();
+      }
+    });
+    objects.append(control);
+  }
+  room.append(objects);
+  return room;
+}
 function drawSquare(compact){const n=node('div','',compact?'square-recap':'single');n.innerHTML='<svg viewBox="0 0 160 160" role="img" aria-label="Figura geometrica con quattro lati uguali" style="width:100%;height:100%;display:block"><rect x="22" y="22" width="116" height="116" rx="0" fill="none" stroke="#294a63" stroke-width="4" stroke-linejoin="miter"/></svg>';return n;}
 function drawBall(){const n=node('div','','motion');const a=node('div','','position'),b=node('div','','position');a.append(image('pallone'),node('span','Prima: A'));b.append(image('pallone'),node('span','Dopo: B'));n.append(a,node('span','→'),b);return n;}
 function stop(){token++;if(currentAudio){currentAudio.pause();currentAudio=null;}if('speechSynthesis' in window)speechSynthesis.cancel();$('audio').setAttribute('aria-pressed','false');}
-function speechText(){const s=questions[index],a=answers[s.id];if(a!==undefined){const op=s.options[a];return s.q+' '+op[0]+'. '+op[1];}return [s.q,...(s.chain||[]).map(t=>t.label+' '+t.text),...(s.branch||[]).map(t=>t.label+' '+t.text),s.text,s.hint,...(s.options||[]).map(o=>o[0])].filter(Boolean).join(' ');}
+function currentSpeech(){
+  const question=questions[index];
+  const answer=answers[question.id];
+  if(answer!==undefined)return { clip:question.id+'_r'+(answer+1), versioned:true, text:question.options[answer][1] };
+  if(question.view==='remove'&&removed.size===3)return { clip:question.id+'_vuota', text:emptyRoomText };
+  const choices=(question.options||[]).map(option=>option[0]+'.');
+  if(optionsOnly&&choices.length)return { clip:question.id+'_opzioni', text:choices.join(' ') };
+  const readSteps=steps=>(steps||[]).map(step=>step.label+' '+step.text);
+  return { clip:question.id, text:[question.q,...readSteps(question.chain),...readSteps(question.branch),question.text,question.hint,...choices].filter(Boolean).join(' ') };
+}
+
+function playAutomatically(){
+  if(audioOn&&$('auto').checked)speak();
+}
+
 function speak(){
   stop();
   const status=$('status'), button=$('audio');
   status.hidden=true;
   audioOn=true;
-  const question=questions[index], answer=answers[question.id];
-  const clip=question.id+(answer===undefined?'':'_r'+(answer+1));
+  const {clip,text,versioned}=currentSpeech();
   const request=token;
-  const player=new Audio('assets/audio/'+clip+'.mp3');
+  const revision=versioned&&location.protocol!=='file:'?'?v=2':'';
+  const player=new Audio('assets/audio/'+clip+'.mp3'+revision);
   currentAudio=player;
 
   function done(){
@@ -143,7 +188,7 @@ function speak(){
       status.hidden=false;
       return;
     }
-    const utterance=new SpeechSynthesisUtterance(speechText());
+    const utterance=new SpeechSynthesisUtterance(text);
     utterance.voice=voice;
     utterance.lang='it-IT';
     utterance.rate=.86;
@@ -157,10 +202,72 @@ function speak(){
   button.setAttribute('aria-pressed','true');
   player.play().catch(fallback);
 }
-function render(focus=true){const s=questions[index],a=answers[s.id],visual=$('visual'),reply=$('reply');$('q').textContent=s.q;visual.replaceChildren();reply.replaceChildren();$('status').textContent='';$('status').hidden=true;if(s.view==='room'||s.view==='empty'||s.view==='remove')visual.append(drawRoom(s.view));if(s.view==='square'||s.view==='square-recap')visual.append(drawSquare(s.view==='square-recap'));if(s.view==='ball')visual.append(drawBall());if(s.chain){visual.append(chain(s.chain));}if(s.branch){const b=node('div','','branch');s.branch.forEach(x=>b.append(block(x)));visual.append(b);}if(a===undefined){if(s.text)visual.append(node('p',s.text,'lead'));if(s.view==='remove'&&removed.size<3)visual.append(node('p','Tocca un oggetto per toglierlo.','lead'));if(s.options){s.options.forEach((op,i)=>{const b=node('button',op[0]);b.type='button';b.onclick=()=>{answers[s.id]=i;stop();render(false);$('next').focus();if(audioOn&&$('auto').checked)speak();};reply.append(b);});}}else{const op=s.options[a],f=node('div','','feedback');f.append(node('strong',op[2]===true?'Risposta corretta':op[2]===false?'Risposta da rivedere':'Ragioniamo insieme',op[2]===true?'ok':op[2]===false?'wrong':'neutral'),node('p',op[1]));reply.append(f);if(op[2]!==true){const retry=node('button','Rivedi le risposte');retry.onclick=()=>{delete answers[s.id];stop();render(false);reply.querySelector('button').focus();};reply.append(retry);}}visual.hidden=!visual.childElementCount;reply.hidden=!reply.childElementCount;$('back').disabled=index===0;$('next').disabled=index===questions.length-1||Boolean(s.options&&a===undefined)||s.view==='remove'&&removed.size<3;$('next').title=$('next').getAttribute('aria-label');if(focus)$('q').focus({preventScroll:true});window.scrollTo(0,0);}
-function move(d){stop();const s=questions[index];if(d===-1&&s.options&&answers[s.id]!==undefined){delete answers[s.id];render();if(audioOn&&$('auto').checked)speak();return;}index=Math.max(0,Math.min(questions.length-1,index+d));render();if(audioOn&&$('auto').checked)speak();}
+function render(focus=true){
+  const question=questions[index], answer=answers[question.id];
+  const visual=$('visual'), reply=$('reply');
+  $('q').textContent=question.q;
+  visual.replaceChildren();
+  reply.replaceChildren();
+  $('status').textContent='';
+  $('status').hidden=true;
+  if(['room','empty','remove'].includes(question.view))visual.append(drawRoom(question.view));
+  if(question.view==='square'||question.view==='square-recap')visual.append(drawSquare(question.view==='square-recap'));
+  if(question.view==='ball')visual.append(drawBall());
+  if(question.chain)visual.append(chain(question.chain));
+  if(question.branch){
+    const choices=node('div','','branch');
+    question.branch.forEach(item=>choices.append(block(item)));
+    visual.append(choices);
+  }
+  if(answer===undefined){
+    if(question.text)visual.append(node('p',question.text,'lead'));
+    if(question.view==='remove')visual.append(node('p',removed.size===3?emptyRoomText:'Tocca un oggetto per toglierlo.','lead'));
+    question.options?.forEach(([label],i)=>{
+      const choice=node('button',label);
+      choice.type='button';
+      choice.onclick=()=>{
+        answers[question.id]=i;
+        optionsOnly=false;
+        stop();
+        render(false);
+        reply.querySelector('.feedback').focus({preventScroll:true});
+        playAutomatically();
+      };
+      reply.append(choice);
+    });
+  }else{
+    const [,explanation,correct]=question.options[answer];
+    const feedback=node('div','','feedback');
+    feedback.tabIndex=-1;
+    feedback.append(node('strong',correct===true?'Risposta corretta':correct===false?'Risposta da rivedere':'Ragioniamo insieme',correct===true?'ok':correct===false?'wrong':'neutral'),node('p',explanation));
+    const retry=node('button','Rivedi le risposte');
+    retry.onclick=()=>{
+      delete answers[question.id];
+      optionsOnly=true;
+      stop();
+      render(false);
+      reply.querySelector('button').focus();
+      playAutomatically();
+    };
+    reply.append(feedback,retry);
+  }
+  visual.hidden=!visual.childElementCount;
+  reply.hidden=!reply.childElementCount;
+  $('back').disabled=index===0;
+  $('next').disabled=index===questions.length-1||Boolean(question.options&&answer===undefined)||(question.view==='remove'&&removed.size<3);
+  if(focus)$('q').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+
+function move(direction){
+  stop();
+  index=Math.max(0,Math.min(questions.length-1,index+direction));
+  optionsOnly=false;
+  render();
+  if(answers[questions[index].id]===undefined)playAutomatically();
+}
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('audio').onclick=speak;$('audio').setAttribute('aria-pressed','false');
 /* Il docente può aprire impostazioni con Alt+D oppure aggiungendo #docente all'indirizzo. */
 function teacher(){ $('teacher').hidden=false;$('teacher').open=true;$('teacher').scrollIntoView({block:'end'});}
-window.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='d'){e.preventDefault();teacher();}});if(location.hash==='#docente')teacher();window.addEventListener('hashchange',()=>{if(location.hash==='#docente')teacher();});$('closeTeacher').onclick=()=>{$('teacher').hidden=true;};$('restart').onclick=()=>{stop();index=0;answers={};removed=new Set();$('teacher').hidden=true;render();};render(false);
+window.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='d'){e.preventDefault();teacher();}});if(location.hash==='#docente')teacher();window.addEventListener('hashchange',()=>{if(location.hash==='#docente')teacher();});$('closeTeacher').onclick=()=>{$('teacher').hidden=true;};$('restart').onclick=()=>{stop();index=0;answers={};removed=new Set();optionsOnly=false;audioOn=false;$('teacher').hidden=true;render();};render(false);
 </script></body></html>
