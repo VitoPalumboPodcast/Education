@@ -642,11 +642,6 @@ function graphMatchesLinear(solution,boundary,direction,inclusion){
   return sameRationalLinear(boundary,solution)&&direction===(solution.op===">"||solution.op==="≥"?"right":"left")&&inclusion===(solution.op==="≤"||solution.op==="≥"?"closed":"open");
 }
 
-function choicesLinear(correct,k,v){
-  const list=[correct,-correct,v,k+v,correct+1,correct-1,correct+2,correct-2];
-  return [...new Set(list)].slice(0,4).sort((a,b)=>a-b);
-}
-
 function createLinearExercise(React,DraggableSolver){
   const h=React.createElement,{useState,useEffect,useRef,useCallback}=React;
   const primary="px-5 py-3 rounded-xl font-black text-white bg-indigo-600 hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600";
@@ -713,7 +708,7 @@ function createLinearExercise(React,DraggableSolver){
     const graphOnly=problem.type==="INEQUALITY_NUMBER_LINE";
     const inequality=problem.operator!=="=";
     const groups=meta.groups||[];
-    const [groupIndex,setGroupIndex]=useState(0),[part,setPart]=useState(0),[message,setMessage]=useState(""),[solved,setSolved]=useState(false),[showHint,setShowHint]=useState(false);
+    const [groupIndex,setGroupIndex]=useState(0),[distributed,setDistributed]=useState([]),[factorSelected,setFactorSelected]=useState(false),[hoverTarget,setHoverTarget]=useState(null),[message,setMessage]=useState(""),[solved,setSolved]=useState(false),[showHint,setShowHint]=useState(false),[constantComparison,setConstantComparison]=useState(null);
     const notified=useRef(false);
     const finish=useCallback(()=>{if(!notified.current){notified.current=true;onComplete();}},[onComplete]);
     const solverComplete=useCallback(()=>setSolved(true),[]);
@@ -724,40 +719,96 @@ function createLinearExercise(React,DraggableSolver){
     const current=expressionLinear(meta.left,expanded,"A")+" "+problem.operator+" "+expressionLinear(meta.right,expanded,"B");
     const header=h("header",{className:"space-y-3"},h("h2",{className:"font-black text-xl text-slate-900"},problem.title),formula(meta.statement,"bg-slate-50 rounded-2xl p-4"));
     if(group){
-      const v=part===0?group.x:group.c,correct=group.k*v;
-      function answer(n){
-        if(n!==correct){setMessage("Riprova: moltiplica il fattore esterno per il termine indicato, rispettando i segni.");return;}
-        setMessage("");setShowHint(false);
-        if(part===0)setPart(1);else{setPart(0);setGroupIndex(i=>i+1);}
-        setVoiceMessage("Prodotto corretto. "+(part===0?"Ora moltiplica il termine noto.":"Prosegui con il passaggio successivo."));
+      // Il fattore resta disponibile fino a quando entrambi i termini sono stati sviluppati.
+      // Il trascinamento e la selezione con clic eseguono la stessa operazione.
+      const factorId="lp-factor-"+group.id;
+      const tile="min-h-[56px] min-w-[52px] px-3 py-2 rounded-2xl border-2 font-serif text-3xl md:text-4xl shadow-sm select-none";
+      const signedTerm=(v,hasX)=>expressionLinear([[null,hasX?v:0,hasX?0:v]]);
+      const targetNames=["termine con x","termine noto"];
+      function distribute(index){
+        if(distributed.includes(index)){setMessage("Questo termine è già stato moltiplicato. Passa all'altro.");return;}
+        const completed=[...distributed,index];
+        const product=group.k*(index===0?group.x:group.c);
+        setHoverTarget(null);setFactorSelected(false);setMessage("");
+        setVoiceMessage("Prodotto: "+signedTerm(product,index===0)+". "+(completed.length===2?"Parentesi sviluppata.":"Trascina di nuovo il fattore sull'altro termine."));
+        if(completed.length===2){setDistributed([]);setGroupIndex(i=>i+1);setShowHint(false);}
+        else setDistributed(completed);
       }
-      return h("section",{className:"space-y-5 max-w-4xl mx-auto"},header,
-        h("div",{className:"space-y-4 rounded-2xl border border-slate-200 p-4 md:p-6"},
+      function dropFactor(event,index){
+        event.preventDefault();event.stopPropagation();setHoverTarget(null);
+        const id=event.dataTransfer.getData("text/plain");
+        if(id===factorId)distribute(index);
+        else setMessage("Trascina il fattore che si trova fuori dalla parentesi.");
+      }
+      function factorTile(){
+        return h("button",{type:"button",draggable:true,
+          className:tile+" monomio-box cursor-grab active:cursor-grabbing "+(factorSelected?"bg-indigo-100 border-indigo-600 ring-2 ring-indigo-400":"bg-indigo-50 border-indigo-300 text-indigo-900"),
+          "aria-label":"Fattore "+numberLinear(group.k)+": trascina sui termini oppure seleziona",
+          "aria-pressed":factorSelected,
+          onClick:()=>{setFactorSelected(v=>!v);setMessage("");},
+          onDragStart:event=>{event.dataTransfer.setData("text/plain",factorId);event.dataTransfer.effectAllowed="copy";setFactorSelected(true);setMessage("");},
+          onDragEnd:()=>{setHoverTarget(null);setFactorSelected(false);}},
+          numberLinear(group.k));
+      }
+      function targetTile(index){
+        const done=distributed.includes(index);
+        const term=signedTerm(index===0?group.x:group.c,index===0);
+        return h("button",{key:index,type:"button",
+          className:tile+" "+(done?"bg-emerald-50 border-emerald-300 text-emerald-800":hoverTarget===index?"bg-indigo-100 border-indigo-600 ring-2 ring-indigo-400":"bg-white border-slate-300 "+(factorSelected?"border-dashed border-indigo-500":"")),
+          "aria-label":targetNames[index]+" "+term+(done?", già sviluppato":", destinazione del fattore"),
+          onDragOver:event=>{event.preventDefault();event.dataTransfer.dropEffect="copy";if(!done)setHoverTarget(index);},
+          onDragLeave:()=>setHoverTarget(v=>v===index?null:v),
+          onDrop:event=>dropFactor(event,index),
+          onClick:()=>{if(done){setMessage("Questo termine è già stato moltiplicato.");return;}if(factorSelected)distribute(index);else setMessage("Seleziona prima il fattore esterno, oppure trascinalo direttamente qui.");}},
+          term,done?h("span",{className:"ml-1 text-base font-bold","aria-hidden":true},"✓"):null);
+      }
+      function renderSide(parts,side){
+        return h("div",{className:"flex flex-wrap items-center justify-center gap-2 min-w-0","aria-label":side==="A"?"Primo membro":"Secondo membro"},
+          ...parts.map((p,i)=>{
+            const id=side+i;
+            if(id===group.id)return h("div",{key:id,className:"flex flex-wrap items-center justify-center gap-1 rounded-2xl border-2 border-indigo-200 bg-white p-2"},
+              i>0&&group.k>0?h("span",{className:"font-serif text-3xl"},"+"):null,
+              factorTile(),
+              h("span",{className:"font-serif text-4xl","aria-hidden":true},"("),
+              targetTile(0),
+              group.c>0?h("span",{className:"font-serif text-3xl","aria-hidden":true},"+"):null,
+              targetTile(1),
+              h("span",{className:"font-serif text-4xl","aria-hidden":true},")"));
+            const text=expressionLinear([p],expanded.includes(id)?[side+"0"]:[],side);
+            return h("span",{key:id,className:"font-serif text-3xl md:text-4xl text-slate-700"},
+              (i>0&&!text.startsWith("−")?" + ":"")+text);
+          }));
+      }
+      return h("section",{className:"space-y-5 max-w-5xl mx-auto"},header,
+        h("div",{className:"space-y-4 rounded-[2rem] border-2 border-dashed border-slate-200 bg-slate-50 p-4 md:p-6"},
           h("p",{className:"text-sm font-black text-indigo-700"},"1 · Sviluppa le parentesi — "+(groupIndex+1)+" di "+groups.length),
-          formula(current,"text-slate-700"),
-          h("div",{className:"rounded-2xl bg-indigo-50 p-4 space-y-3"},
-            h("p",{className:"font-bold text-indigo-900"},"Moltiplica il fattore esterno per entrambi i termini della parentesi."),
-            formula(numberLinear(group.k)+" · ("+expressionLinear([[null,group.x,group.c]])+")"),
-            part===1?h("p",{className:"font-semibold text-emerald-800"},"Coefficiente di x: "+numberLinear(group.k*group.x)+" ✓"):null,
-            h("p",{className:"font-bold"},part===0?"Quanto vale il coefficiente di x?":"Quanto vale il termine noto?"),
-            formula(numberLinear(group.k)+" · ("+numberLinear(v)+") = ?"),
-            h("div",{className:"flex justify-center flex-wrap gap-3"},choicesLinear(correct,group.k,v).map(n=>button(numberLinear(n),()=>answer(n),false,"choice"+n))),
+          h("p",{className:"text-center font-semibold text-slate-700"},"Trascina il fattore esterno su ciascun termine della parentesi. Puoi anche selezionarlo e poi toccare il termine."),
+          h("div",{className:"flex flex-wrap items-center justify-center gap-3 md:gap-5 py-5","aria-label":"Equazione con parentesi interattive"},
+            renderSide(meta.left,"A"),h("span",{className:"font-serif text-5xl text-slate-500"},problem.operator),renderSide(meta.right,"B")),
+          h("div",{className:"rounded-2xl border border-slate-200 bg-white p-4 space-y-3"},
+            h("p",{className:"font-bold text-slate-700"},"Prodotti della parentesi"),
+            h("div",{className:"grid grid-cols-2 gap-3"},
+              ...[0,1].map(index=>h("div",{key:index,className:"rounded-xl border-2 p-3 text-center "+(distributed.includes(index)?"border-emerald-300 bg-emerald-50":"border-dashed border-slate-200")},
+                h("p",{className:"text-sm font-semibold text-slate-700"},targetNames[index]),
+                distributed.includes(index)?h("div",{className:"space-y-1"},
+                  formula(numberLinear(group.k)+" · ("+signedTerm(index===0?group.x:group.c,index===0)+")"),
+                  formula("= "+signedTerm(group.k*(index===0?group.x:group.c),index===0),"text-emerald-800")):
+                  h("p",{className:"py-3 text-slate-500"},"Da sviluppare")))),
             feedback(message),
-            button("Aiuto",()=>setShowHint(x=>!x),showHint),
-            showHint?h("p",{className:"text-slate-700"},"Applica k(ax + b) = (k · a)x + k · b. Segni uguali danno un prodotto positivo; segni diversi un prodotto negativo."):null
+            button("Aiuto",()=>setShowHint(v=>!v),showHint),
+            showHint?h("p",{className:"rounded-xl bg-indigo-50 p-3 text-indigo-900"},"Moltiplica il fattore per ogni termine: k(ax + b) = (k · a)x + k · b. Segni uguali danno un prodotto positivo; segni diversi un prodotto negativo."):null
           )
         )
       );
     }
-    if(!solved&&meta.a.x===meta.b.x){
+    if(!solved&&constantComparison!==null){
       const truth=meta.solution.kind==="all";
-      const remaining=numberLinear(meta.a.c)+" "+problem.operator+" "+numberLinear(meta.b.c);
+      const remaining=constantComparison;
       function answer(value){if(value!==truth){setMessage("Controlla se il confronto tra i due numeri è vero o falso.");return;}setMessage("");setSolved(true);}
       return h("section",{className:"space-y-5 max-w-4xl mx-auto"},header,
         h("h3",{className:"font-black text-indigo-700"},"2 · Riduci i termini simili"),
         formula(current),
-        formula(expressionLinear([[null,meta.a.x,meta.a.c]])+" "+problem.operator+" "+expressionLinear([[null,meta.b.x,meta.b.c]]),"bg-slate-50 rounded-xl p-3"),
-        h("p",{className:"font-semibold"},"I termini con x sono uguali nei due membri. Sottraendo lo stesso termine da entrambi, la x scompare."),
+        h("p",{className:"font-semibold"},"Hai eliminato i termini con x attraverso le operazioni sui due membri. Ora valuta il confronto numerico."),
         formula(remaining),
         h("p",{className:"font-bold"},"Il confronto rimasto è vero o falso?"),
         h("div",{className:"flex flex-wrap gap-2"},button("Vero: tutti i valori di x",()=>answer(true)),button("Falso: nessun valore di x",()=>answer(false))),
@@ -771,7 +822,16 @@ function createLinearExercise(React,DraggableSolver){
       h("h3",{className:"font-black text-indigo-700"},"2 · Riduci i termini simili e isola la x"),
       formula(current,"bg-slate-50 rounded-xl p-3"),
       h("p",{className:"text-center text-slate-700 font-semibold"},"Trascina o seleziona i termini. Se dividi una disequazione per un numero negativo, il verso cambia."),
-      h(DraggableSolver,{initialSideA:meta.sideA,initialSideB:meta.sideB,initialOperator:problem.operator,onStepComplete:(_latex,description)=>setVoiceMessage(description),onComplete:solverComplete})
+      h(DraggableSolver,{initialSideA:meta.sideA,initialSideB:meta.sideB,initialOperator:problem.operator,onStepComplete:(latex,description)=>{
+        // La x deve essere cancellata realmente mediante trascinamento e somme.
+        // Attendiamo un solo numero per membro, anche se rappresentato da una frazione.
+        const atom=String.raw`(?:-?\d+|-?\\frac\{\d+\}\{\d+\})`;
+        const pattern=new RegExp("^\\s*"+atom+"\\s*(?:=|<|>|≤|≥)\\s*"+atom+"\\s*$");
+        if(meta.a.x===meta.b.x&&pattern.test(latex)){
+          setConstantComparison(latex.replace(/\\frac\{(\d+)\}\{(\d+)\}/g,"$1/$2"));
+          setVoiceMessage("La x è scomparsa. Verifica se il confronto numerico è vero oppure falso.");
+        }else setVoiceMessage(description);
+      },onComplete:solverComplete})
     );
   };
 }
