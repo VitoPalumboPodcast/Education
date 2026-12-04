@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cruciverba Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="topbar">
+      <a href="./" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Cruciverba Lab</a>
+      <nav class="topnav" aria-label="Navigazione">
+        <a href="./">Biblioteca dei cruciverba</a>
+        <a href="../">App didattiche</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Crea un cruciverba</h1>
+      <p>Carica parole e indizi per creare una griglia da risolvere o stampare.</p>
+    </section>
+    <div class="workspace">
+      <div class="controls">
+        <section class="panel">
+          <div class="section-title"><h2>Importa un file</h2></div>
+          <p class="note">Allega il modello e i tuoi appunti all’IA che usi di solito. Ricarica qui il file Markdown che ti restituisce.</p>
+          <div class="file-actions field-footer">
+            <a class="file-label" href="./modello-cruciverba.md" download="modello-cruciverba.md">Scarica modello .md</a>
+            <input id="file" class="sr-only" type="file" accept=".txt,.md,text/plain,text/markdown">
+            <label for="file" class="file-label">Carica .md o .txt</label>
+          </div>
+          <details id="plain-text" class="plain-text">
+            <summary>Estrai le parole da un testo</summary>
+            <label class="sr-only" for="source">Testo di partenza</label>
+            <textarea id="source" rows="6" maxlength="4000" placeholder="Incolla qui appunti o un estratto di una dispensa."></textarea>
+            <div class="field-footer">
+              <button type="button" class="quiet" id="example">Carica esempio</button>
+              <span id="count" aria-hidden="true">0 / 4.000</span>
+            </div>
+            <div class="options">
+              <label>Numero di parole <select id="target"><option>6</option><option selected>10</option><option>14</option></select></label>
+            </div>
+            <div class="actions">
+              <button type="button" class="outline" id="extract">Estrai dal testo</button>
+            </div>
+          </details>
+          <p role="status" id="source-status" class="status"></p>
+        </section>
+        <section class="panel words">
+          <h2>Parole e definizioni</h2>
+          <label for="entries">Una coppia per riga, nel formato <code>PAROLA | definizione</code>.</label>
+          <textarea id="entries" rows="7" spellcheck="false" maxlength="5200" placeholder="MARTE | Il pianeta noto per il suo colore rosso"></textarea>
+          <button type="button" class="primary" id="build">Crea la griglia</button>
+          <p role="status" id="entry-status" class="status"></p>
+        </section>
+      </div>
+      <section class="panel preview" aria-labelledby="preview-title">
+        <div class="section-title">
+          <h2 id="preview-title">Cruciverba</h2>
+          <div class="actions" id="preview-actions" hidden>
+            <button class="quiet" type="button" id="solution" aria-pressed="false">Mostra soluzione</button>
+            <button class="outline" type="button" id="print">Stampa</button>
+          </div>
+        </div>
+        <div id="placeholder" class="empty">
+          <div class="sample" aria-hidden="true"><span></span><i></i><span></span><span></span><i></i><i></i><i></i><i></i><span></span><i></i><span></span><i></i><span></span><i></i><i></i><i></i></div>
+          <p>La griglia apparirà qui.</p>
+        </div>
+        <p id="summary" class="note"></p>
+        <div class="grid-scroll" id="grid"></div>
+        <div class="clues" id="clues"></div>
+      </section>
+    </div>
+  </main>
+  <div id="printout"></div>
+</body>
+</html>

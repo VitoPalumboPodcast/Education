@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca · Cruciverba Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./biblioteca/catalogo.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="topbar">
+      <a href="./" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Cruciverba Lab</a>
+      <nav class="topnav" aria-label="Navigazione"><a href="../">App didattiche</a><a href="./generatore.html">Crea un cruciverba</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Biblioteca dei cruciverba</h1>
+      <p>Scegli una classe e una materia. Puoi risolvere la griglia qui o stamparla.</p>
+    </section>
+    <div class="library-layout">
+      <section class="panel library" aria-labelledby="library-title">
+        <h2 id="library-title">Trova un cruciverba</h2>
+        <div class="options">
+          <label>Classe <select id="year"><option value="">Tutte</option></select></label>
+          <label>Materia <select id="subject"><option value="">Tutte</option></select></label>
+        </div>
+        <p id="results" class="status" role="status">Caricamento dei cruciverba…</p>
+        <ul class="library-list" id="catalog"></ul>
+      </section>
+      <section class="panel preview" id="puzzle" aria-labelledby="puzzle-title">
+        <div class="section-title">
+          <h2 id="puzzle-title">Cruciverba</h2>
+          <div class="actions" id="preview-actions" hidden>
+            <button type="button" class="quiet" id="solution" aria-pressed="false">Mostra soluzione</button>
+            <button type="button" class="outline" id="print">Stampa</button>
+          </div>
+        </div>
+        <div class="empty" id="placeholder">
+          <div class="sample" aria-hidden="true"><span></span><i></i><span></span><span></span><i></i><i></i><i></i><i></i><span></span><i></i><span></span><i></i><span></span><i></i><i></i><i></i></div>
+          <p>Apri un cruciverba dal catalogo.</p>
+        </div>
+        <p id="summary" class="note"></p>
+        <div class="grid-scroll" id="grid"></div>
+        <div class="clues" id="clues"></div>
+      </section>
+    </div>
+  </main>
+  <div id="printout"></div>
+</body>
+</html>
