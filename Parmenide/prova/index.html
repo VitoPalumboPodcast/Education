@@ -319,7 +319,7 @@ function currentSpeech(){
     const choices=question.options.map(([label],i)=>{
       const option=label.replace(/[.!?…]+$/u,'');
       const text=i?'Oppure '+option[0].toLocaleLowerCase('it-IT')+option.slice(1)+'?':option+'?';
-      return {text,pause_ms:520};
+      return {text,pause_ms:520,rising:true};
     });
     if(optionsOnly)return recording(question.id+'_opzioni',choices);
     return recording(question.id,[{text:prompt,pause_ms:720},...choices]);
@@ -340,7 +340,7 @@ function speak(){
   audioOn=true;
   const {clip,text}=currentSpeech();
   const request=token;
-  const revision=location.protocol==='file:'?'':'?v=pause';
+  const revision=location.protocol==='file:'?'':'?v=intonazione';
   const player=new Audio('assets/audio/nicola/'+clip+'.mp3'+revision);
   currentAudio=player;
 
