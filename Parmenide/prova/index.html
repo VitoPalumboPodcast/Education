@@ -93,8 +93,8 @@ const questions=[
 {id:'q07',q:'Questa figura può essere un triangolo?',view:'square',chain:[step('rule','REGOLA','Un triangolo ha esattamente tre lati.')],options:[['Sì','Se fosse un triangolo, avrebbe tre lati. Ma ne ha quattro: l’ipotesi è in contraddizione con la regola.',false],['No','Esatto: se fosse un triangolo avrebbe tre lati, ma ne ha quattro.',true]]},
 {id:'q08',q:'Come funziona il ragionamento per assurdo?',view:'square-recap',chain:[step('hyp','E SE…?','Se la figura fosse un triangolo, avrebbe tre lati.'),step('conflict','MA…','La figura ha quattro lati.'),step('conclusion','QUINDI…','Non può essere un triangolo.')]},
 {id:'q09',q:'L’Essere può nascere?',text:'Hai immaginato che il quadrato fosse un triangolo. Contare i lati ti ha mostrato che era impossibile. Ora prova lo stesso ragionamento con l’Essere.'},
-{id:'q11',q:'Da dove potrebbe nascere l’Essere?',chain:[H],options:[['Dall’Essere o dal non Essere','Esatto. O nasce da qualcosa che esiste già, oppure nasce dal nulla.',true],['Soltanto dal nulla','Prima di decidere, considera anche l’altra possibilità: potrebbe nascere da qualcosa che esiste già?',false],['Non so','Considera queste due possibilità: nascere da qualcosa che esiste già oppure nascere dal nulla.',null]]},
-{id:'q12',q:'E se l’Essere derivasse da qualcosa che esiste già?',chain:[step('rule','PRINCIPIO DI PARMENIDE',P1)],options:[['L’Essere ci sarebbe già','Esatto. Se qualcosa esisteva già, l’Essere non avrebbe avuto un inizio.',true],['L’Essere nascerebbe dal nulla','Se c’è già qualcosa che esiste, la sua origine non è il nulla.',false]]},
+{id:'q11',q:'Da dove potrebbe nascere l’Essere?',chain:[H],options:[['Dall’Essere o dal non Essere','Esatto. O nasce da qualcosa che esiste già, oppure nasce dal nulla.',true],['Soltanto dal nulla','Considera queste due possibilità: nascere da qualcosa che esiste già oppure nascere dal nulla.',false],['Non so','Considera queste due possibilità: nascere da qualcosa che esiste già oppure nascere dal nulla.',null]]},
+{id:'q12',q:'E se l’Essere derivasse da qualcosa che esiste già?',chain:[step('rule','PRINCIPIO DI PARMENIDE',P1)],options:[['L’Essere ci sarebbe già','Esatto. Se qualcosa esisteva già, l’Essere non avrebbe avuto un inizio.',true],['L’Essere nascerebbe dal nulla','Se qualcosa esisteva già, l’Essere non avrebbe avuto un inizio.',false]]},
 {id:'q13',q:'L’Essere può nascere dal nulla?',chain:[step('hyp','IPOTESI','Supponiamo che dal nulla nasca qualcosa.'),R],options:[['Sì','Per Parmenide, il non Essere non esiste e non può dare origine a qualcosa.',false],['No','Esatto. Per Parmenide, il non Essere non esiste e non può dare origine a qualcosa.',true]]},
 {id:'q14',q:'Che cosa conclude Parmenide?',branch:origins,options:[['L’Essere non può nascere','Esatto. Se c’era già, non stava nascendo. E dal nulla non può nascere.',true],['L’Essere è nato dal nulla','Per Parmenide, il nulla non può dare origine all’Essere.',false]]},
 {id:'q15',q:'Perché l’Essere non può nascere?',branch:origins,text:'Per queste due ragioni Parmenide dice che l’Essere è ingenerato, cioè che non ha avuto un inizio.'},
@@ -169,7 +169,7 @@ function speak(){
   audioOn=true;
   const {clip,text,versioned}=currentSpeech();
   const request=token;
-  const revision=versioned&&location.protocol!=='file:'?'?v=2':'';
+  const revision=versioned&&location.protocol!=='file:'?'?v=3':'';
   const player=new Audio('assets/audio/'+clip+'.mp3'+revision);
   currentAudio=player;
 
