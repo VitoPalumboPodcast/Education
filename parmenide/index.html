@@ -36,7 +36,7 @@ button:disabled{background:#eceff1;color:#56626d;border-color:#a6adb3;cursor:def
 #intro-text{max-width:65ch;color:var(--muted)}
 #levels{margin-top:.65rem}
 .principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-bottom:.75rem;scroll-margin-top:.5rem}
-.principles>div{background:#e7f2fb;border:1px solid #acc6d9;border-left:4px solid var(--blue);border-radius:.5rem;padding:.53rem .65rem}
+.principles>div[id]{background:#e7f2fb;border:1px solid #acc6d9;border-left:4px solid var(--blue);border-radius:.5rem;padding:.53rem .65rem}
 .principles strong{display:block;font-size:.95rem;line-height:1.35}
 .principles .linked,.principles .speaking{outline:2px solid var(--blue);outline-offset:-2px}
 .layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:.75rem}
@@ -83,7 +83,6 @@ button:disabled{background:#eceff1;color:#56626d;border-color:#a6adb3;cursor:def
 .teacher label{display:block;margin:.4rem 0}
 .teacher input{inline-size:1.1em;block-size:1.1em}
 .teacher .controls{margin-top:.55rem}
-textarea{display:block;width:100%;min-height:4.3rem;padding:.45rem;border:1px solid #7894aa;border-radius:.35rem;font:inherit;color:var(--ink)}
 @keyframes appear{from{opacity:.55}to{opacity:1}}
 @media(max-width:46rem){.layout{grid-template-columns:minmax(0,1fr)}.dialogue{grid-row:1;min-height:0}#transcript{min-height:0}}
 @media(max-width:30rem){:root{font-size:100%}.wrap{width:calc(100% - 1rem)}.principles>div{padding:.35rem}.step{grid-template-columns:1fr;gap:.1rem}.step-label small{display:inline;margin-left:.35rem}.preferences button,.preferences a{font-size:.79rem}.branches{grid-template-columns:1fr}}
@@ -152,7 +151,8 @@ dialog::backdrop{background:#13273066}
 .principle-quote{background:#e7f2fb}
 .conclusion,.contradiction{padding:.45rem;margin-top:.55rem;border-radius:.35rem;background:#eaf5eb;color:#254d32}
 .contradiction{background:#fce9e6;color:#77342a}
-.inference.speaking{outline:2px solid var(--focus)}
+.inference.speaking,.inference .speaking{outline:2px solid var(--focus)}
+#principles-status:empty{display:none}
 @media(max-width:30rem){.wrap{width:calc(100% - 1rem)}.mast .brand{font-size:1.1rem}.mast button:not(.brand),.menu>summary{font-size:.78rem;padding-inline:.42rem}.room button{font-size:.72rem}.fork{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -177,16 +177,19 @@ dialog::backdrop{background:#13273066}
     <h2 id="principles-title">I due principi di Parmenide</h2>
     <div id="p1"><span class="eyebrow">Principio 1</span><strong>L’Essere è e non può non essere.</strong></div>
     <div id="p2"><span class="eyebrow">Principio 2</span><strong>Il non Essere non è e non può essere.</strong></div>
-    <form method="dialog"><button type="submit">Chiudi</button></form>
+    <div class="controls">
+      <button id="principles-listen" type="button">Ascolta i principi</button>
+      <button id="principles-close" type="button">Chiudi i principi</button>
+    </div>
+    <p id="principles-status" role="status"></p>
   </dialog>
   <div class="lesson panel">
     <aside class="panel dialogue" aria-label="Dialogo e audio">
       <div class="speaker"><span id="speaker"></span><span id="turn" hidden></span></div>
       <p id="transcript" aria-live="polite" tabindex="-1"></p>
       <div class="controls" id="player">
-        <button id="listen" type="button" class="primary">Ascolta</button>
-        <button id="pause" type="button" disabled>Pausa</button>
-        <button id="repeat" type="button">Ripeti</button>
+        <button id="listen" type="button" class="primary" aria-describedby="audio-status">Ascolta il percorso</button>
+        <button id="repeat" type="button">Riascolta il passaggio</button>
       </div>
       <p id="audio-status" role="status"></p>
     </aside>
@@ -215,7 +218,7 @@ dialog::backdrop{background:#13273066}
     <p class="fine">I dialoghi sono ricostruzioni didattiche. Le immagini degli oggetti sono generate con ChatGPT.</p>
   </details>
 </main>
-<script id="lesson-data" type="application/json">{"clips":{"C01":{"role":"G","text":"L'Essere è e non può non essere. Il non Essere non è e non può essere."},"C02":{"role":"G","text":"Proviamo a ragionare come Parmenide. Non devi essere per forza d'accordo con lui."},"C03":{"role":"G","text":"Quale frase dobbiamo considerare come ipotesi?"},"C04":{"role":"G","text":"Se accetti questa ipotesi, che cosa dovrebbe succedere?"},"C05":{"role":"G","text":"Quale principio entra in conflitto con questa conseguenza?"},"C06":{"role":"G","text":"Ora rifiuta l'ipotesi che ha portato alla contraddizione. Che cosa concludi?"},"C07":{"role":"G","text":"L'ordine delle frasi è coerente. Ora prova a spiegare il collegamento con le tue parole."},"C08":{"role":"G","text":"Controlliamo un passaggio alla volta. Puoi cambiare posizione alle tessere."},"C09":{"role":"G","text":"Puoi riprovare, chiedere un indizio oppure vedere il modello spiegato."},"C10":{"role":"G","text":"Hai scelto di vedere il modello. Segui i passaggi e poi prova a ricostruirli."},"C12":{"role":"G","text":"Fermiamoci qui. Puoi riascoltare oppure continuare quando vuoi."},"C13":{"role":"G","text":"Racconta il ragionamento usando se, ma e quindi."},"C14":{"role":"G","text":"La parola filosofica dà un nome alla conclusione che abbiamo ricavato."},"M01_01":{"role":"G","text":"Tocca gli oggetti uno alla volta per toglierli dalla stanza."},"M01_02":{"role":"I","text":"Non ci sono più mobili. Però ci sono ancora lo spazio, le pareti e l'aria."},"M01_03":{"role":"G","text":"Una stanza senza mobili è il nulla assoluto?"},"M01_04":{"role":"G","text":"Il nulla assoluto è l’assenza di tutto. Non possiamo mostrarlo come se fosse un oggetto."},"M01_05":{"role":"P","text":"Per me l'Essere è, e il non Essere non è."},"M01_06":{"role":"G","text":"Pensa a un foglio bianco. Non ci sono parole scritte. Ma è davvero il nulla?"},"M02_01":{"role":"G","text":"Nel nostro gioco tutti i biglietti validi hanno un timbro. Questo biglietto non ha il timbro."},"M02_02":{"role":"I","text":"Supponiamo che questo biglietto sia valido."},"M02_03":{"role":"G","text":"Se fosse valido, che cosa dovrebbe avere?"},"M02_04":{"role":"G","text":"Dovrebbe avere il timbro, perché è la regola."},"M02_05":{"role":"I","text":"Ma il biglietto non ha il timbro. L'ipotesi contraddice la regola."},"M02_06":{"role":"G","text":"Se la regola è vera, che cosa possiamo concludere?"},"M02_07":{"role":"G","text":"Il biglietto non è valido. Abbiamo rifiutato l'ipotesi perché porta a una contraddizione."},"M02_08":{"role":"G","text":"Nel ragionamento per assurdo supponiamo che sia vera l’idea opposta a quella che vogliamo dimostrare. Se l’ipotesi porta a una contraddizione, la respingiamo."},"M03_01":{"role":"G","text":"L'Essere, cioè la realtà in senso assoluto, può avere un inizio? Proviamo a immaginare che sia nato."},"M03_02":{"role":"I","text":"Supponiamo che l'Essere sia nato."},"M03_03":{"role":"G","text":"Se fosse nato, da dove potrebbe derivare?"},"M03_04":{"role":"P","text":"Se l’Essere derivasse da qualcosa che esiste già, esisterebbe già e non starebbe nascendo. Se invece derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa."},"M03_05":{"role":"P","text":"Il non Essere non è e non può essere. Dal nulla, quindi, non può nascere niente."},"M03_06":{"role":"G","text":"Quale principio esclude la nascita dal nulla?"},"M03_07":{"role":"P","text":"L’Essere non può essere nato."},"M03_08":{"role":"G","text":"L’Essere è ingenerato, cioè non è nato e non ha avuto un inizio."},"M03_09":{"role":"G","text":"Ricostruisci il ragionamento con le tessere. Poi spiega perché, secondo Parmenide, l’Essere non può nascere."},"M00_01":{"role":"G","text":"Parmenide è un filosofo greco vissuto a Elea, nella Magna Grecia, tra il sesto e il quinto secolo avanti Cristo."},"M11_01":{"role":"G","text":"Sposta il pallone da A a B. Osserva dove si trova prima e dopo."},"M11_03":{"role":"I","text":"Il pallone non è più in A. Si trova in B."},"M11_04":{"role":"I","text":"Il pallone esiste ancora dopo essersi spostato dal punto A al punto B?"},"M11_05":{"role":"I","text":"Il pallone non è più in A. Questa frase descrive dove si trova."},"M11_06":{"role":"G","text":"Non essere in un luogo è diverso da non esistere affatto. Quando discutiamo il movimento, possiamo partire da una domanda: ogni cambiamento richiede che qualcosa smetta di esistere?"},"about":{"role":"G","text":"Parmenide studia l’Essere, cioè la realtà in senso assoluto. Si chiede se questa realtà possa cambiare. Eraclito, invece, cerca un ordine nel cambiamento."},"challenge":{"role":"G","text":"Supponiamo che l’Essere sia nato dal nulla. Quale frase entra in conflitto con un principio di Parmenide?"},"room_question":{"role":"G","text":"Che cosa rimane nella stanza dopo aver tolto gli oggetti? Descrivi quello che vedi."},"summary_nothing":{"role":"G","text":"Un foglio bianco esiste anche se non ci sono parole. Allo stesso modo, una stanza vuota esiste anche se non ci sono mobili. Il nulla assoluto è l’assenza di tutto."},"origin_being":{"role":"P","text":"Se l’Essere derivasse da qualcosa che esiste già, esisterebbe già e non starebbe nascendo."},"origin_nothing":{"role":"P","text":"Resta l’altra possibilità. Se l’Essere derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa."},"explain_birth":{"role":"G","text":"Spiega perché l’Essere non può essere nato. Considera entrambe le possibilità: nascere da qualcosa che esiste già oppure nascere dal nulla."},"summary_birth":{"role":"G","text":"Se l’Essere derivasse da ciò che esiste già, non sarebbe una nascita. Dal nulla, per Parmenide, non può nascere niente. Per questo l’Essere è ingenerato, cioè senza inizio."},"ticket_rebuild":{"role":"G","text":"Ricostruisci con le tessere il ragionamento sul biglietto. Parti dall’ipotesi che il biglietto sia valido."},"reason_ticket":{"role":"G","text":"Tutti i pass autorizzati hanno un codice. Questo pass non lo ha. Che cosa concludi e perché?"},"reason_birth":{"role":"G","text":"Spiega perché, secondo Parmenide, l’Essere non può nascere. Collega i passaggi usando se, ma e quindi."},"ticket_rule":{"role":"G","text":"Quale osservazione entra in conflitto con la regola del timbro?"},"cue_hypothesis":{"role":"G","text":"Cerca la frase che inizia con «Supponiamo»."},"cue_consequence":{"role":"G","text":"Chiediti che cosa seguirebbe se l’ipotesi fosse vera."},"cue_conflict":{"role":"G","text":"Cerca la frase che mostra il conflitto con la regola o con il principio."},"cue_conclusion":{"role":"G","text":"Cerca la conclusione che rifiuta l’ipotesi."},"room_hint":{"role":"G","text":"Che cosa vedi nella stanza anche senza mobili?"},"room_answer":{"role":"G","text":"Restano le pareti e lo spazio. Per questo la stanza vuota è diversa dal nulla."},"stamp_hint":{"role":"G","text":"Rileggi la regola del gioco."},"stamp_answer":{"role":"G","text":"La regola dice che ogni biglietto valido deve avere un timbro."},"ticket_hint":{"role":"G","text":"Può essere valido un biglietto a cui manca ciò che la regola richiede?"},"ticket_answer":{"role":"G","text":"Il biglietto è senza timbro. La regola richiede un timbro, quindi il biglietto non è valido."},"origin_hint":{"role":"G","text":"Prima della nascita, che cosa potrebbe esserci?"},"origin_answer":{"role":"G","text":"Le due possibilità sono nascere da qualcosa che esiste già oppure nascere dal nulla."},"principle_hint":{"role":"G","text":"Quale dei due principi parla del non Essere?"},"principle_answer":{"role":"G","text":"Il secondo principio dice che il non Essere non è e non può essere. Perciò, secondo Parmenide, dal nulla non può nascere niente."},"conflict_hint":{"role":"G","text":"In quale frase il nulla viene trattato come origine?"},"conflict_answer":{"role":"G","text":"La frase «L’Essere dovrebbe derivare dal nulla» entra in conflitto con il secondo principio."},"conclusion_hint":{"role":"G","text":"Quale risposta rifiuta l’ipotesi da cui sei partito?"},"conclusion_answer":{"role":"G","text":"Dal nulla, per Parmenide, l’Essere non può nascere. Se l’Essere c’era già, non stava nascendo."},"ball_hint":{"role":"G","text":"Guarda il punto B. Che cosa vedi?"},"ball_answer":{"role":"G","text":"Il pallone è in B. Ha cambiato posizione e continua a esistere."}},"approved":{"C01":{"role":"G","text":"L'Essere è e non può non essere. Il non Essere non è e non può essere.","duration_ms":3924,"file":"assets/audio/paola/C01.mp3","source":"Piper · voce Paola"},"C02":{"role":"G","text":"Proviamo a ragionare come Parmenide. Non devi essere per forza d'accordo con lui.","duration_ms":4690,"file":"assets/audio/paola/C02.mp3","source":"Piper · voce Paola"},"C03":{"role":"G","text":"Quale frase dobbiamo considerare come ipotesi?","duration_ms":2438,"file":"assets/audio/paola/C03.mp3","source":"Piper · voce Paola"},"C04":{"role":"G","text":"Se accetti questa ipotesi, che cosa dovrebbe succedere?","duration_ms":2902,"file":"assets/audio/paola/C04.mp3","source":"Piper · voce Paola"},"C05":{"role":"G","text":"Quale principio entra in conflitto con questa conseguenza?","duration_ms":3181,"file":"assets/audio/paola/C05.mp3","source":"Piper · voce Paola"},"C06":{"role":"G","text":"Ora rifiuta l'ipotesi che ha portato alla contraddizione. Che cosa concludi?","duration_ms":4342,"file":"assets/audio/paola/C06.mp3","source":"Piper · voce Paola"},"C07":{"role":"G","text":"L'ordine delle frasi è coerente. Ora prova a spiegare il collegamento con le tue parole.","duration_ms":4702,"file":"assets/audio/paola/C07.mp3","source":"Piper · voce Paola"},"C08":{"role":"G","text":"Controlliamo un passaggio alla volta. Puoi cambiare posizione alle tessere.","duration_ms":3773,"file":"assets/audio/paola/C08.mp3","source":"Piper · voce Paola"},"C09":{"role":"G","text":"Puoi riprovare, chiedere un indizio oppure vedere il modello spiegato.","duration_ms":3332,"file":"assets/audio/paola/C09.mp3","source":"Piper · voce Paola"},"C10":{"role":"G","text":"Hai scelto di vedere il modello. Segui i passaggi e poi prova a ricostruirli.","duration_ms":4435,"file":"assets/audio/paola/C10.mp3","source":"Piper · voce Paola"},"C12":{"role":"G","text":"Fermiamoci qui. Puoi riascoltare oppure continuare quando vuoi.","duration_ms":3402,"file":"assets/audio/paola/C12.mp3","source":"Piper · voce Paola"},"C13":{"role":"G","text":"Racconta il ragionamento usando se, ma e quindi.","duration_ms":2624,"file":"assets/audio/paola/C13.mp3","source":"Piper · voce Paola"},"C14":{"role":"G","text":"La parola filosofica dà un nome alla conclusione che abbiamo ricavato.","duration_ms":3529,"file":"assets/audio/paola/C14.mp3","source":"Piper · voce Paola"},"M01_01":{"role":"G","text":"Tocca gli oggetti uno alla volta per toglierli dalla stanza.","duration_ms":3007,"file":"assets/audio/paola/M01_01.mp3","source":"Piper · voce Paola"},"M01_02":{"role":"I","text":"Non ci sono più mobili. Però ci sono ancora lo spazio, le pareti e l'aria.","duration_ms":4122,"file":"assets/audio/paola/M01_02.mp3","source":"Piper · voce Paola"},"M01_03":{"role":"G","text":"Una stanza senza mobili è il nulla assoluto?","duration_ms":2322,"file":"assets/audio/paola/M01_03.mp3","source":"Piper · voce Paola"},"M01_04":{"role":"G","text":"Il nulla assoluto è l’assenza di tutto. Non possiamo mostrarlo come se fosse un oggetto.","duration_ms":4725,"file":"assets/audio/paola/M01_04.mp3","source":"Piper · voce Paola"},"M01_05":{"role":"P","text":"Per me l'Essere è, e il non Essere non è.","duration_ms":2473,"file":"assets/audio/paola/M01_05.mp3","source":"Piper · voce Paola"},"M01_06":{"role":"G","text":"Pensa a un foglio bianco. Non ci sono parole scritte. Ma è davvero il nulla?","duration_ms":4180,"file":"assets/audio/paola/M01_06.mp3","source":"Piper · voce Paola"},"M02_01":{"role":"G","text":"Nel nostro gioco tutti i biglietti validi hanno un timbro. Questo biglietto non ha il timbro.","duration_ms":4319,"file":"assets/audio/paola/M02_01.mp3","source":"Piper · voce Paola"},"M02_02":{"role":"I","text":"Supponiamo che questo biglietto sia valido.","duration_ms":2218,"file":"assets/audio/paola/M02_02.mp3","source":"Piper · voce Paola"},"M02_03":{"role":"G","text":"Se fosse valido, che cosa dovrebbe avere?","duration_ms":2136,"file":"assets/audio/paola/M02_03.mp3","source":"Piper · voce Paola"},"M02_04":{"role":"G","text":"Dovrebbe avere il timbro, perché è la regola.","duration_ms":2717,"file":"assets/audio/paola/M02_04.mp3","source":"Piper · voce Paola"},"M02_05":{"role":"I","text":"Ma il biglietto non ha il timbro. L'ipotesi contraddice la regola.","duration_ms":3576,"file":"assets/audio/paola/M02_05.mp3","source":"Piper · voce Paola"},"M02_06":{"role":"G","text":"Se la regola è vera, che cosa possiamo concludere?","duration_ms":2601,"file":"assets/audio/paola/M02_06.mp3","source":"Piper · voce Paola"},"M02_07":{"role":"G","text":"Il biglietto non è valido. Abbiamo rifiutato l'ipotesi perché porta a una contraddizione.","duration_ms":4586,"file":"assets/audio/paola/M02_07.mp3","source":"Piper · voce Paola"},"M02_08":{"role":"G","text":"Nel ragionamento per assurdo supponiamo che sia vera l’idea opposta a quella che vogliamo dimostrare. Se l’ipotesi porta a una contraddizione, la respingiamo.","duration_ms":7964,"file":"assets/audio/paola/M02_08.mp3","source":"Piper · voce Paola"},"M03_01":{"role":"G","text":"L'Essere, cioè la realtà in senso assoluto, può avere un inizio? Proviamo a immaginare che sia nato.","duration_ms":5097,"file":"assets/audio/paola/M03_01.mp3","source":"Piper · voce Paola"},"M03_02":{"role":"I","text":"Supponiamo che l'Essere sia nato.","duration_ms":1765,"file":"assets/audio/paola/M03_02.mp3","source":"Piper · voce Paola"},"M03_03":{"role":"G","text":"Se fosse nato, da dove potrebbe derivare?","duration_ms":2276,"file":"assets/audio/paola/M03_03.mp3","source":"Piper · voce Paola"},"M03_04":{"role":"P","text":"Se l’Essere derivasse da qualcosa che esiste già, esisterebbe già e non starebbe nascendo. Se invece derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa.","duration_ms":8440,"file":"assets/audio/paola/M03_04.mp3","source":"Piper · voce Paola"},"M03_05":{"role":"P","text":"Il non Essere non è e non può essere. Dal nulla, quindi, non può nascere niente.","duration_ms":4319,"file":"assets/audio/paola/M03_05.mp3","source":"Piper · voce Paola"},"M03_06":{"role":"G","text":"Quale principio esclude la nascita dal nulla?","duration_ms":2334,"file":"assets/audio/paola/M03_06.mp3","source":"Piper · voce Paola"},"M03_07":{"role":"P","text":"L’Essere non può essere nato.","duration_ms":1660,"file":"assets/audio/paola/M03_07.mp3","source":"Piper · voce Paola"},"M03_08":{"role":"G","text":"L’Essere è ingenerato, cioè non è nato e non ha avuto un inizio.","duration_ms":3529,"file":"assets/audio/paola/M03_08.mp3","source":"Piper · voce Paola"},"M03_09":{"role":"G","text":"Ricostruisci il ragionamento con le tessere. Poi spiega perché, secondo Parmenide, l’Essere non può nascere.","duration_ms":5503,"file":"assets/audio/paola/M03_09.mp3","source":"Piper · voce Paola"},"M00_01":{"role":"G","text":"Parmenide è un filosofo greco vissuto a Elea, nella Magna Grecia, tra il sesto e il quinto secolo avanti Cristo.","duration_ms":5793,"file":"assets/audio/paola/M00_01.mp3","source":"Piper · voce Paola"},"M11_01":{"role":"G","text":"Sposta il pallone da A a B. Osserva dove si trova prima e dopo.","duration_ms":3611,"file":"assets/audio/paola/M11_01.mp3","source":"Piper · voce Paola"},"M11_03":{"role":"I","text":"Il pallone non è più in A. Si trova in B.","duration_ms":2752,"file":"assets/audio/paola/M11_03.mp3","source":"Piper · voce Paola"},"M11_04":{"role":"I","text":"Il pallone esiste ancora dopo essersi spostato dal punto A al punto B?","duration_ms":3425,"file":"assets/audio/paola/M11_04.mp3","source":"Piper · voce Paola"},"M11_05":{"role":"I","text":"Il pallone non è più in A. Questa frase descrive dove si trova.","duration_ms":3553,"file":"assets/audio/paola/M11_05.mp3","source":"Piper · voce Paola"},"M11_06":{"role":"G","text":"Non essere in un luogo è diverso da non esistere affatto. Quando discutiamo il movimento, possiamo partire da una domanda: ogni cambiamento richiede che qualcosa smetta di esistere?","duration_ms":9207,"file":"assets/audio/paola/M11_06.mp3","source":"Piper · voce Paola"},"about":{"role":"G","text":"Parmenide studia l’Essere, cioè la realtà in senso assoluto. Si chiede se questa realtà possa cambiare. Eraclito, invece, cerca un ordine nel cambiamento.","duration_ms":8382,"file":"assets/audio/paola/about.mp3","source":"Piper · voce Paola"},"challenge":{"role":"G","text":"Supponiamo che l’Essere sia nato dal nulla. Quale frase entra in conflitto con un principio di Parmenide?","duration_ms":5341,"file":"assets/audio/paola/challenge.mp3","source":"Piper · voce Paola"},"room_question":{"role":"G","text":"Che cosa rimane nella stanza dopo aver tolto gli oggetti? Descrivi quello che vedi.","duration_ms":4551,"file":"assets/audio/paola/room_question.mp3","source":"Piper · voce Paola"},"summary_nothing":{"role":"G","text":"Un foglio bianco esiste anche se non ci sono parole. Allo stesso modo, una stanza vuota esiste anche se non ci sono mobili. Il nulla assoluto è l’assenza di tutto.","duration_ms":8417,"file":"assets/audio/paola/summary_nothing.mp3","source":"Piper · voce Paola"},"origin_being":{"role":"P","text":"Se l’Essere derivasse da qualcosa che esiste già, esisterebbe già e non starebbe nascendo.","duration_ms":4423,"file":"assets/audio/paola/origin_being.mp3","source":"Piper · voce Paola"},"origin_nothing":{"role":"P","text":"Resta l’altra possibilità. Se l’Essere derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa.","duration_ms":5817,"file":"assets/audio/paola/origin_nothing.mp3","source":"Piper · voce Paola"},"explain_birth":{"role":"G","text":"Spiega perché l’Essere non può essere nato. Considera entrambe le possibilità: nascere da qualcosa che esiste già oppure nascere dal nulla.","duration_ms":6954,"file":"assets/audio/paola/explain_birth.mp3","source":"Piper · voce Paola"},"summary_birth":{"role":"G","text":"Se l’Essere derivasse da ciò che esiste già, non sarebbe una nascita. Dal nulla, per Parmenide, non può nascere niente. Per questo l’Essere è ingenerato, cioè senza inizio.","duration_ms":8963,"file":"assets/audio/paola/summary_birth.mp3","source":"Piper · voce Paola"},"ticket_rebuild":{"role":"G","text":"Ricostruisci con le tessere il ragionamento sul biglietto. Parti dall’ipotesi che il biglietto sia valido.","duration_ms":5166,"file":"assets/audio/paola/ticket_rebuild.mp3","source":"Piper · voce Paola"},"reason_ticket":{"role":"G","text":"Tutti i pass autorizzati hanno un codice. Questo pass non lo ha. Che cosa concludi e perché?","duration_ms":4957,"file":"assets/audio/paola/reason_ticket.mp3","source":"Piper · voce Paola"},"reason_birth":{"role":"G","text":"Spiega perché, secondo Parmenide, l’Essere non può nascere. Collega i passaggi usando se, ma e quindi.","duration_ms":5538,"file":"assets/audio/paola/reason_birth.mp3","source":"Piper · voce Paola"},"ticket_rule":{"role":"G","text":"Quale osservazione entra in conflitto con la regola del timbro?","duration_ms":3367,"file":"assets/audio/paola/ticket_rule.mp3","source":"Piper · voce Paola"},"cue_hypothesis":{"role":"G","text":"Cerca la frase che inizia con «Supponiamo».","duration_ms":2113,"file":"assets/audio/paola/cue_hypothesis.mp3","source":"Piper · voce Paola"},"cue_consequence":{"role":"G","text":"Chiediti che cosa seguirebbe se l’ipotesi fosse vera.","duration_ms":2891,"file":"assets/audio/paola/cue_consequence.mp3","source":"Piper · voce Paola"},"cue_conflict":{"role":"G","text":"Cerca la frase che mostra il conflitto con la regola o con il principio.","duration_ms":3715,"file":"assets/audio/paola/cue_conflict.mp3","source":"Piper · voce Paola"},"cue_conclusion":{"role":"G","text":"Cerca la conclusione che rifiuta l’ipotesi.","duration_ms":2403,"file":"assets/audio/paola/cue_conclusion.mp3","source":"Piper · voce Paola"},"room_hint":{"role":"G","text":"Che cosa vedi nella stanza anche senza mobili?","duration_ms":2392,"file":"assets/audio/paola/room_hint.mp3","source":"Piper · voce Paola"},"room_answer":{"role":"G","text":"Restano le pareti e lo spazio. Per questo la stanza vuota è diversa dal nulla.","duration_ms":4540,"file":"assets/audio/paola/room_answer.mp3","source":"Piper · voce Paola"},"stamp_hint":{"role":"G","text":"Rileggi la regola del gioco.","duration_ms":1695,"file":"assets/audio/paola/stamp_hint.mp3","source":"Piper · voce Paola"},"stamp_answer":{"role":"G","text":"La regola dice che ogni biglietto valido deve avere un timbro.","duration_ms":3007,"file":"assets/audio/paola/stamp_answer.mp3","source":"Piper · voce Paola"},"ticket_hint":{"role":"G","text":"Può essere valido un biglietto a cui manca ciò che la regola richiede?","duration_ms":3228,"file":"assets/audio/paola/ticket_hint.mp3","source":"Piper · voce Paola"},"ticket_answer":{"role":"G","text":"Il biglietto è senza timbro. La regola richiede un timbro, quindi il biglietto non è valido.","duration_ms":4760,"file":"assets/audio/paola/ticket_answer.mp3","source":"Piper · voce Paola"},"origin_hint":{"role":"G","text":"Prima della nascita, che cosa potrebbe esserci?","duration_ms":2728,"file":"assets/audio/paola/origin_hint.mp3","source":"Piper · voce Paola"},"origin_answer":{"role":"G","text":"Le due possibilità sono nascere da qualcosa che esiste già oppure nascere dal nulla.","duration_ms":4075,"file":"assets/audio/paola/origin_answer.mp3","source":"Piper · voce Paola"},"principle_hint":{"role":"G","text":"Quale dei due principi parla del non Essere?","duration_ms":2345,"file":"assets/audio/paola/principle_hint.mp3","source":"Piper · voce Paola"},"principle_answer":{"role":"G","text":"Il secondo principio dice che il non Essere non è e non può essere. Perciò, secondo Parmenide, dal nulla non può nascere niente.","duration_ms":6362,"file":"assets/audio/paola/principle_answer.mp3","source":"Piper · voce Paola"},"conflict_hint":{"role":"G","text":"In quale frase il nulla viene trattato come origine?","duration_ms":2682,"file":"assets/audio/paola/conflict_hint.mp3","source":"Piper · voce Paola"},"conflict_answer":{"role":"G","text":"La frase «L’Essere dovrebbe derivare dal nulla» entra in conflitto con il secondo principio.","duration_ms":4563,"file":"assets/audio/paola/conflict_answer.mp3","source":"Piper · voce Paola"},"conclusion_hint":{"role":"G","text":"Quale risposta rifiuta l’ipotesi da cui sei partito?","duration_ms":2833,"file":"assets/audio/paola/conclusion_hint.mp3","source":"Piper · voce Paola"},"conclusion_answer":{"role":"G","text":"Dal nulla, per Parmenide, l’Essere non può nascere. Se l’Essere c’era già, non stava nascendo.","duration_ms":4969,"file":"assets/audio/paola/conclusion_answer.mp3","source":"Piper · voce Paola"},"ball_hint":{"role":"G","text":"Guarda il punto B. Che cosa vedi?","duration_ms":2183,"file":"assets/audio/paola/ball_hint.mp3","source":"Piper · voce Paola"},"ball_answer":{"role":"G","text":"Il pallone è in B. Ha cambiato posizione e continua a esistere.","duration_ms":4110,"file":"assets/audio/paola/ball_answer.mp3","source":"Piper · voce Paola"}}}</script>
+<script id="lesson-data" type="application/json">{"clips":{"C01":{"role":"G","text":"L'Essere è e non può non essere. Il non Essere non è e non può essere."},"C02":{"role":"G","text":"Proviamo a ragionare come Parmenide. Non devi essere per forza d'accordo con lui."},"C03":{"role":"G","text":"Quale frase dobbiamo considerare come ipotesi?"},"C04":{"role":"G","text":"Se accetti questa ipotesi, che cosa dovrebbe succedere?"},"C05":{"role":"G","text":"Quale principio entra in conflitto con questa conseguenza?"},"C06":{"role":"G","text":"Ora rifiuta l'ipotesi che ha portato alla contraddizione. Che cosa concludi?"},"C07":{"role":"G","text":"L'ordine delle frasi è coerente. Ora prova a spiegare il collegamento con le tue parole."},"C08":{"role":"G","text":"Controlliamo un passaggio alla volta. Puoi cambiare posizione alle tessere."},"C09":{"role":"G","text":"Puoi riprovare, chiedere un indizio oppure vedere il modello spiegato."},"C10":{"role":"G","text":"Hai scelto di vedere il modello. Segui i passaggi e poi prova a ricostruirli."},"C12":{"role":"G","text":"Fermiamoci qui. Puoi riascoltare oppure continuare quando vuoi."},"C13":{"role":"G","text":"Racconta il ragionamento usando se, ma e quindi."},"C14":{"role":"G","text":"La parola filosofica dà un nome alla conclusione che abbiamo ricavato."},"M01_01":{"role":"G","text":"Tocca gli oggetti uno alla volta per toglierli dalla stanza."},"M01_02":{"role":"I","text":"Non ci sono più mobili. Però ci sono ancora lo spazio, le pareti e l'aria."},"M01_03":{"role":"G","text":"Una stanza senza mobili è il nulla assoluto?"},"M01_04":{"role":"G","text":"Il nulla assoluto è l’assenza di tutto. Non possiamo mostrarlo come se fosse un oggetto."},"M01_05":{"role":"P","text":"Per me l'Essere è, e il non Essere non è."},"M01_06":{"role":"G","text":"Pensa a un foglio bianco. Non ci sono parole scritte. Ma è davvero il nulla?"},"M02_01":{"role":"G","text":"Nel nostro gioco tutti i biglietti validi hanno un timbro. Questo biglietto non ha il timbro."},"M02_02":{"role":"I","text":"Supponiamo che questo biglietto sia valido."},"M02_03":{"role":"G","text":"Se fosse valido, che cosa dovrebbe avere?"},"M02_04":{"role":"G","text":"Dovrebbe avere il timbro, perché è la regola."},"M02_05":{"role":"I","text":"Ma il biglietto non ha il timbro. L'ipotesi contraddice la regola."},"M02_06":{"role":"G","text":"Se la regola è vera, che cosa possiamo concludere?"},"M02_07":{"role":"G","text":"Il biglietto non è valido. Abbiamo rifiutato l'ipotesi perché porta a una contraddizione."},"M02_08":{"role":"G","text":"Nel ragionamento per assurdo supponiamo che sia vera l’idea opposta a quella che vogliamo dimostrare. Se l’ipotesi porta a una contraddizione, la respingiamo."},"M03_01":{"role":"G","text":"L'Essere, cioè la realtà in senso assoluto, può avere un inizio? Proviamo a immaginare che sia nato."},"M03_02":{"role":"I","text":"Supponiamo che l'Essere sia nato."},"M03_03":{"role":"G","text":"Se fosse nato, da dove potrebbe derivare?"},"M03_04":{"role":"P","text":"Se l’Essere derivasse da qualcosa che esiste già, esisterebbe già e non starebbe nascendo. Se invece derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa."},"M03_05":{"role":"P","text":"Il non Essere non è e non può essere. Dal nulla, quindi, non può nascere niente."},"M03_06":{"role":"G","text":"Quale principio esclude la nascita dal nulla?"},"M03_07":{"role":"P","text":"L’Essere non può essere nato."},"M03_08":{"role":"G","text":"L’Essere è ingenerato, cioè non è nato e non ha avuto un inizio."},"M03_09":{"role":"G","text":"Ricostruisci il ragionamento con le tessere. Poi spiega perché, secondo Parmenide, l’Essere non può nascere."},"M00_01":{"role":"G","text":"Parmenide è un filosofo greco vissuto a Elea, nella Magna Grecia, tra il sesto e il quinto secolo avanti Cristo."},"M11_01":{"role":"G","text":"Sposta il pallone da A a B. Osserva dove si trova prima e dopo."},"M11_03":{"role":"I","text":"Il pallone non è più in A. Si trova in B."},"M11_04":{"role":"I","text":"Il pallone esiste ancora dopo essersi spostato dal punto A al punto B?"},"M11_05":{"role":"I","text":"Il pallone non è più in A. Questa frase descrive dove si trova."},"M11_06":{"role":"G","text":"Non essere in un luogo è diverso da non esistere affatto. Quando discutiamo il movimento, possiamo partire da una domanda: ogni cambiamento richiede che qualcosa smetta di esistere?"},"about":{"role":"G","text":"Parmenide studia l’Essere, cioè la realtà in senso assoluto. Si chiede se questa realtà possa cambiare. Eraclito, invece, cerca un ordine nel cambiamento."},"challenge":{"role":"G","text":"Supponiamo che l’Essere sia nato dal nulla. Quale frase entra in conflitto con un principio di Parmenide?"},"room_question":{"role":"G","text":"Che cosa rimane nella stanza dopo aver tolto gli oggetti? Descrivi quello che vedi."},"summary_nothing":{"role":"G","text":"Un foglio bianco esiste anche se non ci sono parole. Allo stesso modo, una stanza vuota esiste anche se non ci sono mobili. Il nulla assoluto è l’assenza di tutto."},"origin_being":{"role":"P","text":"Se l’Essere derivasse da qualcosa che esiste già, esisterebbe già e non starebbe nascendo."},"origin_nothing":{"role":"P","text":"Resta l’altra possibilità. Se l’Essere derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa."},"explain_birth":{"role":"G","text":"Spiega perché l’Essere non può essere nato. Considera entrambe le possibilità: nascere da qualcosa che esiste già oppure nascere dal nulla."},"summary_birth":{"role":"G","text":"Se l’Essere derivasse da ciò che esiste già, non sarebbe una nascita. Dal nulla, per Parmenide, non può nascere niente. Per questo l’Essere è ingenerato, cioè senza inizio."},"ticket_rebuild":{"role":"G","text":"Ricostruisci con le tessere il ragionamento sul biglietto. Parti dall’ipotesi che il biglietto sia valido."},"reason_ticket":{"role":"G","text":"Tutti i pass autorizzati hanno un codice. Questo pass non lo ha. Che cosa concludi e perché?"},"reason_birth":{"role":"G","text":"Spiega perché, secondo Parmenide, l’Essere non può nascere. Collega i passaggi usando se, ma e quindi."},"ticket_rule":{"role":"G","text":"Quale osservazione entra in conflitto con la regola del timbro?"},"cue_hypothesis":{"role":"G","text":"Cerca la frase che inizia con «Supponiamo»."},"cue_consequence":{"role":"G","text":"Chiediti che cosa seguirebbe se l’ipotesi fosse vera."},"cue_conflict":{"role":"G","text":"Cerca la frase che mostra il conflitto con la regola o con il principio."},"cue_conclusion":{"role":"G","text":"Cerca la conclusione che rifiuta l’ipotesi."},"room_hint":{"role":"G","text":"Che cosa vedi nella stanza anche senza mobili?"},"room_answer":{"role":"G","text":"Restano le pareti e lo spazio. Per questo la stanza vuota è diversa dal nulla."},"stamp_hint":{"role":"G","text":"Rileggi la regola del gioco."},"stamp_answer":{"role":"G","text":"La regola dice che ogni biglietto valido deve avere un timbro."},"ticket_hint":{"role":"G","text":"Può essere valido un biglietto a cui manca ciò che la regola richiede?"},"ticket_answer":{"role":"G","text":"Il biglietto è senza timbro. La regola richiede un timbro, quindi il biglietto non è valido."},"origin_hint":{"role":"G","text":"Prima della nascita, che cosa potrebbe esserci?"},"origin_answer":{"role":"G","text":"Le due possibilità sono nascere da qualcosa che esiste già oppure nascere dal nulla."},"principle_hint":{"role":"G","text":"Quale dei due principi parla del non Essere?"},"principle_answer":{"role":"G","text":"Il secondo principio dice che il non Essere non è e non può essere. Perciò, secondo Parmenide, dal nulla non può nascere niente."},"conflict_hint":{"role":"G","text":"In quale frase il nulla viene trattato come origine?"},"conflict_answer":{"role":"G","text":"La frase «L’Essere dovrebbe derivare dal nulla» entra in conflitto con il secondo principio."},"conclusion_hint":{"role":"G","text":"Quale risposta rifiuta l’ipotesi da cui sei partito?"},"conclusion_answer":{"role":"G","text":"Dal nulla, per Parmenide, l’Essere non può nascere. Se l’Essere c’era già, non stava nascendo."},"ball_hint":{"role":"G","text":"Guarda il punto B. Che cosa vedi?"},"ball_answer":{"role":"G","text":"Il pallone è in B. Ha cambiato posizione e continua a esistere."},"room_future":{"role":"G","text":"La stanza potrebbe essere arredata di nuovo. Per capire se è il nulla, però, guarda che cosa esiste adesso."},"stamp_signature":{"role":"G","text":"In questo esempio la firma non conta. Cerca il segno che il controllore deve trovare sul biglietto."},"stamp_date":{"role":"G","text":"La regola del gioco non parla di una data. Pensa a quale segno deve lasciare il controllore sul biglietto."},"ticket_rule_applies":{"role":"G","text":"Possiamo usare la regola proprio perché sappiamo che il timbro manca. Confronta quello che vedi con quello che la regola richiede."},"ticket_tiles":{"role":"G","text":"Ricostruisci il ragionamento sul biglietto. Scegli una tessera, poi scegli il punto in cui metterla. Quando hai formato la catena, controlla l’ordine."},"birth_tiles":{"role":"G","text":"Ricostruisci il ragionamento di Parmenide. Scegli una tessera, poi scegli il punto in cui metterla. Quando hai formato la catena, controlla l’ordine."},"pass_answer":{"role":"G","text":"Ogni pass autorizzato deve avere un codice. Questo pass non lo ha. Perciò, in base alla regola, non è autorizzato."},"birth_question":{"role":"G","text":"L’Essere, cioè la realtà in senso assoluto, può avere un inizio? Scegli la tua ipotesi."},"birth_yes":{"role":"G","text":"Prendiamo sul serio la tua ipotesi. Vediamo che cosa deve essere vero se l’Essere ha avuto un inizio."},"birth_no":{"role":"G","text":"Mettiamo alla prova la tua idea con il ragionamento per assurdo. Per farlo, partiamo dall’ipotesi opposta."},"origin_water":{"role":"G","text":"Se ci fosse già dell’acqua, ci sarebbe già qualcosa. Considera anche il caso in cui non esista proprio nulla."},"origin_time":{"role":"G","text":"Un momento futuro indica quando accadrebbe la nascita. Qui cerchiamo da che cosa potrebbe avere origine l’Essere."},"origin_cases":{"role":"G","text":"Puoi esaminare le due possibilità nell’ordine che preferisci. Scegli da quale partire."},"origin_from_nothing":{"role":"P","text":"Se l’Essere derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa."},"nothing_conflict":{"role":"P","text":"Considera il caso del nulla. Il non Essere non è e non può essere. Dal nulla, quindi, non può nascere niente."},"principle_one":{"role":"G","text":"Il primo principio dice che l’Essere è. Cerca quello che parla direttamente del non Essere."},"principle_neither":{"role":"G","text":"Nella nascita dal nulla entra in gioco il non Essere. Uno dei due principi dice proprio che cosa possiamo affermare sul non Essere."},"conflict_hypothesis":{"role":"G","text":"Questa è l’ipotesi di partenza. Cerca la conseguenza che tratta il nulla come un’origine."},"conflict_existing":{"role":"G","text":"Se l’Essere esistesse già, non si tratterebbe di una nascita. Qui stiamo cercando il conflitto che nasce dall’ipotesi del nulla."},"conclusion_nothing":{"role":"G","text":"Questa conclusione va contro il secondo principio. Se il non Essere non è, il nulla non può dare origine all’Essere."},"conclusion_existing":{"role":"G","text":"Se l’Essere c’era già, non ha cominciato a esistere. Cerca la conclusione che tiene conto anche del caso del nulla."},"ball_observe":{"role":"G","text":"Puoi usare quello che osservi. Il punto A è vuoto. Nel punto B, invece, trovi lo stesso pallone."},"M01_M01_03_choices":{"role":"G","text":"Una stanza senza mobili è il nulla assoluto? Sì, perché non ci sono mobili. No, perché esistono ancora stanza e spazio. No, perché la stanza potrebbe essere arredata di nuovo."},"M02_M02_03_choices":{"role":"G","text":"Se fosse valido, che cosa dovrebbe avere? Una firma. Una data. Un timbro."},"M02_M02_06_choices":{"role":"G","text":"Se la regola è vera, che cosa possiamo concludere? Il biglietto non è valido. Il biglietto è valido anche senza timbro. Non possiamo applicare la regola."},"M03_birth_question_choices":{"role":"G","text":"L’Essere, cioè la realtà in senso assoluto, può avere un inizio? Scegli la tua ipotesi. Penso che possa nascere. Penso che non possa nascere."},"M03_M03_03_choices":{"role":"G","text":"Se fosse nato, da dove potrebbe derivare? Soltanto dall’acqua. Dall’Essere oppure dal non Essere. Da un momento futuro."},"M03_origin_cases_choices":{"role":"G","text":"Puoi esaminare le due possibilità nell’ordine che preferisci. Scegli da quale partire. Dall’Essere. Dal non Essere."},"M03_M03_06_choices":{"role":"G","text":"Quale principio esclude la nascita dal nulla? Principio 1. Nessuno dei due. Principio 2."},"challenge_challenge_choices":{"role":"G","text":"Supponiamo che l’Essere sia nato dal nulla. Quale frase entra in conflitto con un principio di Parmenide? Supponiamo che l’Essere sia nato. L’Essere dovrebbe derivare dal nulla. L’Essere esisterebbe già."},"challenge_M03_06_choices":{"role":"G","text":"Quale principio esclude la nascita dal nulla? Principio 2. Principio 1. Nessuno dei due."},"challenge_C06_choices":{"role":"G","text":"Ora rifiuta l'ipotesi che ha portato alla contraddizione. Che cosa concludi? L’Essere nasce dal nulla. Per Parmenide, l’Essere non può essere nato. L’Essere nasce dall’Essere già presente."},"M11_M11_04_choices":{"role":"I","text":"Il pallone esiste ancora dopo essersi spostato dal punto A al punto B? No, perché ha lasciato A. Sì, perché si trova ancora in B. Lo spostamento non permette di dirlo."}},"approved":{"C01":{"role":"G","text":"L'Essere è e non può non essere. Il non Essere non è e non può essere.","duration_ms":3924,"file":"assets/audio/paola/C01.mp3","source":"Piper · voce Paola"},"C02":{"role":"G","text":"Proviamo a ragionare come Parmenide. Non devi essere per forza d'accordo con lui.","duration_ms":4690,"file":"assets/audio/paola/C02.mp3","source":"Piper · voce Paola"},"C03":{"role":"G","text":"Quale frase dobbiamo considerare come ipotesi?","duration_ms":2438,"file":"assets/audio/paola/C03.mp3","source":"Piper · voce Paola"},"C04":{"role":"G","text":"Se accetti questa ipotesi, che cosa dovrebbe succedere?","duration_ms":2902,"file":"assets/audio/paola/C04.mp3","source":"Piper · voce Paola"},"C05":{"role":"G","text":"Quale principio entra in conflitto con questa conseguenza?","duration_ms":3181,"file":"assets/audio/paola/C05.mp3","source":"Piper · voce Paola"},"C06":{"role":"G","text":"Ora rifiuta l'ipotesi che ha portato alla contraddizione. Che cosa concludi?","duration_ms":4342,"file":"assets/audio/paola/C06.mp3","source":"Piper · voce Paola"},"C07":{"role":"G","text":"L'ordine delle frasi è coerente. Ora prova a spiegare il collegamento con le tue parole.","duration_ms":4702,"file":"assets/audio/paola/C07.mp3","source":"Piper · voce Paola"},"C08":{"role":"G","text":"Controlliamo un passaggio alla volta. Puoi cambiare posizione alle tessere.","duration_ms":3773,"file":"assets/audio/paola/C08.mp3","source":"Piper · voce Paola"},"C09":{"role":"G","text":"Puoi riprovare, chiedere un indizio oppure vedere il modello spiegato.","duration_ms":3332,"file":"assets/audio/paola/C09.mp3","source":"Piper · voce Paola"},"C10":{"role":"G","text":"Hai scelto di vedere il modello. Segui i passaggi e poi prova a ricostruirli.","duration_ms":4435,"file":"assets/audio/paola/C10.mp3","source":"Piper · voce Paola"},"C12":{"role":"G","text":"Fermiamoci qui. Puoi riascoltare oppure continuare quando vuoi.","duration_ms":3402,"file":"assets/audio/paola/C12.mp3","source":"Piper · voce Paola"},"C13":{"role":"G","text":"Racconta il ragionamento usando se, ma e quindi.","duration_ms":2624,"file":"assets/audio/paola/C13.mp3","source":"Piper · voce Paola"},"C14":{"role":"G","text":"La parola filosofica dà un nome alla conclusione che abbiamo ricavato.","duration_ms":3529,"file":"assets/audio/paola/C14.mp3","source":"Piper · voce Paola"},"M01_01":{"role":"G","text":"Tocca gli oggetti uno alla volta per toglierli dalla stanza.","duration_ms":3007,"file":"assets/audio/paola/M01_01.mp3","source":"Piper · voce Paola"},"M01_02":{"role":"I","text":"Non ci sono più mobili. Però ci sono ancora lo spazio, le pareti e l'aria.","duration_ms":4122,"file":"assets/audio/paola/M01_02.mp3","source":"Piper · voce Paola"},"M01_03":{"role":"G","text":"Una stanza senza mobili è il nulla assoluto?","duration_ms":2322,"file":"assets/audio/paola/M01_03.mp3","source":"Piper · voce Paola"},"M01_04":{"role":"G","text":"Il nulla assoluto è l’assenza di tutto. Non possiamo mostrarlo come se fosse un oggetto.","duration_ms":4725,"file":"assets/audio/paola/M01_04.mp3","source":"Piper · voce Paola"},"M01_05":{"role":"P","text":"Per me l'Essere è, e il non Essere non è.","duration_ms":2473,"file":"assets/audio/paola/M01_05.mp3","source":"Piper · voce Paola"},"M01_06":{"role":"G","text":"Pensa a un foglio bianco. Non ci sono parole scritte. Ma è davvero il nulla?","duration_ms":4180,"file":"assets/audio/paola/M01_06.mp3","source":"Piper · voce Paola"},"M02_01":{"role":"G","text":"Nel nostro gioco tutti i biglietti validi hanno un timbro. Questo biglietto non ha il timbro.","duration_ms":4319,"file":"assets/audio/paola/M02_01.mp3","source":"Piper · voce Paola"},"M02_02":{"role":"I","text":"Supponiamo che questo biglietto sia valido.","duration_ms":2218,"file":"assets/audio/paola/M02_02.mp3","source":"Piper · voce Paola"},"M02_03":{"role":"G","text":"Se fosse valido, che cosa dovrebbe avere?","duration_ms":2136,"file":"assets/audio/paola/M02_03.mp3","source":"Piper · voce Paola"},"M02_04":{"role":"G","text":"Dovrebbe avere il timbro, perché è la regola.","duration_ms":2717,"file":"assets/audio/paola/M02_04.mp3","source":"Piper · voce Paola"},"M02_05":{"role":"I","text":"Ma il biglietto non ha il timbro. L'ipotesi contraddice la regola.","duration_ms":3576,"file":"assets/audio/paola/M02_05.mp3","source":"Piper · voce Paola"},"M02_06":{"role":"G","text":"Se la regola è vera, che cosa possiamo concludere?","duration_ms":2601,"file":"assets/audio/paola/M02_06.mp3","source":"Piper · voce Paola"},"M02_07":{"role":"G","text":"Il biglietto non è valido. Abbiamo rifiutato l'ipotesi perché porta a una contraddizione.","duration_ms":4586,"file":"assets/audio/paola/M02_07.mp3","source":"Piper · voce Paola"},"M02_08":{"role":"G","text":"Nel ragionamento per assurdo supponiamo che sia vera l’idea opposta a quella che vogliamo dimostrare. Se l’ipotesi porta a una contraddizione, la respingiamo.","duration_ms":7964,"file":"assets/audio/paola/M02_08.mp3","source":"Piper · voce Paola"},"M03_01":{"role":"G","text":"L'Essere, cioè la realtà in senso assoluto, può avere un inizio? Proviamo a immaginare che sia nato.","duration_ms":5097,"file":"assets/audio/paola/M03_01.mp3","source":"Piper · voce Paola"},"M03_02":{"role":"I","text":"Supponiamo che l'Essere sia nato.","duration_ms":1765,"file":"assets/audio/paola/M03_02.mp3","source":"Piper · voce Paola"},"M03_03":{"role":"G","text":"Se fosse nato, da dove potrebbe derivare?","duration_ms":2276,"file":"assets/audio/paola/M03_03.mp3","source":"Piper · voce Paola"},"M03_04":{"role":"P","text":"Se l’Essere derivasse da qualcosa che esiste già, esisterebbe già e non starebbe nascendo. Se invece derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa.","duration_ms":8440,"file":"assets/audio/paola/M03_04.mp3","source":"Piper · voce Paola"},"M03_05":{"role":"P","text":"Il non Essere non è e non può essere. Dal nulla, quindi, non può nascere niente.","duration_ms":4319,"file":"assets/audio/paola/M03_05.mp3","source":"Piper · voce Paola"},"M03_06":{"role":"G","text":"Quale principio esclude la nascita dal nulla?","duration_ms":2334,"file":"assets/audio/paola/M03_06.mp3","source":"Piper · voce Paola"},"M03_07":{"role":"P","text":"L’Essere non può essere nato.","duration_ms":1660,"file":"assets/audio/paola/M03_07.mp3","source":"Piper · voce Paola"},"M03_08":{"role":"G","text":"L’Essere è ingenerato, cioè non è nato e non ha avuto un inizio.","duration_ms":3529,"file":"assets/audio/paola/M03_08.mp3","source":"Piper · voce Paola"},"M03_09":{"role":"G","text":"Ricostruisci il ragionamento con le tessere. Poi spiega perché, secondo Parmenide, l’Essere non può nascere.","duration_ms":5503,"file":"assets/audio/paola/M03_09.mp3","source":"Piper · voce Paola"},"M00_01":{"role":"G","text":"Parmenide è un filosofo greco vissuto a Elea, nella Magna Grecia, tra il sesto e il quinto secolo avanti Cristo.","duration_ms":5793,"file":"assets/audio/paola/M00_01.mp3","source":"Piper · voce Paola"},"M11_01":{"role":"G","text":"Sposta il pallone da A a B. Osserva dove si trova prima e dopo.","duration_ms":3611,"file":"assets/audio/paola/M11_01.mp3","source":"Piper · voce Paola"},"M11_03":{"role":"I","text":"Il pallone non è più in A. Si trova in B.","duration_ms":2752,"file":"assets/audio/paola/M11_03.mp3","source":"Piper · voce Paola"},"M11_04":{"role":"I","text":"Il pallone esiste ancora dopo essersi spostato dal punto A al punto B?","duration_ms":3425,"file":"assets/audio/paola/M11_04.mp3","source":"Piper · voce Paola"},"M11_05":{"role":"I","text":"Il pallone non è più in A. Questa frase descrive dove si trova.","duration_ms":3553,"file":"assets/audio/paola/M11_05.mp3","source":"Piper · voce Paola"},"M11_06":{"role":"G","text":"Non essere in un luogo è diverso da non esistere affatto. Quando discutiamo il movimento, possiamo partire da una domanda: ogni cambiamento richiede che qualcosa smetta di esistere?","duration_ms":9207,"file":"assets/audio/paola/M11_06.mp3","source":"Piper · voce Paola"},"about":{"role":"G","text":"Parmenide studia l’Essere, cioè la realtà in senso assoluto. Si chiede se questa realtà possa cambiare. Eraclito, invece, cerca un ordine nel cambiamento.","duration_ms":8382,"file":"assets/audio/paola/about.mp3","source":"Piper · voce Paola"},"challenge":{"role":"G","text":"Supponiamo che l’Essere sia nato dal nulla. Quale frase entra in conflitto con un principio di Parmenide?","duration_ms":5341,"file":"assets/audio/paola/challenge.mp3","source":"Piper · voce Paola"},"room_question":{"role":"G","text":"Che cosa rimane nella stanza dopo aver tolto gli oggetti? Descrivi quello che vedi.","duration_ms":4551,"file":"assets/audio/paola/room_question.mp3","source":"Piper · voce Paola"},"summary_nothing":{"role":"G","text":"Un foglio bianco esiste anche se non ci sono parole. Allo stesso modo, una stanza vuota esiste anche se non ci sono mobili. Il nulla assoluto è l’assenza di tutto.","duration_ms":8417,"file":"assets/audio/paola/summary_nothing.mp3","source":"Piper · voce Paola"},"origin_being":{"role":"P","text":"Se l’Essere derivasse da qualcosa che esiste già, esisterebbe già e non starebbe nascendo.","duration_ms":4423,"file":"assets/audio/paola/origin_being.mp3","source":"Piper · voce Paola"},"origin_nothing":{"role":"P","text":"Resta l’altra possibilità. Se l’Essere derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa.","duration_ms":5817,"file":"assets/audio/paola/origin_nothing.mp3","source":"Piper · voce Paola"},"explain_birth":{"role":"G","text":"Spiega perché l’Essere non può essere nato. Considera entrambe le possibilità: nascere da qualcosa che esiste già oppure nascere dal nulla.","duration_ms":6954,"file":"assets/audio/paola/explain_birth.mp3","source":"Piper · voce Paola"},"summary_birth":{"role":"G","text":"Se l’Essere derivasse da ciò che esiste già, non sarebbe una nascita. Dal nulla, per Parmenide, non può nascere niente. Per questo l’Essere è ingenerato, cioè senza inizio.","duration_ms":8963,"file":"assets/audio/paola/summary_birth.mp3","source":"Piper · voce Paola"},"ticket_rebuild":{"role":"G","text":"Ricostruisci con le tessere il ragionamento sul biglietto. Parti dall’ipotesi che il biglietto sia valido.","duration_ms":5166,"file":"assets/audio/paola/ticket_rebuild.mp3","source":"Piper · voce Paola"},"reason_ticket":{"role":"G","text":"Tutti i pass autorizzati hanno un codice. Questo pass non lo ha. Che cosa concludi e perché?","duration_ms":4957,"file":"assets/audio/paola/reason_ticket.mp3","source":"Piper · voce Paola"},"reason_birth":{"role":"G","text":"Spiega perché, secondo Parmenide, l’Essere non può nascere. Collega i passaggi usando se, ma e quindi.","duration_ms":5538,"file":"assets/audio/paola/reason_birth.mp3","source":"Piper · voce Paola"},"ticket_rule":{"role":"G","text":"Quale osservazione entra in conflitto con la regola del timbro?","duration_ms":3367,"file":"assets/audio/paola/ticket_rule.mp3","source":"Piper · voce Paola"},"cue_hypothesis":{"role":"G","text":"Cerca la frase che inizia con «Supponiamo».","duration_ms":2113,"file":"assets/audio/paola/cue_hypothesis.mp3","source":"Piper · voce Paola"},"cue_consequence":{"role":"G","text":"Chiediti che cosa seguirebbe se l’ipotesi fosse vera.","duration_ms":2891,"file":"assets/audio/paola/cue_consequence.mp3","source":"Piper · voce Paola"},"cue_conflict":{"role":"G","text":"Cerca la frase che mostra il conflitto con la regola o con il principio.","duration_ms":3715,"file":"assets/audio/paola/cue_conflict.mp3","source":"Piper · voce Paola"},"cue_conclusion":{"role":"G","text":"Cerca la conclusione che rifiuta l’ipotesi.","duration_ms":2403,"file":"assets/audio/paola/cue_conclusion.mp3","source":"Piper · voce Paola"},"room_hint":{"role":"G","text":"Che cosa vedi nella stanza anche senza mobili?","duration_ms":2392,"file":"assets/audio/paola/room_hint.mp3","source":"Piper · voce Paola"},"room_answer":{"role":"G","text":"Restano le pareti e lo spazio. Per questo la stanza vuota è diversa dal nulla.","duration_ms":4540,"file":"assets/audio/paola/room_answer.mp3","source":"Piper · voce Paola"},"stamp_hint":{"role":"G","text":"Rileggi la regola del gioco.","duration_ms":1695,"file":"assets/audio/paola/stamp_hint.mp3","source":"Piper · voce Paola"},"stamp_answer":{"role":"G","text":"La regola dice che ogni biglietto valido deve avere un timbro.","duration_ms":3007,"file":"assets/audio/paola/stamp_answer.mp3","source":"Piper · voce Paola"},"ticket_hint":{"role":"G","text":"Può essere valido un biglietto a cui manca ciò che la regola richiede?","duration_ms":3228,"file":"assets/audio/paola/ticket_hint.mp3","source":"Piper · voce Paola"},"ticket_answer":{"role":"G","text":"Il biglietto è senza timbro. La regola richiede un timbro, quindi il biglietto non è valido.","duration_ms":4760,"file":"assets/audio/paola/ticket_answer.mp3","source":"Piper · voce Paola"},"origin_hint":{"role":"G","text":"Prima della nascita, che cosa potrebbe esserci?","duration_ms":2728,"file":"assets/audio/paola/origin_hint.mp3","source":"Piper · voce Paola"},"origin_answer":{"role":"G","text":"Le due possibilità sono nascere da qualcosa che esiste già oppure nascere dal nulla.","duration_ms":4075,"file":"assets/audio/paola/origin_answer.mp3","source":"Piper · voce Paola"},"principle_hint":{"role":"G","text":"Quale dei due principi parla del non Essere?","duration_ms":2345,"file":"assets/audio/paola/principle_hint.mp3","source":"Piper · voce Paola"},"principle_answer":{"role":"G","text":"Il secondo principio dice che il non Essere non è e non può essere. Perciò, secondo Parmenide, dal nulla non può nascere niente.","duration_ms":6362,"file":"assets/audio/paola/principle_answer.mp3","source":"Piper · voce Paola"},"conflict_hint":{"role":"G","text":"In quale frase il nulla viene trattato come origine?","duration_ms":2682,"file":"assets/audio/paola/conflict_hint.mp3","source":"Piper · voce Paola"},"conflict_answer":{"role":"G","text":"La frase «L’Essere dovrebbe derivare dal nulla» entra in conflitto con il secondo principio.","duration_ms":4563,"file":"assets/audio/paola/conflict_answer.mp3","source":"Piper · voce Paola"},"conclusion_hint":{"role":"G","text":"Quale risposta rifiuta l’ipotesi da cui sei partito?","duration_ms":2833,"file":"assets/audio/paola/conclusion_hint.mp3","source":"Piper · voce Paola"},"conclusion_answer":{"role":"G","text":"Dal nulla, per Parmenide, l’Essere non può nascere. Se l’Essere c’era già, non stava nascendo.","duration_ms":4969,"file":"assets/audio/paola/conclusion_answer.mp3","source":"Piper · voce Paola"},"ball_hint":{"role":"G","text":"Guarda il punto B. Che cosa vedi?","duration_ms":2183,"file":"assets/audio/paola/ball_hint.mp3","source":"Piper · voce Paola"},"ball_answer":{"role":"G","text":"Il pallone è in B. Ha cambiato posizione e continua a esistere.","duration_ms":4110,"file":"assets/audio/paola/ball_answer.mp3","source":"Piper · voce Paola"},"room_future":{"role":"G","text":"La stanza potrebbe essere arredata di nuovo. Per capire se è il nulla, però, guarda che cosa esiste adesso.","duration_ms":5793,"file":"assets/audio/paola/room_future.mp3","source":"Piper · voce Paola"},"stamp_signature":{"role":"G","text":"In questo esempio la firma non conta. Cerca il segno che il controllore deve trovare sul biglietto.","duration_ms":4934,"file":"assets/audio/paola/stamp_signature.mp3","source":"Piper · voce Paola"},"stamp_date":{"role":"G","text":"La regola del gioco non parla di una data. Pensa a quale segno deve lasciare il controllore sul biglietto.","duration_ms":5236,"file":"assets/audio/paola/stamp_date.mp3","source":"Piper · voce Paola"},"ticket_rule_applies":{"role":"G","text":"Possiamo usare la regola proprio perché sappiamo che il timbro manca. Confronta quello che vedi con quello che la regola richiede.","duration_ms":6467,"file":"assets/audio/paola/ticket_rule_applies.mp3","source":"Piper · voce Paola"},"ticket_tiles":{"role":"G","text":"Ricostruisci il ragionamento sul biglietto. Scegli una tessera, poi scegli il punto in cui metterla. Quando hai formato la catena, controlla l’ordine.","duration_ms":7326,"file":"assets/audio/paola/ticket_tiles.mp3","source":"Piper · voce Paola"},"birth_tiles":{"role":"G","text":"Ricostruisci il ragionamento di Parmenide. Scegli una tessera, poi scegli il punto in cui metterla. Quando hai formato la catena, controlla l’ordine.","duration_ms":7291,"file":"assets/audio/paola/birth_tiles.mp3","source":"Piper · voce Paola"},"pass_answer":{"role":"G","text":"Ogni pass autorizzato deve avere un codice. Questo pass non lo ha. Perciò, in base alla regola, non è autorizzato.","duration_ms":6014,"file":"assets/audio/paola/pass_answer.mp3","source":"Piper · voce Paola"},"birth_question":{"role":"G","text":"L’Essere, cioè la realtà in senso assoluto, può avere un inizio? Scegli la tua ipotesi.","duration_ms":4574,"file":"assets/audio/paola/birth_question.mp3","source":"Piper · voce Paola"},"birth_yes":{"role":"G","text":"Prendiamo sul serio la tua ipotesi. Vediamo che cosa deve essere vero se l’Essere ha avuto un inizio.","duration_ms":5213,"file":"assets/audio/paola/birth_yes.mp3","source":"Piper · voce Paola"},"birth_no":{"role":"G","text":"Mettiamo alla prova la tua idea con il ragionamento per assurdo. Per farlo, partiamo dall’ipotesi opposta.","duration_ms":5364,"file":"assets/audio/paola/birth_no.mp3","source":"Piper · voce Paola"},"origin_water":{"role":"G","text":"Se ci fosse già dell’acqua, ci sarebbe già qualcosa. Considera anche il caso in cui non esista proprio nulla.","duration_ms":5712,"file":"assets/audio/paola/origin_water.mp3","source":"Piper · voce Paola"},"origin_time":{"role":"G","text":"Un momento futuro indica quando accadrebbe la nascita. Qui cerchiamo da che cosa potrebbe avere origine l’Essere.","duration_ms":5573,"file":"assets/audio/paola/origin_time.mp3","source":"Piper · voce Paola"},"origin_cases":{"role":"G","text":"Puoi esaminare le due possibilità nell’ordine che preferisci. Scegli da quale partire.","duration_ms":4458,"file":"assets/audio/paola/origin_cases.mp3","source":"Piper · voce Paola"},"origin_from_nothing":{"role":"P","text":"Se l’Essere derivasse dal nulla, vorrebbe dire che dal nulla può nascere qualcosa.","duration_ms":4017,"file":"assets/audio/paola/origin_from_nothing.mp3","source":"Piper · voce Paola"},"nothing_conflict":{"role":"P","text":"Considera il caso del nulla. Il non Essere non è e non può essere. Dal nulla, quindi, non può nascere niente.","duration_ms":5724,"file":"assets/audio/paola/nothing_conflict.mp3","source":"Piper · voce Paola"},"principle_one":{"role":"G","text":"Il primo principio dice che l’Essere è. Cerca quello che parla direttamente del non Essere.","duration_ms":4934,"file":"assets/audio/paola/principle_one.mp3","source":"Piper · voce Paola"},"principle_neither":{"role":"G","text":"Nella nascita dal nulla entra in gioco il non Essere. Uno dei due principi dice proprio che cosa possiamo affermare sul non Essere.","duration_ms":6711,"file":"assets/audio/paola/principle_neither.mp3","source":"Piper · voce Paola"},"conflict_hypothesis":{"role":"G","text":"Questa è l’ipotesi di partenza. Cerca la conseguenza che tratta il nulla come un’origine.","duration_ms":4458,"file":"assets/audio/paola/conflict_hypothesis.mp3","source":"Piper · voce Paola"},"conflict_existing":{"role":"G","text":"Se l’Essere esistesse già, non si tratterebbe di una nascita. Qui stiamo cercando il conflitto che nasce dall’ipotesi del nulla.","duration_ms":6188,"file":"assets/audio/paola/conflict_existing.mp3","source":"Piper · voce Paola"},"conclusion_nothing":{"role":"G","text":"Questa conclusione va contro il secondo principio. Se il non Essere non è, il nulla non può dare origine all’Essere.","duration_ms":5875,"file":"assets/audio/paola/conclusion_nothing.mp3","source":"Piper · voce Paola"},"conclusion_existing":{"role":"G","text":"Se l’Essere c’era già, non ha cominciato a esistere. Cerca la conclusione che tiene conto anche del caso del nulla.","duration_ms":5561,"file":"assets/audio/paola/conclusion_existing.mp3","source":"Piper · voce Paola"},"ball_observe":{"role":"G","text":"Puoi usare quello che osservi. Il punto A è vuoto. Nel punto B, invece, trovi lo stesso pallone.","duration_ms":5399,"file":"assets/audio/paola/ball_observe.mp3","source":"Piper · voce Paola"},"M01_M01_03_choices":{"role":"G","text":"Una stanza senza mobili è il nulla assoluto? Sì, perché non ci sono mobili. No, perché esistono ancora stanza e spazio. No, perché la stanza potrebbe essere arredata di nuovo.","duration_ms":9137,"file":"assets/audio/paola/M01_M01_03_choices.mp3","source":"Piper · voce Paola"},"M02_M02_03_choices":{"role":"G","text":"Se fosse valido, che cosa dovrebbe avere? Una firma. Una data. Un timbro.","duration_ms":4621,"file":"assets/audio/paola/M02_M02_03_choices.mp3","source":"Piper · voce Paola"},"M02_M02_06_choices":{"role":"G","text":"Se la regola è vera, che cosa possiamo concludere? Il biglietto non è valido. Il biglietto è valido anche senza timbro. Non possiamo applicare la regola.","duration_ms":8243,"file":"assets/audio/paola/M02_M02_06_choices.mp3","source":"Piper · voce Paola"},"M03_birth_question_choices":{"role":"G","text":"L’Essere, cioè la realtà in senso assoluto, può avere un inizio? Scegli la tua ipotesi. Penso che possa nascere. Penso che non possa nascere.","duration_ms":7454,"file":"assets/audio/paola/M03_birth_question_choices.mp3","source":"Piper · voce Paola"},"M03_M03_03_choices":{"role":"G","text":"Se fosse nato, da dove potrebbe derivare? Soltanto dall’acqua. Dall’Essere oppure dal non Essere. Da un momento futuro.","duration_ms":6478,"file":"assets/audio/paola/M03_M03_03_choices.mp3","source":"Piper · voce Paola"},"M03_origin_cases_choices":{"role":"G","text":"Puoi esaminare le due possibilità nell’ordine che preferisci. Scegli da quale partire. Dall’Essere. Dal non Essere.","duration_ms":6432,"file":"assets/audio/paola/M03_origin_cases_choices.mp3","source":"Piper · voce Paola"},"M03_M03_06_choices":{"role":"G","text":"Quale principio esclude la nascita dal nulla? Principio 1. Nessuno dei due. Principio 2.","duration_ms":5480,"file":"assets/audio/paola/M03_M03_06_choices.mp3","source":"Piper · voce Paola"},"challenge_challenge_choices":{"role":"G","text":"Supponiamo che l’Essere sia nato dal nulla. Quale frase entra in conflitto con un principio di Parmenide? Supponiamo che l’Essere sia nato. L’Essere dovrebbe derivare dal nulla. L’Essere esisterebbe già.","duration_ms":10379,"file":"assets/audio/paola/challenge_challenge_choices.mp3","source":"Piper · voce Paola"},"challenge_M03_06_choices":{"role":"G","text":"Quale principio esclude la nascita dal nulla? Principio 2. Principio 1. Nessuno dei due.","duration_ms":5666,"file":"assets/audio/paola/challenge_M03_06_choices.mp3","source":"Piper · voce Paola"},"challenge_C06_choices":{"role":"G","text":"Ora rifiuta l'ipotesi che ha portato alla contraddizione. Che cosa concludi? L’Essere nasce dal nulla. Per Parmenide, l’Essere non può essere nato. L’Essere nasce dall’Essere già presente.","duration_ms":10379,"file":"assets/audio/paola/challenge_C06_choices.mp3","source":"Piper · voce Paola"},"M11_M11_04_choices":{"role":"I","text":"Il pallone esiste ancora dopo essersi spostato dal punto A al punto B? No, perché ha lasciato A. Sì, perché si trova ancora in B. Lo spostamento non permette di dirlo.","duration_ms":9102,"file":"assets/audio/paola/M11_M11_04_choices.mp3","source":"Piper · voce Paola"}}}</script>
 <script>"use strict";
 const { clips, approved } = JSON.parse(document.querySelector("#lesson-data").textContent);
 const roles = { G: "Guida", P: "Parmenide", I: "Interlocutore" };
@@ -231,48 +234,63 @@ const modules = {
     summary: { title: "Il nulla assoluto", clip: "summary_nothing" },
     stages: [
       { clip: "M01_01", type: "room", title: "Svuota la stanza" },
-      { clip: "room_question", type: "predict", title: "Che cosa rimane?" },
-      { clip: "M01_02", title: "Lo spazio rimane" },
-      { clip: "M01_03", type: "choice", title: "È il nulla?", choices: ["Sì, perché non ci sono mobili.", "No, perché esistono ancora stanza e spazio.", "No, perché la stanza potrebbe essere arredata di nuovo."], correct: 1, feedback: ["room_hint", "room_answer"] },
+      { clip: "M01_03", type: "choice", title: "È il nulla?", replyTitle: "La stanza vuota",
+        choices: ["Sì, perché non ci sono mobili.", "No, perché esistono ancora stanza e spazio.", "No, perché la stanza potrebbe essere arredata di nuovo."],
+        correct: 1, replies: ["room_hint", "room_answer", "room_future"] },
       { clip: "M01_04", title: "Il nulla assoluto" }, { clip: "M01_05", title: "I due principi" },
-      { clip: "M01_06", type: "oral", title: "Il foglio bianco", prompt: "Un foglio senza parole è il nulla? Spiega perché." }
+      { clip: "M01_06", title: "Il foglio bianco", nextLabel: "Ascolta la spiegazione" }
     ]
   },
   M02: {
     nav: "L’assurdo", question: "Come si ragiona per assurdo?", intro: "Un biglietto senza timbro mette alla prova un’ipotesi.",
     summary: { title: "Ragionare per assurdo", clip: "M02_08" },
-    practice: { rebuild: "ticket_rebuild", reason: "reason_ticket" },
+    practice: { rebuild: "ticket_tiles", reason: "reason_ticket", answer: "pass_answer" },
     chain: ["M02_02", "M02_04", "M02_05", "M02_07"],
     stages: [
       { clip: "M02_01", title: "Il biglietto" }, { clip: "M02_02", title: "Il biglietto è valido?", reveal: 1 },
-      { clip: "M02_03", type: "choice", title: "Che cosa serve al biglietto?", choices: ["Una firma.", "Una data.", "Un timbro."], correct: 2, feedback: ["stamp_hint", "stamp_answer"] },
-      { clip: "M02_04", title: "La regola del timbro", reveal: 2 }, { clip: "M02_05", title: "Il timbro manca", reveal: 3 },
-      { clip: "M02_06", type: "choice", title: "Senza timbro è valido?", choices: ["Il biglietto non è valido.", "Il biglietto è valido anche senza timbro.", "Non possiamo applicare la regola."], correct: 0, feedback: ["ticket_hint", "ticket_answer"] },
-      { clip: "M02_07", title: "Il biglietto non è valido", reveal: 4 }, { clip: "M02_08", title: "Ragionare per assurdo", concept: true }
+      { clip: "M02_03", type: "choice", title: "Che cosa serve al biglietto?", replyTitle: "La regola del timbro",
+        choices: ["Una firma.", "Una data.", "Un timbro."], correct: 2, replies: ["stamp_signature", "stamp_date", "stamp_answer"], reveal: 2 },
+      { clip: "M02_05", title: "Il timbro manca", reveal: 3 },
+      { clip: "M02_06", type: "choice", title: "Senza timbro è valido?", replyTitle: "La validità del biglietto",
+        choices: ["Il biglietto non è valido.", "Il biglietto è valido anche senza timbro.", "Non possiamo applicare la regola."],
+        correct: 0, replies: ["ticket_answer", "ticket_hint", "ticket_rule_applies"], reveal: 4 },
+      { clip: "M02_08", title: "Ragionare per assurdo" }
     ]
   },
   M03: {
     nav: "La nascita", question: "L’Essere può nascere?", intro: "Parmenide visse a Elea, nella Magna Grecia. Qui seguiamo il suo ragionamento sulla realtà in senso assoluto.",
     summary: { title: "L’Essere è ingenerato", clip: "summary_birth" },
-    practice: { rebuild: "M03_09", reason: "reason_birth" },
+    practice: { rebuild: "birth_tiles", reason: "reason_birth", answer: "summary_birth" },
     chain: ["M03_02", "M03_04", "M03_05", "M03_07"],
     stages: [
-      { clip: "M03_01", type: "predict", title: "L’Essere può nascere?" },
+      { clip: "birth_question", type: "hypothesis", title: "L’Essere può nascere?", replyTitle: "L’ipotesi della nascita",
+        choices: ["Penso che possa nascere.", "Penso che non possa nascere."], replies: ["birth_yes", "birth_no"] },
       { clip: "M03_02", reveal: 1, title: "L’ipotesi" },
-      { clip: "M03_03", type: "choice", title: "Da dove nascerebbe?", choices: ["Soltanto dall’acqua.", "Dall’Essere oppure dal non Essere.", "Da un momento futuro."], correct: 1, feedback: ["origin_hint", "origin_answer"] },
-      { clip: "origin_being", alternative: "origin_nothing", combined: "M03_04", reveal: 2, title: "Due possibilità" }, { clip: "M03_05", reveal: 3, title: "La contraddizione" },
-      { clip: "M03_06", type: "choice", title: "Quale principio?", choices: ["Principio 1", "Nessuno dei due", "Principio 2"], correct: 2, feedback: ["principle_hint", "principle_answer"] },
-      { clip: "M03_07", reveal: 4, title: "La conclusione" }, { clip: "M03_08", concept: true, title: "Ingenerato" },
-      { clip: "explain_birth", type: "oral", title: "Perché l’Essere non nasce?" }
+      { clip: "M03_03", type: "choice", title: "Da dove nascerebbe?", replyTitle: "L’origine dell’Essere",
+        choices: ["Soltanto dall’acqua.", "Dall’Essere oppure dal non Essere.", "Da un momento futuro."],
+        correct: 1, replies: ["origin_water", "origin_answer", "origin_time"] },
+      { clip: "origin_cases", type: "cases", reveal: 2, title: "Due possibilità" },
+      { clip: "nothing_conflict", reveal: 3, title: "La contraddizione" },
+      { clip: "M03_06", type: "choice", title: "Quale principio?", replyTitle: "Il non Essere",
+        choices: ["Principio 1", "Nessuno dei due", "Principio 2"], correct: 2,
+        replies: ["principle_one", "principle_neither", "principle_answer"] },
+      { clip: "M03_07", reveal: 4, title: "La conclusione" }, { clip: "M03_08", title: "Ingenerato" },
+      { clip: "explain_birth", title: "Perché l’Essere non nasce?", nextLabel: "Ascolta la spiegazione" }
     ]
   },
   challenge: {
     nav: "Scopri la contraddizione", question: "Scopri la contraddizione", intro: "",
     summary: { title: "L’Essere è ingenerato", clip: "summary_birth" },
     stages: [
-      { clip: "challenge", type: "choice", choices: ["Supponiamo che l’Essere sia nato.", "L’Essere dovrebbe derivare dal nulla.", "L’Essere esisterebbe già."], correct: 1, feedback: ["conflict_hint", "conflict_answer"] },
-      { clip: "M03_06", type: "choice", title: "Quale principio?", choices: ["Principio 2", "Principio 1", "Nessuno dei due"], correct: 0, feedback: ["principle_hint", "principle_answer"] },
-      { clip: "C06", type: "choice", title: "Che cosa concludi?", choices: ["L’Essere nasce dal nulla.", "Per Parmenide, l’Essere non può essere nato.", "L’Essere nasce dall’Essere già presente."], correct: 1, feedback: ["conclusion_hint", "conclusion_answer"] },
+      { clip: "challenge", type: "choice", replyTitle: "L’ipotesi e la conseguenza",
+        choices: ["Supponiamo che l’Essere sia nato.", "L’Essere dovrebbe derivare dal nulla.", "L’Essere esisterebbe già."],
+        correct: 1, replies: ["conflict_hypothesis", "conflict_answer", "conflict_existing"] },
+      { clip: "M03_06", type: "choice", title: "Quale principio?", replyTitle: "Il non Essere",
+        choices: ["Principio 2", "Principio 1", "Nessuno dei due"], correct: 0,
+        replies: ["principle_answer", "principle_one", "principle_neither"] },
+      { clip: "C06", type: "choice", title: "Che cosa concludi?", replyTitle: "La conclusione di Parmenide",
+        choices: ["L’Essere nasce dal nulla.", "Per Parmenide, l’Essere non può essere nato.", "L’Essere nasce dall’Essere già presente."],
+        correct: 1, replies: ["conclusion_nothing", "conclusion_answer", "conclusion_existing"] },
       { clip: "M03_08", title: "Ingenerato" }
     ]
   },
@@ -281,7 +299,9 @@ const modules = {
     summary: { title: "Spostarsi ed esistere", clip: "M11_06" },
     stages: [
       { clip: "M11_01", type: "move", title: "Sposta il pallone" },
-      { clip: "M11_04", type: "choice", title: "Il pallone esiste ancora?", choices: ["No, perché ha lasciato A.", "Sì, perché si trova ancora in B.", "Lo spostamento non permette di dirlo."], correct: 1, feedback: ["ball_hint", "ball_answer"] },
+      { clip: "M11_04", type: "choice", title: "Il pallone esiste ancora?", replyTitle: "Il pallone in B",
+        choices: ["No, perché ha lasciato A.", "Sì, perché si trova ancora in B.", "Lo spostamento non permette di dirlo."],
+        correct: 1, replies: ["ball_hint", "ball_answer", "ball_observe"] },
       { clip: "M11_05", title: "Il pallone è altrove" },
       { clip: "M11_06", title: "Spostarsi ed esistere" }
     ]
@@ -289,8 +309,16 @@ const modules = {
 };
 const levels = { guided: "Comprendo", rebuild: "Ricostruisco", reason: "Ragiono" };
 const firstModule = "M00";
+const originCases = [
+  { clip: "origin_being", label: "Dall’Essere", consequence: "L’Essere esiste già." },
+  { clip: "origin_from_nothing", label: "Dal non Essere", consequence: "Dovrebbe derivare dal nulla." }
+];
 const hintSequence = ["C03", "C04", "C05", "C06"];
 const cueSequence = ["cue_hypothesis", "cue_consequence", "cue_conflict", "cue_conclusion"];
+function choiceClip(moduleId, clip) {
+  return moduleId + "_" + clip + "_choices";
+}
+
 function tileText(id) {
   if (id === "M02_07") return "Il biglietto non è valido.";
   return clips[id].text;
@@ -302,6 +330,8 @@ let single = false;
 let currentClip;
 let voice;
 let audioToken = 0;
+let narration = false;
+let pendingNarration = false;
 let dialogueStatus = "";
 let state;
 const records = [];
@@ -316,16 +346,16 @@ function randomOrder(chain) {
   return pool;
 }
 
-function openModule(id, level = "guided", focus = true) {
-  stopAudio();
+function openModule(id, level = "guided", focus = true, returnTo) {
   feedback("");
   const module = modules[id];
-  state = { id, level, step: 0, clip: level === "guided" ? module.stages[0].clip : module.practice[level],
-    answers: {}, objects: ["Sedia", "Tavolo", "Pianta"], open: {}, done: false, slots: Array(4).fill(null),
+  state = { id, level, step: 0, returnTo, answers: {}, cases: [], retrying: false, usedModel: false,
+    objects: ["Sedia", "Tavolo", "Pianta"], done: false, slots: Array(4).fill(null),
     pool: module.chain ? randomOrder(module.chain) : [], selected: null, undo: [], help: 0, attempts: 0,
     result: "not_observed", checked: false, principle: false, model: false, explanation: false,
-    secondBranch: false, ballAtB: false };
+    practiceReply: null, ballAtB: false };
   $("observation").value = "not_observed";
+  say(level === "guided" ? module.stages[0].clip : module.practice[level]);
   render();
   if (focus) $("question").focus();
 }
@@ -358,6 +388,7 @@ function redraw(key) {
 function say(id) {
   stopAudio();
   state.clip = id;
+  pendingNarration = true;
 }
 
 function stopAudio() {
@@ -368,15 +399,18 @@ function stopAudio() {
   document.querySelectorAll(".speaking").forEach(el => el.classList.remove("speaking"));
 }
 
+function reading() {
+  return narration || Boolean(voice && !voice.paused && !voice.ended);
+}
+
 function syncPlayer() {
   const clip = approved[currentClip];
   $("player").hidden = !clip;
-  $("listen").disabled = !clip || Boolean(voice && !voice.paused && !voice.ended);
-  $("listen").setAttribute("aria-describedby", "audio-status");
+  $("listen").disabled = !clip;
   $("repeat").disabled = !clip;
-  $("pause").disabled = !voice || voice.paused;
-  $("listen").textContent = voice?.paused && voice.currentTime > 0 && !voice.ended ? "Riprendi audio" : "Ascolta";
-  $("audio-status").textContent = dialogueStatus || clip?.source || "";
+  $("listen").textContent = reading() ? "Ferma la lettura" : "Ascolta il percorso";
+  $("principles-status").textContent = $("principles").open ? dialogueStatus : "";
+  $("audio-status").textContent = dialogueStatus;
   $("audio-status").hidden = !$("audio-status").textContent;
 }
 
@@ -389,20 +423,22 @@ function illuminate() {
 }
 
 async function play(repeat = false) {
-  if (!approved[currentClip]) return;
+  const clip = approved[currentClip];
+  if (!clip) return;
   if (repeat) stopAudio();
   if (!voice) {
     const token = ++audioToken;
-    voice = new Audio(approved[currentClip].file + (location.protocol === "file:" ? "" : "?v=dialoghi"));
+    voice = new Audio(clip.file + (location.protocol === "file:" ? "" : "?v=percorsi"));
     voice.addEventListener("error", () => {
       if (token !== audioToken) return;
       stopAudio();
-      dialogueStatus = "Il file audio non si è caricato. Riprova con Ascolta.";
+      narration = false;
+      dialogueStatus = "Il file audio non si è caricato. Puoi provare a riascoltarlo.";
       syncPlayer();
     });
     voice.addEventListener("ended", () => {
       if (token !== audioToken) return;
-      dialogueStatus = "Ascolto terminato.";
+      dialogueStatus = "";
       document.querySelectorAll(".speaking").forEach(el => el.classList.remove("speaking"));
       syncPlayer();
     });
@@ -411,11 +447,12 @@ async function play(repeat = false) {
   try {
     await voice.play();
     if (token !== audioToken) return;
-    dialogueStatus = "In riproduzione · " + approved[currentClip].source;
+    dialogueStatus = "Lettura in corso.";
     illuminate();
   } catch {
     if (token !== audioToken) return;
     stopAudio();
+    narration = false;
     dialogueStatus = "Audio non disponibile. Puoi leggere e continuare.";
   }
   syncPlayer();
@@ -423,13 +460,21 @@ async function play(repeat = false) {
 
 function renderDialogue() {
   const id = state.clip;
-  if (currentClip !== id) stopAudio();
-  currentClip = id;
+  const stage = modules[state.id].stages[state.step];
+  const readingChoices = (state.level === "guided" && id === stage.clip && (stage.choices || stage.type === "cases"))
+    || (state.level === "rebuild" && id === "M03_06");
+  const recording = readingChoices ? choiceClip(state.id, id) : id;
+  if (currentClip !== recording) stopAudio();
+  currentClip = recording;
   $("speaker").textContent = roles[clips[id].role];
   if ($("transcript").textContent !== clips[id].text) $("transcript").textContent = clips[id].text;
   $("turn").textContent = state.level === "guided" ? `Passaggio ${state.step + 1}/${modules[state.id].stages.length}` : levels[state.level];
   if (voice && !voice.paused) illuminate();
   syncPlayer();
+  if (pendingNarration) {
+    pendingNarration = false;
+    if (narration) void play();
+  }
 }
 
 function renderRoom(parent) {
@@ -437,8 +482,15 @@ function renderRoom(parent) {
   room.setAttribute("aria-label", "Stanza con pareti e pavimento");
   if (!state.objects.length) room.append(node("p", "Stanza senza mobili", "empty-room"));
   parent.append(room);
-  if (state.step !== 0 || !state.objects.length) return;
-  parent.prepend(node("p", "Tocca un oggetto per toglierlo."));
+  if (state.step !== 0) return;
+  if (!state.objects.length) {
+    button(parent, "Rimetti gli oggetti", () => {
+      state.objects = ["Sedia", "Tavolo", "Pianta"];
+      delete state.answers[1];
+      review(0);
+    });
+    return;
+  }
   for (const object of state.objects) {
     const control = button(room, "Togli " + object.toLowerCase(), () => {
       state.objects = state.objects.filter(value => value !== object);
@@ -464,8 +516,8 @@ function renderScene(parent, stage) {
     parent.append(map);
     return;
   }
-  if (state.id === "M01" && state.step < 3) return renderRoom(parent);
-  if (state.id === "M02" && state.step === 0) {
+  if (state.id === "M01" && state.step < 2) return renderRoom(parent);
+  if (state.id === "M02" && [0, 3].includes(state.step)) {
     const img = node("img", "", "ticket-photo");
     img.src = "assets/img/biglietto.png";
     img.alt = "Un biglietto di carta senza timbro";
@@ -484,7 +536,14 @@ function renderScene(parent, stage) {
       field.append(position);
     }
     parent.append(field);
-    if (state.step === 0 && !state.ballAtB) button(parent, "Sposta il pallone in B", () => { state.ballAtB = true; advance(); }, { key: "move-ball" });
+    if (state.step === 0) {
+      if (state.ballAtB) button(parent, "Rimetti il pallone in A", () => {
+        state.ballAtB = false;
+        delete state.answers[1];
+        review(0);
+      });
+      else button(parent, "Sposta il pallone in B", () => { state.ballAtB = true; advance(); }, { key: "move-ball" });
+    }
     return;
   }
   if (state.id !== "M03" || ![2, 3, 4].includes(stage.reveal)) return;
@@ -500,23 +559,17 @@ function renderScene(parent, stage) {
     parent.append(diagram);
     return;
   }
-  diagram.append(node("p", "Da dove nascerebbe l’Essere?", "root-question"));
   const branches = node("div", "", "branches fork");
-  const options = [["Dall’Essere", "L’Essere esiste già."], ["Dal non Essere", shown === 4 ? "Il non Essere non è." : "Dovrebbe derivare dal nulla."]];
-  for (const [i, [label, consequence]] of options.entries()) {
-    if (i === 1 && shown === 2 && !state.secondBranch) break;
+  for (const [i, { clip, label, consequence }] of originCases.entries()) {
+    if (shown === 2 && !state.cases.includes(clip)) continue;
     const branch = node("div", "", "branch");
-    branch.append(node("strong", label), node("span", consequence));
+    branch.dataset.line = clip;
+    branch.append(node("strong", label), node("span", shown === 4 && i === 1 ? "Il non Essere non è." : consequence));
     if (shown === 4) branch.append(node("span", i ? "Contraddizione" : "Non è una nascita.", "branch-result"));
     branches.append(branch);
   }
-  diagram.append(branches);
-  if (stage.alternative && !state.secondBranch) button(diagram, "Guarda il caso del non Essere", () => {
-    state.secondBranch = true;
-    say(stage.alternative);
-    redraw();
-    $("transcript").focus({ preventScroll: true });
-  }, { key: "other-branch" });
+  if (!branches.hasChildNodes()) return;
+  diagram.append(node("p", "Da dove nascerebbe l’Essere?", "root-question"), branches);
   if (shown === 4) diagram.append(node("strong", "L’Essere non può essere nato.", "conclusion"));
   diagram.dataset.line = stage.clip;
   parent.append(diagram);
@@ -536,6 +589,7 @@ function place(id, target) {
   state.selected = null;
   if (state.checked) say(modules[state.id].practice.rebuild);
   state.checked = state.principle = state.explanation = false;
+  state.practiceReply = null;
   state.result = "not_observed";
   feedback("Tessera spostata.");
   redraw("tile-in-" + target);
@@ -547,6 +601,7 @@ function remove(target) {
   state.selected = null;
   if (state.checked) say(modules[state.id].practice.rebuild);
   state.checked = state.principle = state.explanation = false;
+  state.practiceReply = null;
   state.result = "not_observed";
   feedback("Tessera rimessa nella riserva.");
   redraw("slot-" + target);
@@ -563,10 +618,11 @@ function enableDrag(el, id) {
 function renderChain(parent, shown) {
   const module = modules[state.id];
   parent.replaceChildren();
-  if (!module.chain || state.done) return;
+  if (!module.chain || state.done || state.level === "reason") return;
   if (state.level === "guided") {
     const stage = module.stages[state.step];
-    if (!stage.reveal || (state.id === "M03" && stage.reveal > 1)) return;
+    if (!stage.reveal || (stage.type === "choice" && (!state.answers[state.step]?.resolved || state.retrying)) ||
+        (state.id === "M03" && stage.reveal > 1)) return;
     const row = node("div", "", "logic-highlight logic-" + stage.reveal);
     row.dataset.line = stage.clip;
     row.append(node("strong", logic[stage.reveal - 1][0]), node("span", logic[stage.reveal - 1][1]));
@@ -609,16 +665,6 @@ function renderChain(parent, shown) {
         step.addEventListener("dragover", event => event.preventDefault());
         step.addEventListener("drop", event => { event.preventDefault(); place(event.dataTransfer.getData("text/plain"), i); });
       }
-    } else if (state.level === "reason") {
-      const input = node("textarea");
-      input.setAttribute("aria-label", role + " (facoltativo)");
-      input.placeholder = "Scrivi se preferisci";
-      input.value = state.open[i] || "";
-      input.addEventListener("input", () => { state.open[i] = input.value; });
-      body.append(input);
-    } else {
-      step.classList.add("pending");
-      body.append(node("p", "Da scoprire", "muted"));
     }
   });
   if (!rebuild) return;
@@ -658,46 +704,61 @@ function choice(parent, stage, answer, prefix) {
 }
 
 function renderGuided(stage, answer, parent) {
-  if (stage.type === "choice") {
-    if (answer?.resolved) return;
+  if (stage.type === "cases") {
+    const remaining = originCases.filter(option => !state.cases.includes(option.clip));
+    if (!remaining.length) return;
     parent.hidden = false;
-    const resolve = (correct, model = false) => {
-      const resolved = correct || model;
-      state.answers[state.step] = { resolved, attempted: true, objective: correct ? "corretta" : "da_rivedere" };
-      say(stage.feedback[resolved ? 1 : 0]);
-      redraw();
-      $("transcript").focus({ preventScroll: true });
-    };
-    choice(parent, stage, i => {
-      state.attempts++;
-      const correct = i === stage.correct;
-      if (!correct) state.help = Math.max(1, state.help);
-      resolve(correct);
-    }, "answer-");
-    if (answer?.attempted) button(parent, "Leggi la spiegazione", () => {
-      state.help = 3;
-      resolve(false, true);
-    }, { key: "guided-model" });
-  } else if ((stage.type === "predict" || stage.type === "oral") && !answer?.resolved) {
-    parent.hidden = false;
-    parent.append(node("p", stage.prompt || "Formula un’ipotesi a voce o per iscritto."));
-    const input = node("textarea");
-    input.setAttribute("aria-label", "Nota facoltativa");
-    input.value = state.open["step" + state.step] || "";
-    input.addEventListener("input", () => { state.open["step" + state.step] = input.value; });
-    parent.append(input);
-    button(parent, stage.type === "predict" ? "Ho un’ipotesi" : "Ho spiegato il perché", () => {
-      state.answers[state.step] = { resolved: true, attempted: true };
-      if (stage.type === "oral") state.explanation = true;
-      advance();
-    }, { key: "answered", primary: true });
+    const choices = node("div", "", "choices");
+    for (const option of remaining) button(choices, option.label, () => {
+      state.cases.push(option.clip);
+      showReply(option.clip);
+    });
+    parent.append(choices);
+    return;
   }
+  if (!stage.choices) return;
+  const scored = stage.type === "choice";
+  if (!answer) {
+    parent.hidden = false;
+    choice(parent, stage, i => {
+      const correct = scored && i === stage.correct;
+      if (scored) {
+        state.attempts++;
+        if (!correct) state.help = Math.max(1, state.help);
+      }
+      state.retrying = false;
+      state.answers[state.step] = { resolved: !scored || correct, clip: stage.replies[i],
+        objective: scored ? (correct ? "corretta" : "da_rivedere") : undefined };
+      showReply(stage.replies[i]);
+    }, "answer-");
+  } else if (!answer.resolved) {
+    parent.hidden = false;
+    const choices = node("div", "", "choices");
+    button(choices, "Riprova la domanda", () => {
+      state.retrying = true;
+      showReply(stage.clip);
+    }, { primary: true });
+    button(choices, "Mostra la spiegazione", () => {
+      const clip = stage.replies[stage.correct];
+      state.help = 3;
+      state.usedModel = true;
+      state.answers[state.step] = { ...answer, resolved: true, clip };
+      showReply(clip);
+    });
+    parent.append(choices);
+  }
+}
+
+function showReply(clip) {
+  say(clip);
+  render();
+  $("transcript").focus({ preventScroll: true });
 }
 
 function guidedClip(stage) {
   const answer = state.answers[state.step];
-  if (stage.feedback && answer) return stage.feedback[answer.resolved ? 1 : 0];
-  if (stage.alternative && state.secondBranch) return stage.combined;
+  if (answer && !state.retrying) return answer.clip;
+  if (stage.type === "cases" && state.cases.length) return state.cases.at(-1);
   if (stage.type === "room" && !state.objects.length) return "M01_02";
   if (stage.type === "move" && state.ballAtB) return "M11_03";
   return stage.clip;
@@ -708,12 +769,14 @@ function activeRecord() {
     .map(([index, answer]) => ({ battuta: modules[state.id].stages[index].clip, esito: answer.objective }));
   return { modulo: state.id, livello: levels[state.level], tipo_compito: state.level === "rebuild" ? "tessere" : state.level === "reason" ? "spiegazione" : "dialogo",
     esito_oggettivo: state.result, aiuto_massimo: "H" + state.help, tentativi: state.attempts,
-    prove_guidate: choices, modello_mostrato: state.help === 3, verbalizzazione_dichiarata: state.explanation, osservazione_docente: $("observation").value };
+    prove_guidate: choices, modello_mostrato: state.usedModel, verbalizzazione_dichiarata: state.explanation, osservazione_docente: $("observation").value };
 }
 
-function finish() {
+function finish(listen = false) {
   state.done = true;
-  say(modules[state.id].summary.clip);
+  const module = modules[state.id];
+  if (listen) narration = true;
+  say(state.level === "reason" ? module.practice.answer : module.summary.clip);
   state.recordIndex ??= records.length;
   records[state.recordIndex] = activeRecord();
   feedback("");
@@ -725,6 +788,7 @@ function advance() {
   const { stages, summary } = modules[state.id];
   if (state.step >= stages.length - 1) return finish();
   state.step++;
+  state.retrying = false;
   const stage = stages[state.step];
   if (state.step === stages.length - 1 && stage.clip === summary.clip && !stage.type) return finish();
   say(guidedClip(stage));
@@ -736,6 +800,7 @@ function advance() {
 function review(step) {
   state.step = step;
   state.done = false;
+  state.retrying = false;
   say(guidedClip(modules[state.id].stages[step]));
   feedback("");
   render();
@@ -748,6 +813,7 @@ function checkChain() {
   state.attempts++;
   const mismatch = chain.findIndex((id, i) => id !== state.slots[i]);
   state.checked = mismatch === -1;
+  state.practiceReply = null;
   state.result = state.checked ? "ordine_coerente" : "ordine_da_rivedere";
   say(state.checked ? (state.id === "M03" ? "M03_06" : "C07") : "C08");
   feedback(state.checked ? "" : "Rivedi il passaggio «" + logic[mismatch][1] + "».");
@@ -755,18 +821,20 @@ function checkChain() {
 }
 
 function help() {
-  state.help = Math.min(2, state.help + 1);
+  const first = state.help === 0;
+  state.help = Math.max(state.help, first ? 1 : 2);
   const chain = modules[state.id].chain;
   const index = chain.findIndex((id, i) => id !== state.slots[i]);
   const step = index < 0 ? 2 : index;
   const firstHint = step === 2 && state.id === "M02" ? "ticket_rule" : hintSequence[step];
-  say(state.help === 1 ? firstHint : cueSequence[step]);
+  say(first ? firstHint : cueSequence[step]);
   feedback("");
   redraw("hint");
 }
 
 function model() {
   state.help = 3;
+  state.usedModel = true;
   state.model = true;
   say("C10");
   feedback("Modello mostrato su richiesta.");
@@ -777,6 +845,10 @@ function model() {
 function renderPractice(parent, actions) {
   parent.hidden = false;
   const module = modules[state.id];
+  if (state.level === "reason") {
+    button(parent, "Ascolta la spiegazione", () => finish(true), { primary: true });
+    return;
+  }
   if (state.model) {
     parent.append(node("h2", "Il modello"));
     parent.append(node("p", "Scegli un passaggio per leggere o ascoltare la spiegazione."));
@@ -785,14 +857,14 @@ function renderPractice(parent, actions) {
     parent.append(group);
     button(actions, "Riprendi il tentativo", () => {
       state.model = false;
-      const clip = state.checked ? (state.id === "M02" ? "C07" : state.principle ? "C13" : "M03_06") : module.practice[state.level];
+      const clip = state.checked ? (state.id === "M02" ? "C07" : state.practiceReply || (state.principle ? "C13" : "M03_06")) : module.practice.rebuild;
       say(clip);
       feedback("");
       redraw();
     }, { key: "retry" });
     return;
   }
-  if (state.level === "rebuild" && !state.checked) {
+  if (!state.checked) {
     parent.append(node("h2", "Ricostruisci la catena"));
     parent.append(node("p", "Seleziona una tessera e poi «Sposta qui». Puoi anche trascinarla."));
     button(actions, "Controlla l’ordine", checkChain, { key: "check", primary: true });
@@ -806,25 +878,52 @@ function renderPractice(parent, actions) {
       feedback("Ultimo spostamento annullato.");
       redraw("check");
     }, { key: "undo", disabled: !state.undo.length });
-  } else if (state.level === "rebuild" && state.id === "M03" && !state.principle) {
-    parent.append(node("h2", "Quale principio esclude la nascita dal nulla?"));
+  } else if (state.id === "M03" && (!state.principle || state.practiceReply)) {
     const stage = module.stages.find(value => value.clip === "M03_06");
-    choice(parent, stage, i => {
-      state.attempts++;
-      state.principle = i === stage.correct;
-      if (state.principle) state.result = "ordine_e_principio_coerenti";
-      say(stage.feedback[state.principle ? 1 : 0]);
-      feedback("");
-      redraw();
-      if (state.principle) parent.querySelector("button")?.focus({ preventScroll: true });
-    }, "principle-");
+    if (!state.practiceReply) {
+      choice(parent, stage, i => {
+        state.attempts++;
+        state.principle = i === stage.correct;
+        if (state.principle) state.result = "ordine_e_principio_coerenti";
+        else state.help = Math.max(1, state.help);
+        state.practiceReply = stage.replies[i];
+        showReply(state.practiceReply);
+      }, "principle-");
+    } else {
+      button(parent, state.principle ? "Spiega il ragionamento" : "Riprova la domanda", () => {
+        state.practiceReply = null;
+        showReply(state.principle ? "C13" : stage.clip);
+      }, { primary: true });
+    }
   } else {
-    parent.append(node("h2", state.level === "reason" && state.id === "M02" ? "Un pass senza codice" : "Spiega il perché"));
-    if (state.level === "rebuild") parent.append(node("p", "Spiega il ragionamento usando «se», «ma» e «quindi»."));
-    button(parent, "Ho spiegato", () => { state.explanation = true; finish(); }, { key: "oral-finished", primary: true });
+    const choices = node("div", "", "choices");
+    button(choices, "Ho spiegato a voce", () => { state.explanation = true; finish(); }, { primary: true });
+    button(choices, "Ascolta la spiegazione", () => finish(true));
+    parent.append(choices);
   }
-  if (state.level === "rebuild") button(actions, "Indizio", help, { key: "hint" });
-  button(actions, state.id === "M02" && state.level === "reason" ? "Mostra il modello del biglietto" : "Mostra modello", model, { key: "model" });
+  if (!state.checked) button(actions, "Indizio", help, { key: "hint" });
+  button(actions, "Mostra il modello", model, { key: "model" });
+}
+
+function practiceTitle() {
+  if (state.level === "reason") return state.id === "M02" ? "Un pass senza codice" : "La nascita dell’Essere";
+  if (!state.checked || state.model) return "Le tessere";
+  if (state.practiceReply) return "Il non Essere";
+  return state.id === "M03" && !state.principle ? "Quale principio?" : "Spiega il ragionamento";
+}
+
+function openPractice(level) {
+  state.observation = $("observation").value;
+  openModule(state.id, level, true, state.level === "guided" ? state : state.returnTo);
+}
+
+function returnToLesson() {
+  state = state.returnTo;
+  $("observation").value = state.observation;
+  say(state.clip);
+  feedback("");
+  render();
+  $("question").focus();
 }
 
 function render() {
@@ -833,12 +932,19 @@ function render() {
   const nav = $("modules"), levelNav = $("levels"), response = $("response"), actions = $("actions"), navigation = $("navigation");
   for (const el of [nav, levelNav, response, actions, navigation]) el.replaceChildren();
   for (const [id, info] of Object.entries(modules)) button(nav, info.nav, () => { $("menu").open = false; openModule(id); }, { current: id === state.id, key: id });
+  const answer = state.retrying ? undefined : state.answers[state.step];
   $("part").textContent = module.nav;
-  $("question").textContent = state.done ? module.summary.title : state.level === "guided" ? stage.title || module.question : module.question;
+  $("question").textContent = state.done ? (state.id === "M02" && state.level === "reason" ? "Il pass senza codice" : module.summary.title)
+    : state.level !== "guided" ? practiceTitle()
+    : stage.type === "cases" && state.cases.length ? originCases.find(option => option.clip === state.cases.at(-1)).label
+    : (answer && stage.replyTitle) || stage.title || module.question;
   $("part").hidden = $("part").textContent === $("question").textContent;
   $("intro-text").hidden = true;
   levelNav.hidden = !module.chain;
-  if (module.chain) for (const [id, label] of Object.entries(levels)) button(levelNav, label, () => openModule(state.id, id), { pressed: id === state.level, key: id });
+  if (module.chain) for (const [id, label] of Object.entries(levels)) button(levelNav, label, () => {
+    if (id === "guided") openModule(state.id);
+    else openPractice(id);
+  }, { pressed: id === state.level, key: id });
   const shown = state.model ? 4 : state.level === "guided" ? guidedShown() : 0;
   $("p2").classList.toggle("linked", state.id === "M03" && (shown >= 3 || state.principle));
   renderScene($("activity"), stage);
@@ -846,6 +952,7 @@ function render() {
   $("activity").hidden = !$("activity").hasChildNodes();
   $("board").hidden = !$("board").hasChildNodes();
   response.hidden = true;
+  if (state.returnTo) button(navigation, state.returnTo.done ? "Torna al riepilogo" : "Torna al percorso", returnToLesson, { key: "back" });
   if (state.done) {
     if (state.level === "guided") {
       const step = stage.clip === module.summary.clip ? state.step - 1 : state.step;
@@ -853,34 +960,39 @@ function render() {
     }
     const next = { M00: "M01", M01: "M02", M02: "M03", challenge: "M11" }[state.id];
     if (next) button(navigation, "Vai a «" + modules[next].nav + "»", () => openModule(next), { primary: true });
+    if (module.chain && state.level === "guided") button(navigation, "Ricostruisci con le tessere", () => openPractice("rebuild"), { primary: state.id === "M03" });
+    if (module.chain && state.level !== "reason") button(navigation,
+      state.id === "M02" ? "Ragiona su un pass" : "Spiega in autonomia", () => openPractice("reason"));
     if (state.id === "M03") {
-      if (state.level !== "reason") button(navigation, state.level === "guided" ? "Ricostruisci la catena" : "Prova in autonomia", () => openModule("M03", state.level === "guided" ? "rebuild" : "reason"), { primary: true });
       button(navigation, "Scopri la contraddizione", () => openModule("challenge"), { primary: state.level === "reason" });
     }
   } else if (state.level !== "guided") {
     renderPractice(response, actions);
   } else {
-    const answer = state.answers[state.step];
     const previous = module.stages[state.step - 1];
     const next = module.stages[state.step + 1];
     renderGuided(stage, answer, response);
     if (previous) button(navigation, "Rivedi «" + (previous.title || module.question) + "»", () => review(state.step - 1), { key: "back" });
     const needsAction = stage.type === "room" ? state.objects.length > 0
-      : stage.type === "move" ? !state.ballAtB : stage.type && !answer?.resolved;
-    if (!needsAction && (!stage.alternative || state.secondBranch)) {
-      if (next) button(navigation, "Vai a «" + (state.step === module.stages.length - 2 && next.clip === module.summary.clip ? module.summary.title : next.title || module.question) + "»", advance, { primary: true, key: "next" });
-      else button(navigation, "Riepilogo · " + module.summary.title, finish, { primary: true, key: "next" });
+      : stage.type === "move" ? !state.ballAtB
+      : stage.type === "cases" ? state.cases.length < originCases.length
+      : stage.choices && !answer?.resolved;
+    if (!needsAction) {
+      if (next) button(navigation, "Vai a «" + (next.title || module.question) + "»", advance, { primary: true, key: "next" });
+      else button(navigation, stage.nextLabel || module.summary.title, () => finish(Boolean(stage.nextLabel)), { primary: true, key: "next" });
     }
   }
   renderDialogue();
 }
 
-$("listen").addEventListener("click", () => play());
-$("repeat").addEventListener("click", () => play(true));
-$("pause").addEventListener("click", () => {
-  voice?.pause();
-  document.querySelectorAll(".speaking").forEach(el => el.classList.remove("speaking"));
-  dialogueStatus = "In pausa.";
+$("listen").addEventListener("click", () => {
+  narration = !reading();
+  if (narration) void play();
+  else stopAudio();
+  syncPlayer();
+});
+$("repeat").addEventListener("click", () => {
+  void play(true);
   syncPlayer();
 });
 function motionPreference() {
@@ -889,11 +1001,18 @@ function motionPreference() {
 }
 $("motion").addEventListener("click", () => { reduced = !reduced; motionPreference(); });
 $("principles-link").addEventListener("click", () => {
+  stopAudio();
   $("principles").showModal();
+  currentClip = "C01";
+  if (narration) void play();
+  syncPlayer();
 });
+$("principles-listen").addEventListener("click", () => play(true));
+$("principles-close").addEventListener("click", () => $("principles").close());
+$("principles").addEventListener("close", () => renderDialogue());
 $("home").addEventListener("click", () => openModule(firstModule));
 $("focus-mode").addEventListener("change", event => { single = event.target.checked; state.selected = null; redraw(); });
-$("reset").addEventListener("click", () => { feedback(""); openModule(state.id, state.level); });
+$("reset").addEventListener("click", () => openModule(state.id, state.level, true, state.returnTo));
 $("export").addEventListener("click", () => {
   const recordsToSave = [...records];
   recordsToSave[state.recordIndex ?? records.length] = activeRecord();
