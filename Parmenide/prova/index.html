@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Parmenide – Una domanda alla volta</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Parmenide – Una domanda alla volta · Audio elevenlabs.io</title>
 <style>
 *{box-sizing:border-box}html{background:#fff;color:#202b35;font:100%/1.45 Arial,Verdana,sans-serif}body{margin:0}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #185b9b;outline-offset:4px}button:disabled{opacity:.3;cursor:default}main{max-width:950px;margin:auto;padding:clamp(16px,4vw,48px) 20px 10px;min-height:calc(100dvh - 105px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,3vw,30px)}h1{font-size:clamp(1.7rem,4.7vw,3rem);line-height:1.2;max-width:24ch;text-align:center;margin:0;text-wrap:balance}p{margin:0}.lead{font-size:clamp(1.15rem,2.7vw,1.65rem);max-width:36ch;text-align:center}.visual{width:min(100%,630px);display:grid;place-items:center;gap:12px}.objects{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:100px}.objects img{width:min(30%,165px);height:clamp(90px,18vw,180px);object-fit:contain;mix-blend-mode:multiply}.single{width:min(55%,220px);height:clamp(100px,20vw,200px);object-fit:contain}.room{width:min(100%,570px);border:1px solid #e0e4e6;border-radius:12px;padding:12px;background:#fff}.room svg{width:100%;height:auto;max-height:150px;display:block}.room .objects{min-height:0}.room .objects img{height:clamp(70px,13vw,135px)}.answers{display:grid;gap:12px;width:min(100%,690px)}.answers button{font-size:clamp(1.12rem,2.9vw,1.55rem);text-align:left;padding:14px 20px;border:1.5px solid #aebac5;border-radius:12px;background:white;min-height:54px}.answers button:hover{background:#eef4f8;border-color:#416580}.chain{width:min(100%,660px);display:grid;gap:7px}.step{border-left:5px solid #81909c;border-radius:8px;padding:10px 14px;background:#f4f5f6;font-size:clamp(1.05rem,2.5vw,1.4rem);line-height:1.35}.step b{display:block;font-size:.78em;margin-bottom:3px}.hyp{background:#fff4d5;border-color:#a47b10}.rule{background:#e8f2fa;border-color:#376c92}.conflict{background:#fcece8;border-color:#a54035}.conclusion{background:#eaf5ed;border-color:#47805a}.concept{background:#f1eafa;border-color:#79599b}.arrow{text-align:center;font-size:20px;line-height:1;color:#64727d}.feedback{max-width:37ch;text-align:center;font-size:clamp(1.2rem,2.9vw,1.8rem);line-height:1.4}.feedback strong{display:block;margin-bottom:10px}.ok{color:#245e35}.wrong{color:#963d32}.neutral{color:#234b6b}.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #edf0f2;display:flex;align-items:center;justify-content:center;gap:clamp(22px,6vw,65px);padding:12px 12px max(12px,env(safe-area-inset-bottom))}.nav button{display:grid;place-items:center;width:58px;height:58px;border:1px solid #bac5cd;border-radius:50%;background:#fff;color:#294a63}.nav button:hover:enabled{background:#edf4f9}.nav svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.motion{display:flex;gap:12px;align-items:center;width:100%;justify-content:center}.position{flex:1;max-width:220px;border-bottom:2px solid #b6c1ca;text-align:center;padding:5px 0;min-height:95px;display:grid;place-items:center}.position img{width:80px;height:80px;object-fit:contain}.position span{font-size:.9rem}.branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.branch .step{font-size:clamp(1rem,2.3vw,1.25rem)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}details{max-width:690px;margin:12px auto;padding:10px 20px;color:#41515d;font-size:.9rem}details summary{cursor:pointer}details label{display:block;margin:10px 0}details button{min-height:44px;background:white;border:1px solid #b2bec7;border-radius:8px;padding:8px}.audio-note{font-size:.95rem;text-align:center;color:#506372;max-width:45ch}.remove{background:white;border:1px solid #b0bec9;border-radius:10px;padding:8px 18px;font-size:1.15rem;min-height:48px}.room .objects .remove{flex:1;min-width:0;padding:5px}.room .objects{gap:7px}.remove:hover{background:#edf4f9}@media(max-width:500px){main{justify-content:flex-start;padding-top:24px;min-height:calc(100dvh - 85px)}.nav button{height:50px;width:50px}.branch{gap:6px}.step{padding:9px 10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}[hidden]{display:none!important}
 .square-recap{width:72px;height:72px}
 </style></head><body>
 <main id="main" aria-labelledby="q"><h1 id="q" tabindex="-1"></h1><div id="visual" class="visual" hidden></div><div id="reply" class="answers" hidden></div><p id="status" class="audio-note" role="status" aria-live="polite" hidden></p></main>
 <nav class="nav" aria-label="Navigazione"><button id="back" title="Passaggio precedente" aria-label="Passaggio precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="audio" title="Ascolta o ripeti" aria-label="Ascolta o ripeti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id="next" title="Passaggio successivo" aria-label="Passaggio successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></nav>
-<details id="teacher" hidden><summary>Impostazioni del docente</summary><p>Prototipo: audio ElevenLabs non ancora forniti. Se non è disponibile un MP3, si usa soltanto una voce italiana locale del dispositivo, se presente. Nessun dato viene inviato dall’app.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
+<details id="teacher" hidden><summary>Impostazioni del docente</summary><p>Audio didattico di <a href="https://elevenlabs.io/">elevenlabs.io</a>. Sara è la guida, Umberto interpreta Parmenide e Lorenzo fa l’interlocutore.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
 <script>
 'use strict';
 /* Fotografie già presenti nella precedente versione; incorporate per funzionare offline. */
@@ -72,8 +72,6 @@ const photo = {
 "MwJvR93Dm86Vlrm9+cbk6zwbpYQSQZzfGw/Cd2L9pcF06QafHWhEjJlctUocxF8LPiOVRZM0ieEAKzriYupqNo0R07DeQ8iAwg/qcyha8xMaluLkpwi5i7ZB1FiabVi7rh1sieBo9OhaiS3LldvSaMAEILBaK7vlAL+sOHbovKKjYqLXndqOYRJOJptdjl2V0yGrXFM/aw3Yp/Fwqmq6QCWt1EBkmIRi7cJWVJ+agZyI03Df4PeT1AU9o1NLPiBMW7oS7pvVDev7flnXhV88lFc4wGJXo+a/Kj/X4W89SeXGJl6t2l/o7kVyuODIsp4Aj7VLP9UBgsAE5GSqTeZE+KWmnVTwN0GkJ1e7EymqDUCbrubEnW0IAHWxpsAwPEJLZHhFGE81zCnstqKv83Oqaf8JBEGrB8Y3GgZwDVv2chhpmmlxjyINkKnyQQIOw/2dGMg0O+1AS1fsKbGYp6Au3IfuQaybErE4L3v1hBdL3QYevqK12falMrGGk1aDseMWYpzBYs2Oc2bm726mQRZrtihTncDN9zZjLH1NO0AtlmzPpgIQkvUPB0u12eaPxt8lYHy//vxA8+6VfYPwT2TlGRQ7iRK3lb483VYjdhEn1w0PtGjA/FtS0Pf5dWHO1QYQV8tU3iCihxku2VsdyNY6DSEubTUmIliFSjMr9jUEcvDhBTa/i6pmgFExfBgK8BvAF/PYLzjtJACIBcEAXYxehZSAvsiVIAAAAAAAAAA"
 ].join("")
 };
-/* Collegare solo audio effettivamente generati e approvati: id: 'assets/audio/id.mp3'. */
-const mp3 = {};
 const P1='L’Essere è e non può non essere.';
 const P2='Il non Essere non è e non può essere.';
 const hyp='Supponiamo che l’Essere sia nato.';
@@ -108,7 +106,7 @@ const questions=[
 {id:'q20',q:'Il pallone ha smesso di esistere quando si è spostato?',view:'ball',options:[['Sì','Guarda il pallone dopo lo spostamento. Lo vedi ancora, in un altro posto.',false],['No','Esatto. Il pallone esiste ancora, anche se ha cambiato posizione.',true]]},
 {id:'q21',q:'Che cosa cambia quando il pallone si sposta?',view:'ball',text:'Cambia il posto in cui si trova. Il pallone continua a esistere.'}
 ];
-let index=0, answers={}, removed=new Set(), audioOn=false, voice=null, token=0, currentAudio=null;
+let index=0, answers={}, removed=new Set(), audioOn=false, token=0, currentAudio=null;
 const $=id=>document.getElementById(id);
 const node=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
 function image(key,cls){const i=node('img','',cls);i.src=photo[key];i.alt=key;return i;}
@@ -119,7 +117,46 @@ function drawSquare(compact){const n=node('div','',compact?'square-recap':'singl
 function drawBall(){const n=node('div','','motion');const a=node('div','','position'),b=node('div','','position');a.append(image('pallone'),node('span','Prima: A'));b.append(image('pallone'),node('span','Dopo: B'));n.append(a,node('span','→'),b);return n;}
 function stop(){token++;if(currentAudio){currentAudio.pause();currentAudio=null;}if('speechSynthesis' in window)speechSynthesis.cancel();$('audio').setAttribute('aria-pressed','false');}
 function speechText(){const s=questions[index],a=answers[s.id];if(a!==undefined){const op=s.options[a];return s.q+' '+op[0]+'. '+op[1];}return [s.q,...(s.chain||[]).map(t=>t.label+' '+t.text),...(s.branch||[]).map(t=>t.label+' '+t.text),s.text,s.hint,...(s.options||[]).map(o=>o[0])].filter(Boolean).join(' ');}
-function speak(){stop();$('status').hidden=true;audioOn=true;const s=questions[index],a=answers[s.id],id=s.id+(a!==undefined?'_r'+(a+1):'');const t=token;const done=()=>{if(token===t)$('audio').setAttribute('aria-pressed','false');};const local=()=>{if(token!==t)return;if(!('speechSynthesis'in window)){ $('status').textContent='Audio non disponibile.';$('status').hidden=false;return;}const v=speechSynthesis.getVoices().find(v=>v.localService&&/^it([-_]|$)/i.test(v.lang));if(!v){$('status').textContent='Audio non disponibile su questo dispositivo.';$('status').hidden=false;return;}const u=new SpeechSynthesisUtterance(speechText());u.voice=v;u.lang='it-IT';u.rate=.86;u.onend=done;u.onerror=done;$('audio').setAttribute('aria-pressed','true');speechSynthesis.speak(u);};if(mp3[id]){currentAudio=new Audio(mp3[id]);currentAudio.onended=done;$('audio').setAttribute('aria-pressed','true');currentAudio.play().catch(local);}else local();}
+function speak(){
+  stop();
+  const status=$('status'), button=$('audio');
+  status.hidden=true;
+  audioOn=true;
+  const question=questions[index], answer=answers[question.id];
+  const clip=question.id+(answer===undefined?'':'_r'+(answer+1));
+  const request=token;
+  const player=new Audio('assets/audio/'+clip+'.mp3');
+  currentAudio=player;
+
+  function done(){
+    if(token===request)button.setAttribute('aria-pressed','false');
+  }
+
+  function fallback(){
+    if(token!==request||currentAudio!==player)return;
+    currentAudio=null;
+    player.pause();
+    const voice=window.speechSynthesis?.getVoices().find(item=>item.localService&&/^it([-_]|$)/i.test(item.lang));
+    if(!voice){
+      done();
+      status.textContent='Audio non disponibile. Puoi leggere e continuare.';
+      status.hidden=false;
+      return;
+    }
+    const utterance=new SpeechSynthesisUtterance(speechText());
+    utterance.voice=voice;
+    utterance.lang='it-IT';
+    utterance.rate=.86;
+    utterance.onend=done;
+    utterance.onerror=done;
+    speechSynthesis.speak(utterance);
+  }
+
+  player.onended=done;
+  player.onerror=fallback;
+  button.setAttribute('aria-pressed','true');
+  player.play().catch(fallback);
+}
 function render(focus=true){const s=questions[index],a=answers[s.id],visual=$('visual'),reply=$('reply');$('q').textContent=s.q;visual.replaceChildren();reply.replaceChildren();$('status').textContent='';$('status').hidden=true;if(s.view==='room'||s.view==='empty'||s.view==='remove')visual.append(drawRoom(s.view));if(s.view==='square'||s.view==='square-recap')visual.append(drawSquare(s.view==='square-recap'));if(s.view==='ball')visual.append(drawBall());if(s.chain){visual.append(chain(s.chain));}if(s.branch){const b=node('div','','branch');s.branch.forEach(x=>b.append(block(x)));visual.append(b);}if(a===undefined){if(s.text)visual.append(node('p',s.text,'lead'));if(s.view==='remove'&&removed.size<3)visual.append(node('p','Tocca un oggetto per toglierlo.','lead'));if(s.options){s.options.forEach((op,i)=>{const b=node('button',op[0]);b.type='button';b.onclick=()=>{answers[s.id]=i;stop();render(false);$('next').focus();if(audioOn&&$('auto').checked)speak();};reply.append(b);});}}else{const op=s.options[a],f=node('div','','feedback');f.append(node('strong',op[2]===true?'Risposta corretta':op[2]===false?'Risposta da rivedere':'Ragioniamo insieme',op[2]===true?'ok':op[2]===false?'wrong':'neutral'),node('p',op[1]));reply.append(f);if(op[2]!==true){const retry=node('button','Rivedi le risposte');retry.onclick=()=>{delete answers[s.id];stop();render(false);reply.querySelector('button').focus();};reply.append(retry);}}visual.hidden=!visual.childElementCount;reply.hidden=!reply.childElementCount;$('back').disabled=index===0;$('next').disabled=index===questions.length-1||Boolean(s.options&&a===undefined)||s.view==='remove'&&removed.size<3;$('next').title=$('next').getAttribute('aria-label');if(focus)$('q').focus({preventScroll:true});window.scrollTo(0,0);}
 function move(d){stop();const s=questions[index];if(d===-1&&s.options&&answers[s.id]!==undefined){delete answers[s.id];render();if(audioOn&&$('auto').checked)speak();return;}index=Math.max(0,Math.min(questions.length-1,index+d));render();if(audioOn&&$('auto').checked)speak();}
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('audio').onclick=speak;$('audio').setAttribute('aria-pressed','false');
