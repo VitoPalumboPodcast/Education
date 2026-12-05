@@ -1,0 +1,1877 @@
+{
+  "q01": {
+    "role": "G",
+    "text": "Che cosa c’è in questa stanza? Osserva e nomina gli oggetti.",
+    "segments": [
+      {
+        "text": "Che cosa c’è in questa stanza?",
+        "pause_ms": 470
+      },
+      {
+        "text": "Osserva e nomina gli oggetti.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5270,
+    "file": "assets/audio/nicola/q01.mp3"
+  },
+  "q02": {
+    "role": "G",
+    "text": "Che cosa resta se togliamo tutti gli oggetti? Tocca un oggetto per toglierlo. Poi osserva la stanza.",
+    "segments": [
+      {
+        "text": "Che cosa resta se togliamo tutti gli oggetti?",
+        "pause_ms": 470
+      },
+      {
+        "text": "Tocca un oggetto per toglierlo. Poi osserva la stanza.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7382,
+    "file": "assets/audio/nicola/q02.mp3"
+  },
+  "q02_vuota": {
+    "role": "G",
+    "text": "Ci sono ancora le pareti, l’aria e lo spazio.",
+    "duration_ms": 3179,
+    "file": "assets/audio/nicola/q02_vuota.mp3"
+  },
+  "q03": {
+    "role": "G",
+    "text": "Una stanza senza mobili è il nulla assoluto? Sì? Oppure no? Oppure non saprei?",
+    "segments": [
+      {
+        "text": "Una stanza senza mobili è il nulla assoluto?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure non saprei?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8432,
+    "file": "assets/audio/nicola/q03.mp3"
+  },
+  "q03_opzioni": {
+    "role": "G",
+    "text": "Sì? Oppure no? Oppure non saprei?",
+    "segments": [
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure non saprei?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4383,
+    "file": "assets/audio/nicola/q03_opzioni.mp3"
+  },
+  "q03_r1": {
+    "role": "G",
+    "text": "La stanza è vuota di mobili. Guarda le pareti. Ci sono ancora. Il nulla assoluto sarebbe l’assenza di tutto.",
+    "segments": [
+      {
+        "text": "La stanza è vuota di mobili. Guarda le pareti. Ci sono ancora. Il nulla assoluto sarebbe l’assenza di tutto.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7467,
+    "file": "assets/audio/nicola/q03_r1.mp3"
+  },
+  "q03_r2": {
+    "role": "G",
+    "text": "Ci sono ancora le pareti, l’aria e lo spazio. La stanza esiste anche senza mobili.",
+    "segments": [
+      {
+        "text": "Ci sono ancora le pareti, l’aria e lo spazio. La stanza esiste anche senza mobili.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5824,
+    "file": "assets/audio/nicola/q03_r2.mp3"
+  },
+  "q03_r3": {
+    "role": "G",
+    "text": "Guarda quello che resta. Vedi le pareti e lo spazio. Quindi la stanza non è il nulla assoluto.",
+    "segments": [
+      {
+        "text": "Guarda quello che resta. Vedi le pareti e lo spazio. Quindi la stanza non è il nulla assoluto.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 6421,
+    "file": "assets/audio/nicola/q03_r3.mp3"
+  },
+  "q04": {
+    "role": "G",
+    "text": "Che cos’è il nulla assoluto? È l’assenza di tutto. Nella stanza vuota, invece, ci sono ancora le pareti e lo spazio.",
+    "segments": [
+      {
+        "text": "Che cos’è il nulla assoluto?",
+        "pause_ms": 470
+      },
+      {
+        "text": "È l’assenza di tutto. Nella stanza vuota, invece, ci sono ancora le pareti e lo spazio.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8705,
+    "file": "assets/audio/nicola/q04.mp3"
+  },
+  "q05": {
+    "role": "G",
+    "text": "Che cosa studia Parmenide? Parmenide chiama «Essere» tutto ciò che esiste. Si chiede se l’Essere abbia avuto un inizio.",
+    "segments": [
+      {
+        "text": "Che cosa studia Parmenide?",
+        "pause_ms": 470
+      },
+      {
+        "text": "Parmenide chiama «Essere» tutto ciò che esiste. Si chiede se l’Essere abbia avuto un inizio.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8683,
+    "file": "assets/audio/nicola/q05.mp3"
+  },
+  "q06": {
+    "role": "G",
+    "text": "Da quali idee parte Parmenide? L’Essere è e non può non essere. Il non Essere non è e non può essere. Qui «non Essere» significa che non esiste proprio nulla.",
+    "segments": [
+      {
+        "text": "Da quali idee parte Parmenide?",
+        "pause_ms": 470
+      },
+      {
+        "text": "L’Essere è e non può non essere.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Il non Essere non è e non può essere.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Qui «non Essere» significa che non esiste proprio nulla.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 12759,
+    "file": "assets/audio/nicola/q06.mp3"
+  },
+  "q07a": {
+    "role": "G",
+    "text": "Quanti lati ha questa figura? Tre? Oppure quattro?",
+    "segments": [
+      {
+        "text": "Quanti lati ha questa figura?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Tre?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure quattro?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5448,
+    "file": "assets/audio/nicola/q07a.mp3"
+  },
+  "q07a_opzioni": {
+    "role": "G",
+    "text": "Tre? Oppure quattro?",
+    "segments": [
+      {
+        "text": "Tre?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure quattro?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 2465,
+    "file": "assets/audio/nicola/q07a_opzioni.mp3"
+  },
+  "q07a_r1": {
+    "role": "G",
+    "text": "Contiamoli. Uno in alto. Uno a destra. Uno in basso. Uno a sinistra. Sono quattro.",
+    "segments": [
+      {
+        "text": "Contiamoli. Uno in alto. Uno a destra. Uno in basso. Uno a sinistra. Sono quattro.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5419,
+    "file": "assets/audio/nicola/q07a_r1.mp3"
+  },
+  "q07a_r2": {
+    "role": "G",
+    "text": "In alto, a destra, in basso, a sinistra. Sono quattro.",
+    "segments": [
+      {
+        "text": "In alto, a destra, in basso, a sinistra. Sono quattro.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 3797,
+    "file": "assets/audio/nicola/q07a_r2.mp3"
+  },
+  "q07": {
+    "role": "G",
+    "text": "Questa figura può essere un triangolo? Sì? Oppure no?",
+    "segments": [
+      {
+        "text": "Questa figura può essere un triangolo?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5711,
+    "file": "assets/audio/nicola/q07.mp3"
+  },
+  "q07_opzioni": {
+    "role": "G",
+    "text": "Sì? Oppure no?",
+    "segments": [
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 2259,
+    "file": "assets/audio/nicola/q07_opzioni.mp3"
+  },
+  "q07_r1": {
+    "role": "G",
+    "text": "Proviamo a immaginare un triangolo. Avrebbe tre lati. Ma qui ne contiamo quattro. Quindi la figura non è un triangolo.",
+    "segments": [
+      {
+        "text": "Proviamo a immaginare un triangolo. Avrebbe tre lati. Ma qui ne contiamo quattro. Quindi la figura non è un triangolo.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8192,
+    "file": "assets/audio/nicola/q07_r1.mp3"
+  },
+  "q07_r2": {
+    "role": "G",
+    "text": "Un triangolo avrebbe tre lati. Qui ne contiamo quattro. Possiamo scartare l’ipotesi.",
+    "segments": [
+      {
+        "text": "Un triangolo avrebbe tre lati. Qui ne contiamo quattro. Possiamo scartare l’ipotesi.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5653,
+    "file": "assets/audio/nicola/q07_r2.mp3"
+  },
+  "q08": {
+    "role": "G",
+    "text": "Come funziona il ragionamento per assurdo? Se la figura fosse un triangolo, avrebbe tre lati. La figura ha quattro lati. Non può essere un triangolo.",
+    "segments": [
+      {
+        "text": "Come funziona il ragionamento per assurdo?",
+        "pause_ms": 470
+      },
+      {
+        "text": "Se la figura fosse un triangolo, avrebbe tre lati.",
+        "pause_ms": 470
+      },
+      {
+        "text": "La figura ha quattro lati.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Non può essere un triangolo.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 12375,
+    "file": "assets/audio/nicola/q08.mp3"
+  },
+  "q09": {
+    "role": "G",
+    "text": "L’Essere può nascere? Con il quadrato hai provato un’ipotesi. Poi hai contato i lati. Ora facciamo lo stesso con l’Essere.",
+    "segments": [
+      {
+        "text": "L’Essere può nascere?",
+        "pause_ms": 470
+      },
+      {
+        "text": "Con il quadrato hai provato un’ipotesi. Poi hai contato i lati. Ora facciamo lo stesso con l’Essere.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8662,
+    "file": "assets/audio/nicola/q09.mp3"
+  },
+  "q11": {
+    "role": "G",
+    "text": "Supponiamo che l’Essere sia nato. Da dove potrebbe nascere l’Essere? Da qualcosa che esiste già? Oppure dal nulla?",
+    "segments": [
+      {
+        "text": "Supponiamo che l’Essere sia nato.",
+        "pause_ms": 420
+      },
+      {
+        "text": "Da dove potrebbe nascere l’Essere?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Da qualcosa che esiste già?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure dal nulla?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 10881,
+    "file": "assets/audio/nicola/q11.mp3"
+  },
+  "q11_opzioni": {
+    "role": "G",
+    "text": "Da qualcosa che esiste già? Oppure dal nulla?",
+    "segments": [
+      {
+        "text": "Da qualcosa che esiste già?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure dal nulla?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4535,
+    "file": "assets/audio/nicola/q11_opzioni.mp3"
+  },
+  "q11_r1": {
+    "role": "G",
+    "text": "Partiamo da qualcosa che esiste già. Vediamo dove ci porta questa ipotesi.",
+    "segments": [
+      {
+        "text": "Partiamo da qualcosa che esiste già. Vediamo dove ci porta questa ipotesi.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5184,
+    "file": "assets/audio/nicola/q11_r1.mp3"
+  },
+  "q11_r2": {
+    "role": "G",
+    "text": "Anche il nulla è un’ipotesi da esaminare. Prima vediamo che cosa succede se esiste già qualcosa. Poi torniamo al nulla.",
+    "segments": [
+      {
+        "text": "Anche il nulla è un’ipotesi da esaminare. Prima vediamo che cosa succede se esiste già qualcosa. Poi torniamo al nulla.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8341,
+    "file": "assets/audio/nicola/q11_r2.mp3"
+  },
+  "q12": {
+    "role": "G",
+    "text": "E se l’Essere venisse da qualcosa che c’è già? L’Essere c’era già? Oppure l’Essere inizierebbe a esistere?",
+    "segments": [
+      {
+        "text": "E se l’Essere venisse da qualcosa che c’è già?",
+        "pause_ms": 700
+      },
+      {
+        "text": "L’Essere c’era già?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure l’Essere inizierebbe a esistere?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 9075,
+    "file": "assets/audio/nicola/q12.mp3"
+  },
+  "q12_opzioni": {
+    "role": "G",
+    "text": "L’Essere c’era già? Oppure l’Essere inizierebbe a esistere?",
+    "segments": [
+      {
+        "text": "L’Essere c’era già?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure l’Essere inizierebbe a esistere?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5132,
+    "file": "assets/audio/nicola/q12_opzioni.mp3"
+  },
+  "q12_r1": {
+    "role": "G",
+    "text": "Se prima c’era qualcosa, l’Essere c’era già. Quindi non stava nascendo. Ora proviamo a partire dal nulla.",
+    "segments": [
+      {
+        "text": "Se prima c’era qualcosa, l’Essere c’era già. Quindi non stava nascendo. Ora proviamo a partire dal nulla.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7147,
+    "file": "assets/audio/nicola/q12_r1.mp3"
+  },
+  "q12_r2": {
+    "role": "G",
+    "text": "Se esisteva già qualcosa, l’Essere c’era già. Quindi non stava nascendo. Ora proviamo a partire dal nulla.",
+    "segments": [
+      {
+        "text": "Se esisteva già qualcosa, l’Essere c’era già. Quindi non stava nascendo. Ora proviamo a partire dal nulla.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7296,
+    "file": "assets/audio/nicola/q12_r2.mp3"
+  },
+  "q13": {
+    "role": "G",
+    "text": "Dal nulla può nascere qualcosa? Sì? Oppure no?",
+    "segments": [
+      {
+        "text": "Dal nulla può nascere qualcosa?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5519,
+    "file": "assets/audio/nicola/q13.mp3"
+  },
+  "q13_opzioni": {
+    "role": "G",
+    "text": "Sì? Oppure no?",
+    "segments": [
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 2259,
+    "file": "assets/audio/nicola/q13_opzioni.mp3"
+  },
+  "q13_r1": {
+    "role": "G",
+    "text": "Seguiamo l’ipotesi. Il nulla dovrebbe far nascere qualcosa. Ma per Parmenide il nulla non esiste. Quindi dal nulla non nasce niente.",
+    "segments": [
+      {
+        "text": "Seguiamo l’ipotesi. Il nulla dovrebbe far nascere qualcosa. Ma per Parmenide il nulla non esiste. Quindi dal nulla non nasce niente.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 9216,
+    "file": "assets/audio/nicola/q13_r1.mp3"
+  },
+  "q13_r2": {
+    "role": "G",
+    "text": "Per Parmenide il nulla non esiste. Quindi non può dare origine a qualcosa. Scartiamo anche questa ipotesi.",
+    "segments": [
+      {
+        "text": "Per Parmenide il nulla non esiste. Quindi non può dare origine a qualcosa. Scartiamo anche questa ipotesi.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7317,
+    "file": "assets/audio/nicola/q13_r2.mp3"
+  },
+  "q14": {
+    "role": "G",
+    "text": "Che cosa conclude Parmenide? L’Essere non può nascere? Oppure l’Essere è nato dal nulla?",
+    "segments": [
+      {
+        "text": "Che cosa conclude Parmenide?",
+        "pause_ms": 700
+      },
+      {
+        "text": "L’Essere non può nascere?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure l’Essere è nato dal nulla?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8307,
+    "file": "assets/audio/nicola/q14.mp3"
+  },
+  "q14_opzioni": {
+    "role": "G",
+    "text": "L’Essere non può nascere? Oppure l’Essere è nato dal nulla?",
+    "segments": [
+      {
+        "text": "L’Essere non può nascere?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure l’Essere è nato dal nulla?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5260,
+    "file": "assets/audio/nicola/q14_opzioni.mp3"
+  },
+  "q14_r1": {
+    "role": "G",
+    "text": "Se c’era già, non stava nascendo. E dal nulla non nasce niente. L’Essere non può nascere.",
+    "segments": [
+      {
+        "text": "Se c’era già, non stava nascendo. E dal nulla non nasce niente. L’Essere non può nascere.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5931,
+    "file": "assets/audio/nicola/q14_r1.mp3"
+  },
+  "q14_r2": {
+    "role": "G",
+    "text": "Proviamo a partire dal nulla. Ma dal nulla non nasce niente. E se qualcosa c’era già, l’Essere c’era già. Quindi non può nascere.",
+    "segments": [
+      {
+        "text": "Proviamo a partire dal nulla. Ma dal nulla non nasce niente. E se qualcosa c’era già, l’Essere c’era già. Quindi non può nascere.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8853,
+    "file": "assets/audio/nicola/q14_r2.mp3"
+  },
+  "q15": {
+    "role": "G",
+    "text": "Perché l’Essere è ingenerato? Ci sarebbe già qualcosa che esiste. L’Essere, quindi, ci sarebbe già. Per Parmenide il nulla non può dare origine a qualcosa. Abbiamo provato due possibilità. In entrambi i casi, per Parmenide l’Essere non può nascere. È ingenerato. Vuol dire che non ha un inizio.",
+    "segments": [
+      {
+        "text": "Perché l’Essere è ingenerato?",
+        "pause_ms": 470
+      },
+      {
+        "text": "Ci sarebbe già qualcosa che esiste. L’Essere, quindi, ci sarebbe già.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Per Parmenide il nulla non può dare origine a qualcosa.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Abbiamo provato due possibilità. In entrambi i casi, per Parmenide l’Essere non può nascere. È ingenerato. Vuol dire che non ha un inizio.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 21741,
+    "file": "assets/audio/nicola/q15.mp3"
+  },
+  "q16": {
+    "role": "G",
+    "text": "E se l’Essere smettesse di esistere? Resterebbe il nulla? Oppure esisterebbe ancora qualcosa?",
+    "segments": [
+      {
+        "text": "E se l’Essere smettesse di esistere?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Resterebbe il nulla?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure esisterebbe ancora qualcosa?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8563,
+    "file": "assets/audio/nicola/q16.mp3"
+  },
+  "q16_opzioni": {
+    "role": "G",
+    "text": "Resterebbe il nulla? Oppure esisterebbe ancora qualcosa?",
+    "segments": [
+      {
+        "text": "Resterebbe il nulla?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure esisterebbe ancora qualcosa?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5089,
+    "file": "assets/audio/nicola/q16_opzioni.mp3"
+  },
+  "q16_r1": {
+    "role": "G",
+    "text": "Hai seguito l’ipotesi. Se l’Essere finisse, resterebbe il nulla. Vediamo perché questo crea un problema per Parmenide.",
+    "segments": [
+      {
+        "text": "Hai seguito l’ipotesi. Se l’Essere finisse, resterebbe il nulla. Vediamo perché questo crea un problema per Parmenide.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7936,
+    "file": "assets/audio/nicola/q16_r1.mp3"
+  },
+  "q16_r2": {
+    "role": "G",
+    "text": "Se esistesse ancora qualcosa, ci sarebbe ancora l’Essere. Per finire dovrebbe lasciare il posto al nulla. Vediamo che cosa ne pensa Parmenide.",
+    "segments": [
+      {
+        "text": "Se esistesse ancora qualcosa, ci sarebbe ancora l’Essere. Per finire dovrebbe lasciare il posto al nulla. Vediamo che cosa ne pensa Parmenide.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 9707,
+    "file": "assets/audio/nicola/q16_r2.mp3"
+  },
+  "q17": {
+    "role": "G",
+    "text": "L’Essere può finire, secondo Parmenide? Sì? Oppure no?",
+    "segments": [
+      {
+        "text": "L’Essere può finire, secondo Parmenide?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5924,
+    "file": "assets/audio/nicola/q17.mp3"
+  },
+  "q17_opzioni": {
+    "role": "G",
+    "text": "Sì? Oppure no?",
+    "segments": [
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 2259,
+    "file": "assets/audio/nicola/q17_opzioni.mp3"
+  },
+  "q17_r1": {
+    "role": "G",
+    "text": "Seguiamo l’ipotesi. Se l’Essere finisse, resterebbe il nulla. Ma per Parmenide il nulla non esiste. Quindi l’Essere è imperituro.",
+    "segments": [
+      {
+        "text": "Seguiamo l’ipotesi. Se l’Essere finisse, resterebbe il nulla. Ma per Parmenide il nulla non esiste. Quindi l’Essere è imperituro.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8768,
+    "file": "assets/audio/nicola/q17_r1.mp3"
+  },
+  "q17_r2": {
+    "role": "G",
+    "text": "Se l’Essere finisse, resterebbe il nulla. Per Parmenide il nulla non esiste. Quindi l’Essere è imperituro. Vuol dire che non può finire.",
+    "segments": [
+      {
+        "text": "Se l’Essere finisse, resterebbe il nulla. Per Parmenide il nulla non esiste. Quindi l’Essere è imperituro. Vuol dire che non può finire.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 9088,
+    "file": "assets/audio/nicola/q17_r2.mp3"
+  },
+  "q18": {
+    "role": "G",
+    "text": "Che cosa significa eterno? INGENERATO. Non ha un inizio. IMPERITURO. Non ha una fine. ETERNO. L’Essere non nasce e non finisce, secondo Parmenide.",
+    "segments": [
+      {
+        "text": "Che cosa significa eterno?",
+        "pause_ms": 470
+      },
+      {
+        "text": "INGENERATO. Non ha un inizio.",
+        "pause_ms": 470
+      },
+      {
+        "text": "IMPERITURO. Non ha una fine.",
+        "pause_ms": 470
+      },
+      {
+        "text": "ETERNO. L’Essere non nasce e non finisce, secondo Parmenide.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 12290,
+    "file": "assets/audio/nicola/q18.mp3"
+  },
+  "q22": {
+    "role": "G",
+    "text": "Perché l’Essere è eterno? Il non Essere non è e non può essere. Spiega perché l’Essere non può nascere. Poi spiega perché non può finire.",
+    "segments": [
+      {
+        "text": "Perché l’Essere è eterno?",
+        "pause_ms": 470
+      },
+      {
+        "text": "Il non Essere non è e non può essere.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Spiega perché l’Essere non può nascere. Poi spiega perché non può finire.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 10775,
+    "file": "assets/audio/nicola/q22.mp3"
+  },
+  "q19": {
+    "role": "G",
+    "text": "Una cosa può cambiare e continuare a esistere? Osserva lo stesso pallone prima e dopo lo spostamento.",
+    "segments": [
+      {
+        "text": "Una cosa può cambiare e continuare a esistere?",
+        "pause_ms": 470
+      },
+      {
+        "text": "Osserva lo stesso pallone prima e dopo lo spostamento.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7766,
+    "file": "assets/audio/nicola/q19.mp3"
+  },
+  "q20": {
+    "role": "G",
+    "text": "Il pallone esiste ancora dopo lo spostamento? Sì? Oppure no?",
+    "segments": [
+      {
+        "text": "Il pallone esiste ancora dopo lo spostamento?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 6266,
+    "file": "assets/audio/nicola/q20.mp3"
+  },
+  "q20_opzioni": {
+    "role": "G",
+    "text": "Sì? Oppure no?",
+    "segments": [
+      {
+        "text": "Sì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 2259,
+    "file": "assets/audio/nicola/q20_opzioni.mp3"
+  },
+  "q20_r1": {
+    "role": "G",
+    "text": "Lo stesso pallone è nel punto B. Ha cambiato posto. Continua a esistere.",
+    "segments": [
+      {
+        "text": "Lo stesso pallone è nel punto B. Ha cambiato posto. Continua a esistere.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4864,
+    "file": "assets/audio/nicola/q20_r1.mp3"
+  },
+  "q20_r2": {
+    "role": "G",
+    "text": "Il punto A è vuoto. Guarda il punto B. Lì c’è ancora lo stesso pallone. Ha solo cambiato posto.",
+    "segments": [
+      {
+        "text": "Il punto A è vuoto. Guarda il punto B. Lì c’è ancora lo stesso pallone. Ha solo cambiato posto.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 6421,
+    "file": "assets/audio/nicola/q20_r2.mp3"
+  },
+  "q21": {
+    "role": "G",
+    "text": "Che cosa cambia quando il pallone si sposta? Cambia il posto in cui si trova. Il pallone continua a esistere.",
+    "segments": [
+      {
+        "text": "Che cosa cambia quando il pallone si sposta?",
+        "pause_ms": 470
+      },
+      {
+        "text": "Cambia il posto in cui si trova. Il pallone continua a esistere.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8086,
+    "file": "assets/audio/nicola/q21.mp3"
+  },
+  "attr_poema": {
+    "role": "G",
+    "text": "Vedi ancora le pareti? Sì, le vedo? Oppure no, non le vedo?",
+    "segments": [
+      {
+        "text": "Vedi ancora le pareti?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Sì, le vedo?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no, non le vedo?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 6216,
+    "file": "assets/audio/nicola/attr_poema.mp3"
+  },
+  "attr_poema_opzioni": {
+    "role": "G",
+    "text": "Sì, le vedo? Oppure no, non le vedo?",
+    "segments": [
+      {
+        "text": "Sì, le vedo?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no, non le vedo?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 3639,
+    "file": "assets/audio/nicola/attr_poema_opzioni.mp3"
+  },
+  "attr_poema_r1": {
+    "role": "G",
+    "text": "I mobili non ci sono. Le pareti ci sono ancora. La stanza esiste. «Nulla» vuol dire che non c’è proprio niente. Parmenide chiama «Essere» tutto ciò che esiste.",
+    "segments": [
+      {
+        "text": "I mobili non ci sono. Le pareti ci sono ancora. La stanza esiste. «Nulla» vuol dire che non c’è proprio niente. Parmenide chiama «Essere» tutto ciò che esiste.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 11115,
+    "file": "assets/audio/nicola/attr_poema_r1.mp3"
+  },
+  "attr_poema_r2": {
+    "role": "G",
+    "text": "Guarda il fondo e i lati. Sono le pareti. La stanza esiste. «Nulla» vuol dire che non c’è proprio niente. Parmenide chiama «Essere» tutto ciò che esiste.",
+    "segments": [
+      {
+        "text": "Guarda il fondo e i lati. Sono le pareti. La stanza esiste. «Nulla» vuol dire che non c’è proprio niente. Parmenide chiama «Essere» tutto ciò che esiste.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 10496,
+    "file": "assets/audio/nicola/attr_poema_r2.mp3"
+  },
+  "attr_assurdo": {
+    "role": "G",
+    "text": "Quanti lati vedi? Tre lati? Oppure quattro lati?",
+    "segments": [
+      {
+        "text": "Quanti lati vedi?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Tre lati?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure quattro lati?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5683,
+    "file": "assets/audio/nicola/attr_assurdo.mp3"
+  },
+  "attr_assurdo_opzioni": {
+    "role": "G",
+    "text": "Tre lati? Oppure quattro lati?",
+    "segments": [
+      {
+        "text": "Tre lati?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure quattro lati?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 3319,
+    "file": "assets/audio/nicola/attr_assurdo_opzioni.mp3"
+  },
+  "attr_assurdo_r1": {
+    "role": "G",
+    "text": "Contiamoli. Uno in alto, uno a destra, uno in basso, uno a sinistra. Sono quattro. Se fosse un triangolo, ne avrebbe tre. Quindi non è un triangolo. Questo è ragionare per assurdo.",
+    "segments": [
+      {
+        "text": "Contiamoli. Uno in alto, uno a destra, uno in basso, uno a sinistra. Sono quattro. Se fosse un triangolo, ne avrebbe tre. Quindi non è un triangolo. Questo è ragionare per assurdo.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 12096,
+    "file": "assets/audio/nicola/attr_assurdo_r1.mp3"
+  },
+  "attr_assurdo_r2": {
+    "role": "G",
+    "text": "La figura ha quattro lati. Se fosse un triangolo, ne avrebbe tre. Quindi non è un triangolo. Questo è ragionare per assurdo.",
+    "segments": [
+      {
+        "text": "La figura ha quattro lati. Se fosse un triangolo, ne avrebbe tre. Quindi non è un triangolo. Questo è ragionare per assurdo.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8149,
+    "file": "assets/audio/nicola/attr_assurdo_r2.mp3"
+  },
+  "attr_nascita": {
+    "role": "G",
+    "text": "E se l’Essere fosse nato? Da qualcosa che esiste già? Oppure dal nulla?",
+    "segments": [
+      {
+        "text": "E se l’Essere fosse nato?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Da qualcosa che esiste già?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure dal nulla?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7411,
+    "file": "assets/audio/nicola/attr_nascita.mp3"
+  },
+  "attr_nascita_opzioni": {
+    "role": "G",
+    "text": "Da qualcosa che esiste già? Oppure dal nulla?",
+    "segments": [
+      {
+        "text": "Da qualcosa che esiste già?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure dal nulla?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4535,
+    "file": "assets/audio/nicola/attr_nascita_opzioni.mp3"
+  },
+  "attr_nascita_r1": {
+    "role": "G",
+    "text": "Se qualcosa esisteva già, c’era già anche l’Essere. Quindi l’Essere non stava nascendo. Dal nulla, invece, non può nascere niente. Per Parmenide, l’Essere è ingenerato. Vuol dire che non ha avuto inizio.",
+    "segments": [
+      {
+        "text": "Se qualcosa esisteva già, c’era già anche l’Essere. Quindi l’Essere non stava nascendo.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Dal nulla, invece, non può nascere niente. Per Parmenide, l’Essere è ingenerato. Vuol dire che non ha avuto inizio.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 14081,
+    "file": "assets/audio/nicola/attr_nascita_r1.mp3"
+  },
+  "attr_nascita_r2": {
+    "role": "G",
+    "text": "Proviamo a partire dal nulla. Per Parmenide, il nulla non può far nascere niente. E se qualcosa esisteva già, l’Essere c’era già. L’Essere è ingenerato. Vuol dire che non ha avuto inizio.",
+    "segments": [
+      {
+        "text": "Proviamo a partire dal nulla. Per Parmenide, il nulla non può far nascere niente.",
+        "pause_ms": 470
+      },
+      {
+        "text": "E se qualcosa esisteva già, l’Essere c’era già. L’Essere è ingenerato. Vuol dire che non ha avuto inizio.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 13249,
+    "file": "assets/audio/nicola/attr_nascita_r2.mp3"
+  },
+  "attr_lampada": {
+    "role": "G",
+    "text": "La lampadina c’è ancora? È ancora lì? Oppure è sparita?",
+    "segments": [
+      {
+        "text": "La lampadina c’è ancora?",
+        "pause_ms": 700
+      },
+      {
+        "text": "È ancora lì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure è sparita?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 6216,
+    "file": "assets/audio/nicola/attr_lampada.mp3"
+  },
+  "attr_lampada_opzioni": {
+    "role": "G",
+    "text": "È ancora lì? Oppure è sparita?",
+    "segments": [
+      {
+        "text": "È ancora lì?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure è sparita?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 3489,
+    "file": "assets/audio/nicola/attr_lampada_opzioni.mp3"
+  },
+  "attr_lampada_r1": {
+    "role": "G",
+    "text": "La luce si è spenta. La lampadina è ancora lì. È cambiata, ma continua a esistere.",
+    "segments": [
+      {
+        "text": "La luce si è spenta. La lampadina è ancora lì. È cambiata, ma continua a esistere.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5845,
+    "file": "assets/audio/nicola/attr_lampada_r1.mp3"
+  },
+  "attr_lampada_r2": {
+    "role": "G",
+    "text": "Guarda a destra. La luce si è spenta, ma la lampadina è ancora lì. È cambiata e continua a esistere.",
+    "segments": [
+      {
+        "text": "Guarda a destra. La luce si è spenta, ma la lampadina è ancora lì. È cambiata e continua a esistere.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 6997,
+    "file": "assets/audio/nicola/attr_lampada_r2.mp3"
+  },
+  "attr_fine": {
+    "role": "G",
+    "text": "E se l’Essere finisse? Resterebbe il nulla? Oppure esisterebbe ancora qualcosa?",
+    "segments": [
+      {
+        "text": "E se l’Essere finisse?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Resterebbe il nulla?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure esisterebbe ancora qualcosa?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7688,
+    "file": "assets/audio/nicola/attr_fine.mp3"
+  },
+  "attr_fine_opzioni": {
+    "role": "G",
+    "text": "Resterebbe il nulla? Oppure esisterebbe ancora qualcosa?",
+    "segments": [
+      {
+        "text": "Resterebbe il nulla?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure esisterebbe ancora qualcosa?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5089,
+    "file": "assets/audio/nicola/attr_fine_opzioni.mp3"
+  },
+  "attr_fine_r1": {
+    "role": "G",
+    "text": "È la conseguenza dell’ipotesi. Se l’Essere finisse, resterebbe il nulla. Parmenide dice che il nulla non esiste. Quindi l’Essere non può finire. È imperituro.",
+    "segments": [
+      {
+        "text": "È la conseguenza dell’ipotesi. Se l’Essere finisse, resterebbe il nulla.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Parmenide dice che il nulla non esiste. Quindi l’Essere non può finire. È imperituro.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 11222,
+    "file": "assets/audio/nicola/attr_fine_r1.mp3"
+  },
+  "attr_fine_r2": {
+    "role": "G",
+    "text": "Se esistesse ancora qualcosa, ci sarebbe ancora l’Essere. Per finire dovrebbe lasciare il posto al nulla. Per Parmenide è impossibile. L’Essere è imperituro. Vuol dire che non può finire.",
+    "segments": [
+      {
+        "text": "Se esistesse ancora qualcosa, ci sarebbe ancora l’Essere.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Per finire dovrebbe lasciare il posto al nulla. Per Parmenide è impossibile. L’Essere è imperituro. Vuol dire che non può finire.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 13163,
+    "file": "assets/audio/nicola/attr_fine_r2.mp3"
+  },
+  "attr_presente": {
+    "role": "G",
+    "text": "Quando esiste l’Essere? Da un certo momento? Oppure sempre?",
+    "segments": [
+      {
+        "text": "Quando esiste l’Essere?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Da un certo momento?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure sempre?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 6515,
+    "file": "assets/audio/nicola/attr_presente.mp3"
+  },
+  "attr_presente_opzioni": {
+    "role": "G",
+    "text": "Da un certo momento? Oppure sempre?",
+    "segments": [
+      {
+        "text": "Da un certo momento?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure sempre?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 3767,
+    "file": "assets/audio/nicola/attr_presente_opzioni.mp3"
+  },
+  "attr_presente_r1": {
+    "role": "G",
+    "text": "Se cominciasse a esistere in un certo momento, prima non ci sarebbe. Ma per Parmenide, l’Essere non nasce. L’Essere è tutto intero, sempre presente. Questo è l’eterno presente.",
+    "segments": [
+      {
+        "text": "Se cominciasse a esistere in un certo momento, prima non ci sarebbe. Ma per Parmenide, l’Essere non nasce.",
+        "pause_ms": 470
+      },
+      {
+        "text": "L’Essere è tutto intero, sempre presente. Questo è l’eterno presente.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 12203,
+    "file": "assets/audio/nicola/attr_presente_r1.mp3"
+  },
+  "attr_presente_r2": {
+    "role": "G",
+    "text": "Parmenide dice che l’Essere non nasce e non finisce. I momenti passano. L’Essere rimane tutto intero, sempre presente. Questo è l’eterno presente.",
+    "segments": [
+      {
+        "text": "Parmenide dice che l’Essere non nasce e non finisce. I momenti passano. L’Essere rimane tutto intero, sempre presente.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Questo è l’eterno presente.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 10966,
+    "file": "assets/audio/nicola/attr_presente_r2.mp3"
+  },
+  "attr_pieno": {
+    "role": "G",
+    "text": "Che cosa separa i due pezzi? Uno spazio? Oppure il nulla?",
+    "segments": [
+      {
+        "text": "Che cosa separa i due pezzi?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Uno spazio?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure il nulla?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 6323,
+    "file": "assets/audio/nicola/attr_pieno.mp3"
+  },
+  "attr_pieno_opzioni": {
+    "role": "G",
+    "text": "Uno spazio? Oppure il nulla?",
+    "segments": [
+      {
+        "text": "Uno spazio?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure il nulla?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 3255,
+    "file": "assets/audio/nicola/attr_pieno_opzioni.mp3"
+  },
+  "attr_pieno_r1": {
+    "role": "G",
+    "text": "Tra i pezzi c’è uno spazio. Quello spazio esiste, come lo spazio nella stanza vuota. Parmenide dice che nell’Essere non può esserci un punto in cui l’Essere manca. È pieno e continuo. Perciò è indivisibile, cioè non si può spezzare.",
+    "segments": [
+      {
+        "text": "Tra i pezzi c’è uno spazio. Quello spazio esiste, come lo spazio nella stanza vuota.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Parmenide dice che nell’Essere non può esserci un punto in cui l’Essere manca. È pieno e continuo. Perciò è indivisibile, cioè non si può spezzare.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 16363,
+    "file": "assets/audio/nicola/attr_pieno_r1.mp3"
+  },
+  "attr_pieno_r2": {
+    "role": "G",
+    "text": "Tra i pezzi vedi uno spazio. Quello spazio esiste, come lo spazio nella stanza vuota. Per Parmenide non c’è un punto in cui l’Essere manca. È pieno e continuo. Perciò è indivisibile, cioè non si può spezzare.",
+    "segments": [
+      {
+        "text": "Tra i pezzi vedi uno spazio. Quello spazio esiste, come lo spazio nella stanza vuota.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Per Parmenide non c’è un punto in cui l’Essere manca. È pieno e continuo. Perciò è indivisibile, cioè non si può spezzare.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 14571,
+    "file": "assets/audio/nicola/attr_pieno_r2.mp3"
+  },
+  "attr_unico": {
+    "role": "G",
+    "text": "L’Essere può essere diviso in due? Può essere diviso? Oppure resta tutto unito?",
+    "segments": [
+      {
+        "text": "L’Essere può essere diviso in due?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Può essere diviso?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure resta tutto unito?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7795,
+    "file": "assets/audio/nicola/attr_unico.mp3"
+  },
+  "attr_unico_opzioni": {
+    "role": "G",
+    "text": "Può essere diviso? Oppure resta tutto unito?",
+    "segments": [
+      {
+        "text": "Può essere diviso?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure resta tutto unito?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4364,
+    "file": "assets/audio/nicola/attr_unico_opzioni.mp3"
+  },
+  "attr_unico_r1": {
+    "role": "G",
+    "text": "Immagina due parti separate. Fra le due ci sarebbe un’interruzione. Per Parmenide l’Essere è continuo. Non può interrompersi. Per questo dice che l’Essere è uno.",
+    "segments": [
+      {
+        "text": "Immagina due parti separate. Fra le due ci sarebbe un’interruzione.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Per Parmenide l’Essere è continuo. Non può interrompersi. Per questo dice che l’Essere è uno.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 11649,
+    "file": "assets/audio/nicola/attr_unico_r1.mp3"
+  },
+  "attr_unico_r2": {
+    "role": "G",
+    "text": "L’Essere è continuo, senza interruzioni. Per Parmenide non si può dividere in parti separate. Per questo dice che l’Essere è uno.",
+    "segments": [
+      {
+        "text": "L’Essere è continuo, senza interruzioni. Per Parmenide non si può dividere in parti separate. Per questo dice che l’Essere è uno.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8875,
+    "file": "assets/audio/nicola/attr_unico_r2.mp3"
+  },
+  "attr_immobile": {
+    "role": "G",
+    "text": "Dove può andare il pallone? In un altro punto? Oppure deve restare in A?",
+    "segments": [
+      {
+        "text": "Dove può andare il pallone?",
+        "pause_ms": 700
+      },
+      {
+        "text": "In un altro punto?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure deve restare in A?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7176,
+    "file": "assets/audio/nicola/attr_immobile.mp3"
+  },
+  "attr_immobile_opzioni": {
+    "role": "G",
+    "text": "In un altro punto? Oppure deve restare in A?",
+    "segments": [
+      {
+        "text": "In un altro punto?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure deve restare in A?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4300,
+    "file": "assets/audio/nicola/attr_immobile_opzioni.mp3"
+  },
+  "attr_immobile_r1": {
+    "role": "G",
+    "text": "Il pallone si sposta da A a B. Può cambiare posto perché è un singolo oggetto.",
+    "segments": [
+      {
+        "text": "Il pallone si sposta da A a B. Può cambiare posto perché è un singolo oggetto.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 5397,
+    "file": "assets/audio/nicola/attr_immobile_r1.mp3"
+  },
+  "attr_immobile_r2": {
+    "role": "G",
+    "text": "Segui il pallone da A a B. È un singolo oggetto e può cambiare posto.",
+    "segments": [
+      {
+        "text": "Segui il pallone da A a B. È un singolo oggetto e può cambiare posto.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4779,
+    "file": "assets/audio/nicola/attr_immobile_r2.mp3"
+  },
+  "attr_spostamento": {
+    "role": "G",
+    "text": "Ci sarebbe un posto fuori dall’Essere? Sì, ci sarebbe? Oppure no, non ci sarebbe?",
+    "segments": [
+      {
+        "text": "Ci sarebbe un posto fuori dall’Essere?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Sì, ci sarebbe?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no, non ci sarebbe?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7709,
+    "file": "assets/audio/nicola/attr_spostamento.mp3"
+  },
+  "attr_spostamento_opzioni": {
+    "role": "G",
+    "text": "Sì, ci sarebbe? Oppure no, non ci sarebbe?",
+    "segments": [
+      {
+        "text": "Sì, ci sarebbe?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure no, non ci sarebbe?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4172,
+    "file": "assets/audio/nicola/attr_spostamento_opzioni.mp3"
+  },
+  "attr_spostamento_r1": {
+    "role": "G",
+    "text": "Immagina un posto fuori dall’Essere. Se quel posto esistesse, farebbe già parte dell’Essere. Per Parmenide l’Essere non ha un altro posto dove andare. È immobile.",
+    "segments": [
+      {
+        "text": "Immagina un posto fuori dall’Essere. Se quel posto esistesse, farebbe già parte dell’Essere.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Per Parmenide l’Essere non ha un altro posto dove andare. È immobile.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 11649,
+    "file": "assets/audio/nicola/attr_spostamento_r1.mp3"
+  },
+  "attr_spostamento_r2": {
+    "role": "G",
+    "text": "Se quel posto esistesse, farebbe già parte dell’Essere. Per Parmenide l’Essere non ha un altro posto dove andare. È immobile.",
+    "segments": [
+      {
+        "text": "Se quel posto esistesse, farebbe già parte dell’Essere.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Per Parmenide l’Essere non ha un altro posto dove andare. È immobile.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 9067,
+    "file": "assets/audio/nicola/attr_spostamento_r2.mp3"
+  },
+  "attr_immutabile": {
+    "role": "G",
+    "text": "Che cosa cambia quando ridipingiamo un cerchio? Cambia il colore? Oppure cambia la forma?",
+    "segments": [
+      {
+        "text": "Che cosa cambia quando ridipingiamo un cerchio?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Cambia il colore?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure cambia la forma?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7987,
+    "file": "assets/audio/nicola/attr_immutabile.mp3"
+  },
+  "attr_immutabile_opzioni": {
+    "role": "G",
+    "text": "Cambia il colore? Oppure cambia la forma?",
+    "segments": [
+      {
+        "text": "Cambia il colore?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure cambia la forma?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 3959,
+    "file": "assets/audio/nicola/attr_immutabile_opzioni.mp3"
+  },
+  "attr_immutabile_r1": {
+    "role": "G",
+    "text": "Prima è arancione. Poi è blu. La forma resta la stessa. Cambiare vuol dire diventare qualcosa che prima non si era. Parmenide esclude questo passaggio per l’Essere. Lo chiama immutabile. Vuol dire che non cambia.",
+    "segments": [
+      {
+        "text": "Prima è arancione. Poi è blu. La forma resta la stessa.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Cambiare vuol dire diventare qualcosa che prima non si era. Parmenide esclude questo passaggio per l’Essere. Lo chiama immutabile. Vuol dire che non cambia.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 14529,
+    "file": "assets/audio/nicola/attr_immutabile_r1.mp3"
+  },
+  "attr_immutabile_r2": {
+    "role": "G",
+    "text": "Il cerchio resta tondo. Prima è arancione. Poi è blu. Cambia il colore. Cambiare vuol dire diventare qualcosa che prima non si era. Parmenide esclude questo passaggio per l’Essere. Lo chiama immutabile. Vuol dire che non cambia.",
+    "segments": [
+      {
+        "text": "Il cerchio resta tondo. Prima è arancione. Poi è blu. Cambia il colore.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Cambiare vuol dire diventare qualcosa che prima non si era. Parmenide esclude questo passaggio per l’Essere. Lo chiama immutabile. Vuol dire che non cambia.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 15681,
+    "file": "assets/audio/nicola/attr_immutabile_r2.mp3"
+  },
+  "attr_limite": {
+    "role": "G",
+    "text": "Che cosa indica il bordo del cerchio? Dove finisce il cerchio? Oppure dove manca un pezzo?",
+    "segments": [
+      {
+        "text": "Che cosa indica il bordo del cerchio?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Dove finisce il cerchio?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure dove manca un pezzo?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 8221,
+    "file": "assets/audio/nicola/attr_limite.mp3"
+  },
+  "attr_limite_opzioni": {
+    "role": "G",
+    "text": "Dove finisce il cerchio? Oppure dove manca un pezzo?",
+    "segments": [
+      {
+        "text": "Dove finisce il cerchio?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure dove manca un pezzo?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4727,
+    "file": "assets/audio/nicola/attr_limite_opzioni.mp3"
+  },
+  "attr_limite_r1": {
+    "role": "G",
+    "text": "Il bordo indica il limite del cerchio. Nel poema, anche l’Essere ha un limite. Parmenide lo descrive come compiuto. Vuol dire che è completo e non gli manca nulla.",
+    "segments": [
+      {
+        "text": "Il bordo indica il limite del cerchio. Nel poema, anche l’Essere ha un limite.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Parmenide lo descrive come compiuto. Vuol dire che è completo e non gli manca nulla.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 11414,
+    "file": "assets/audio/nicola/attr_limite_r1.mp3"
+  },
+  "attr_limite_r2": {
+    "role": "G",
+    "text": "Segui il bordo. Il cerchio è intero. Il bordo indica il suo limite. Nel poema, anche l’Essere ha un limite. Parmenide lo descrive come compiuto. Vuol dire che è completo e non gli manca nulla.",
+    "segments": [
+      {
+        "text": "Segui il bordo. Il cerchio è intero. Il bordo indica il suo limite.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Nel poema, anche l’Essere ha un limite. Parmenide lo descrive come compiuto. Vuol dire che è completo e non gli manca nulla.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 13547,
+    "file": "assets/audio/nicola/attr_limite_r2.mp3"
+  },
+  "attr_sfera": {
+    "role": "G",
+    "text": "Quale linea è più lunga? Quella in alto? Oppure hanno la stessa lunghezza?",
+    "segments": [
+      {
+        "text": "Quale linea è più lunga?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Quella in alto?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure hanno la stessa lunghezza?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 6941,
+    "file": "assets/audio/nicola/attr_sfera.mp3"
+  },
+  "attr_sfera_opzioni": {
+    "role": "G",
+    "text": "Quella in alto? Oppure hanno la stessa lunghezza?",
+    "segments": [
+      {
+        "text": "Quella in alto?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure hanno la stessa lunghezza?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4151,
+    "file": "assets/audio/nicola/attr_sfera_opzioni.mp3"
+  },
+  "attr_sfera_r1": {
+    "role": "G",
+    "text": "Parti dal centro. Dal centro al bordo, le linee sono tutte lunghe uguali. Nel poema la sfera è un paragone. Serve a spiegare che l’Essere è uniforme e completo in ogni direzione.",
+    "segments": [
+      {
+        "text": "Parti dal centro. Dal centro al bordo, le linee sono tutte lunghe uguali.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Nel poema la sfera è un paragone. Serve a spiegare che l’Essere è uniforme e completo in ogni direzione.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 12609,
+    "file": "assets/audio/nicola/attr_sfera_r1.mp3"
+  },
+  "attr_sfera_r2": {
+    "role": "G",
+    "text": "Dal centro al bordo, le linee sono tutte lunghe uguali. Nel poema la sfera è un paragone. Serve a spiegare che l’Essere è uniforme e completo in ogni direzione.",
+    "segments": [
+      {
+        "text": "Dal centro al bordo, le linee sono tutte lunghe uguali.",
+        "pause_ms": 470
+      },
+      {
+        "text": "Nel poema la sfera è un paragone. Serve a spiegare che l’Essere è uniforme e completo in ogni direzione.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 11478,
+    "file": "assets/audio/nicola/attr_sfera_r2.mp3"
+  },
+  "attr_parole": {
+    "role": "G",
+    "text": "Perché l’Essere non può finire? Perché il nulla non esiste? Oppure perché resta fermo?",
+    "segments": [
+      {
+        "text": "Perché l’Essere non può finire?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Perché il nulla non esiste?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure perché resta fermo?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7923,
+    "file": "assets/audio/nicola/attr_parole.mp3"
+  },
+  "attr_parole_opzioni": {
+    "role": "G",
+    "text": "Perché il nulla non esiste? Oppure perché resta fermo?",
+    "segments": [
+      {
+        "text": "Perché il nulla non esiste?",
+        "pause_ms": 460
+      },
+      {
+        "text": "Oppure perché resta fermo?",
+        "pause_ms": 460
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 4833,
+    "file": "assets/audio/nicola/attr_parole_opzioni.mp3"
+  },
+  "attr_parole_r1": {
+    "role": "G",
+    "text": "Se l’Essere finisse, resterebbe il nulla. Per Parmenide il nulla non esiste. Ora prova a dirlo con parole tue.",
+    "segments": [
+      {
+        "text": "Se l’Essere finisse, resterebbe il nulla. Per Parmenide il nulla non esiste. Ora prova a dirlo con parole tue.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 7360,
+    "file": "assets/audio/nicola/attr_parole_r1.mp3"
+  },
+  "attr_parole_r2": {
+    "role": "G",
+    "text": "Restare fermo spiega che cosa vuol dire immobile. Qui ci chiediamo perché l’Essere non può finire. Se finisse, resterebbe il nulla. Ma per Parmenide il nulla non esiste. Ora prova a dirlo con parole tue.",
+    "segments": [
+      {
+        "text": "Restare fermo spiega che cosa vuol dire immobile. Qui ci chiediamo perché l’Essere non può finire. Se finisse, resterebbe il nulla. Ma per Parmenide il nulla non esiste. Ora prova a dirlo con parole tue.",
+        "pause_ms": 470
+      }
+    ],
+    "synthesis": "kokoro-natural",
+    "duration_ms": 13696,
+    "file": "assets/audio/nicola/attr_parole_r2.mp3"
+  }
+}
