@@ -252,7 +252,7 @@
   const motionButton = get('motion');
   const next = get('next');
   const format = new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
-  if (location.protocol === 'file:') get('download').href = location.href;
+  get('download').hidden = location.protocol === 'file:';
 
   function renderModel(time = 0) {
     const frozenCount = state.fraction === 0 ? 0 : state.fraction === 1 ? dots.length
