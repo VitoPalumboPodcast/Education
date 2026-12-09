@@ -18,6 +18,7 @@
   h2{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.14;letter-spacing:-.035em}
   h3{font-size:1.1rem;line-height:1.25}
   .intro{margin-top:.65rem;color:var(--muted);max-width:49ch;font-size:clamp(1rem,2vw,1.22rem)}
+  .preview-link{margin-top:.35rem}
   .card{background:var(--white);border:1px solid var(--line);border-radius:1.1rem;box-shadow:0 .4rem 1.8rem #163d4010}
   .workbench{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(15rem,1fr);gap:clamp(.85rem,2.6vw,1.65rem);padding:clamp(.8rem,2.5vw,1.65rem)}
   .invariant{display:inline-block;background:#dff3ea;color:#174e41;border-radius:.5rem;padding:.38rem .65rem;font-weight:750;line-height:1.3}
@@ -27,6 +28,13 @@
   .legend{color:var(--muted);font-size:.89rem;padding:.5rem .3rem 0}
   .legend .dot{display:inline-block;height:.68rem;width:.68rem;border-radius:50%;background:#167783;margin-inline:.14rem .35rem}
   .scene-actions{margin-top:.55rem}
+  .volume-compare{padding:.75rem .85rem;margin-top:.7rem;border:1px solid #d5e7e9;border-radius:.75rem;background:#f5fbfb}
+  .volume-compare figcaption{font-weight:750;margin-bottom:.35rem}
+  .volume-row{display:grid;grid-template-columns:8rem minmax(0,1fr);align-items:center;gap:.45rem;margin-top:.3rem;font-size:.92rem}
+  .volume-track{display:flex;align-items:stretch;height:1.04rem}
+  .volume-base{width:91.743%;background:#167783;border-radius:.22rem 0 0 .22rem}
+  .volume-extra{background:#ffbf58;border:1px solid #9a5700;border-left:0;border-radius:0 .22rem .22rem 0}
+  .volume-key::before{content:"";display:inline-block;width:.68rem;height:.68rem;margin-right:.35rem;border:1px solid #9a5700;border-radius:.14rem;background:#ffbf58}
   .reading{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:.7rem;min-width:0}
   .temp{font-size:clamp(2.15rem,5vw,3.25rem);font-weight:770;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--deep)}
   .guide{font-size:1.07rem;max-width:36ch;min-height:3.1em}
@@ -56,8 +64,13 @@
   .after{padding:clamp(1rem,3vw,2rem);display:grid;gap:.8rem}
   .after p{max-width:58ch}
   .choice[aria-pressed=true]{outline:2px solid var(--ocean);outline-offset:1px;background:#dff3ea}
-  .experiment{max-width:31rem;width:100%;background:#eff7fa;border-radius:.75rem;overflow:hidden}
+  .experiment{max-width:40rem;width:100%;background:#eff7fa;border-radius:.75rem;overflow:hidden}
+  .figure-key{display:grid;gap:.32rem;padding:.65rem .82rem .8rem;font-size:.93rem;color:var(--ink)}
+  .figure-key strong{color:inherit}
+  .figure-key span::before{content:"";display:inline-block;width:.73rem;height:.73rem;border:1px solid #174c60;border-radius:.13rem;margin-right:.4rem;background:#bdeafa}
+  .figure-key span+span::before{background:#27859e}
   .result{display:grid;gap:.55rem}
+  #reveal,#back{justify-self:start}
   .result strong{color:var(--deep)}
   .support{padding:.6rem .8rem;background:#edf7f3;border-radius:.6rem}
   footer{padding:.8rem 0 1.9rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem}
@@ -73,6 +86,7 @@
     <p class="subject">Scienze naturali</p>
     <h1>Dall’acqua al ghiaccio</h1>
     <p class="intro">Che cosa cambia nella disposizione delle molecole quando l’acqua congela?</p>
+    <button id="see-cube" class="quiet preview-link" type="button">Mostra il cubetto</button>
   </header>
 
   <section id="lab" class="card workbench" aria-label="Simulazione del raffreddamento">
@@ -98,6 +112,7 @@
             <g clip-path="url(#vessel-clip)">
               <rect id="solid-fill" x="37" y="79" width="135" height="120" fill="url(#glass-ice)"/>
               <rect id="liquid-fill" x="37" y="79" width="135" height="120" fill="url(#glass-water)"/>
+              <rect id="level-extra" x="38" y="79" width="133" height="0" fill="#ffbf58" visibility="hidden"/>
               <line id="level" x1="38" x2="171" y1="79" y2="79" stroke="#087181" stroke-width="2.5"/>
               <line id="initial-level" x1="38" x2="171" y1="79" y2="79" stroke="#284a58" stroke-width="1.7" stroke-dasharray="4 4" visibility="hidden"/>
             </g>
@@ -109,7 +124,13 @@
         </div>
         <figcaption class="legend"><span class="dot" aria-hidden="true"></span>Ogni punto rappresenta una molecola d’acqua. Lo schema è ingrandito e fuori scala.</figcaption>
       </figure>
-      <div class="scene-actions"><button id="motion" class="quiet" type="button">Mostra il movimento</button></div>
+      <div class="scene-actions"><button id="motion" class="quiet" type="button">Ferma il movimento</button></div>
+      <figure id="volume-compare" class="volume-compare" hidden>
+        <figcaption>Volume a parità di massa</figcaption>
+        <div class="volume-row"><span>Prima · liquido</span><div class="volume-track" aria-hidden="true"><span class="volume-base"></span></div></div>
+        <div class="volume-row"><span id="volume-now">Ora · ghiaccio</span><div class="volume-track" aria-hidden="true"><span class="volume-base"></span><span id="volume-extra" class="volume-extra"></span></div></div>
+        <p id="volume-key" class="legend volume-key">In arancione il volume in più.</p>
+      </figure>
     </div>
 
     <div class="reading">
@@ -155,37 +176,48 @@
 
   <section id="predict" class="card after" aria-labelledby="predict-title" hidden>
     <h2 id="predict-title" tabindex="-1">Che cosa farà il cubetto?</h2>
-    <p>Immagina di mettere il cubetto di ghiaccio in un bicchiere d’acqua. Scegli una previsione e prova a dire il perché.</p>
-    <div class="choices" role="group" aria-label="La tua previsione">
+    <p id="prediction-prompt">Immagina di mettere il cubetto di ghiaccio in un bicchiere d’acqua. Scegli una previsione e prova a dire il perché.</p>
+    <div id="prediction-choices" class="choices" role="group" aria-label="La tua previsione">
       <button class="choice" type="button" aria-pressed="false">Affonda</button>
       <button class="choice" type="button" aria-pressed="false">Galleggia</button>
     </div>
-    <div class="actions">
-      <button id="reveal" class="primary" type="button" disabled>Osserva il risultato</button>
-      <button id="back" class="quiet" type="button">Torna al modello</button>
-    </div>
+    <button id="reveal" class="primary" type="button" disabled>Osserva il risultato</button>
     <div id="result" class="result" hidden>
       <h3 id="result-title" tabindex="-1">Il cubetto galleggia</h3>
       <figure class="experiment">
-        <svg viewBox="0 0 430 214" role="img" aria-label="Cubetto di ghiaccio con una piccola parte sopra il livello dell’acqua e gran parte immersa">
+        <svg viewBox="0 0 520 254" role="img" aria-label="Grande cubetto di ghiaccio che galleggia. Le molecole dell’acqua liquida gli scorrono attorno. Nel cubetto le molecole vibrano nelle posizioni di un reticolo.">
           <defs>
-            <linearGradient id="float-water" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#91d9e7"/><stop offset="1" stop-color="#52b5ca"/></linearGradient>
-            <clipPath id="glass"><path d="M78 26H352L329 171Q326 190 305 190H125Q104 190 101 171Z"/></clipPath>
+            <linearGradient id="float-water" x2="0" y2="1"><stop stop-color="#75cae0"/><stop offset="1" stop-color="#27859e"/></linearGradient>
+            <linearGradient id="cube-face" x2="0" y2="1"><stop stop-color="#f8feff"/><stop offset="1" stop-color="#bdeafa"/></linearGradient>
+            <clipPath id="glass"><path d="M70 35H450L418 212Q415 231 392 231H128Q105 231 102 212Z"/></clipPath>
+            <clipPath id="cube-front"><path d="M181 65H313V187H181Z"/></clipPath>
           </defs>
-          <path d="M78 26H352L329 171Q326 190 305 190H125Q104 190 101 171Z" fill="#fbffff"/>
+          <path d="M70 35H450L418 212Q415 231 392 231H128Q105 231 102 212Z" fill="#faffff"/>
           <g clip-path="url(#glass)">
-            <rect x="78" y="65" width="275" height="125" fill="url(#float-water)"/>
-            <path d="M159 56L179 43H262L271 56V148L253 162H159Z" fill="#d9eff6" stroke="#276779" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M159 56H253L262 43M253 56V162" fill="none" stroke="#6297a6" stroke-width="1.5"/>
-            <path d="M78 65H352V190H78Z" fill="#55b5ca" opacity=".22"/>
-            <path d="M82 65H348" fill="none" stroke="#075968" stroke-width="2.5"/>
+            <rect x="70" y="76" width="380" height="156" fill="url(#float-water)"/>
+            <g id="floating-liquid"></g>
+            <path d="M181 65H313V187H181Z" fill="url(#cube-face)" stroke="#174c60" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M181 65L204 52H336L313 65Z" fill="#faffff" stroke="#174c60" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M313 65L336 52V174L313 187Z" fill="#8fc9db" stroke="#174c60" stroke-width="4" stroke-linejoin="round"/>
+            <g clip-path="url(#cube-front)">
+              <g id="floating-bonds" stroke="#538c9c" stroke-width="2"></g>
+              <g id="floating-solid"></g>
+            </g>
+            <path d="M74 76H179M338 76H446" fill="none" stroke="#075468" stroke-width="3"/>
+            <path d="M182 76H335" fill="none" stroke="#346a7a" stroke-width="2" stroke-dasharray="4 4"/>
           </g>
-          <path d="M78 26L101 171Q104 190 125 190H305Q326 190 329 171L352 26" fill="none" stroke="#417b87" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M70 35L102 212Q105 231 128 231H392Q415 231 418 212L450 35" fill="none" stroke="#3d7585" stroke-width="4" stroke-linecap="round"/>
         </svg>
+        <figcaption class="figure-key">
+          <span><strong>Nel cubetto:</strong> le molecole vibrano sul posto.</span>
+          <span><strong>Nell’acqua:</strong> le molecole si spostano l’una rispetto all’altra.</span>
+        </figcaption>
       </figure>
+      <div><button id="float-motion" class="quiet" type="button">Ferma il movimento</button></div>
       <p><strong>Il ghiaccio galleggia perché è meno denso dell’acqua liquida.</strong> Gran parte del cubetto resta sotto la superficie.</p>
       <button id="transfer-button" type="button" class="primary">Prova con un iceberg</button>
     </div>
+    <button id="back" class="quiet" type="button">Torna al modello</button>
   </section>
 
   <section id="transfer" class="card after" aria-labelledby="transfer-title" hidden>
@@ -247,32 +279,37 @@
   };
   const dots = liquid.map(() => drawNode(get('molecules'),'circle',{r:5.7,fill:'#167783',stroke:'#0b4d57','stroke-width':1.2}));
   const links = chain.map(() => drawNode(get('crystal-lines'),'line',{}));
-  const state = {position:0, stage:0, fraction:0, lesson:0, moving:false, frame:0, previousFocus:null};
+  const floatLiquid = [[110,102],[153,121],[132,150],[157,178],[132,205],
+    [369,105],[399,124],[356,143],[388,171],[363,196],[402,201],
+    [188,213],[231,211],[275,212],[321,210]];
+  const floatSolid = crystal.map(([x,y]) => [198 + (x-261)*.51, 91 + (y-49)*.63]);
+  const freeDots = floatLiquid.map(() => drawNode(get('floating-liquid'),'circle',{r:6,fill:'#063e51',stroke:'#e2f6fa','stroke-width':1.3}));
+  const fixedDots = floatSolid.map(() => drawNode(get('floating-solid'),'circle',{r:4.7,fill:'#0e5265',stroke:'#f6feff','stroke-width':.85}));
+  const floatLinks = chain.map(() => drawNode(get('floating-bonds'),'line',{}));
+  const state = {position:0, stage:0, fraction:0, lesson:0, paused:false, frame:0, time:0, section:'lab'};
   const controls = get('cooling');
-  const motionButton = get('motion');
+  const motionButtons = [get('motion'), get('float-motion')];
   const next = get('next');
   const format = new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
   get('download').hidden = location.protocol === 'file:';
 
-  function renderModel(time = 0) {
-    const frozenCount = state.fraction === 0 ? 0 : state.fraction === 1 ? dots.length
-      : Math.min(dots.length - 1, Math.max(1, Math.round(dots.length * state.fraction)));
-    const points = [];
-    for (let i=0; i<dots.length; i++) {
-      const frozen = i < frozenCount;
-      const [x,y] = frozen ? crystal[i] : liquid[i];
-      // Cluster the un-frozen portion to the right as a solid domain forms on the left.
-      const liquidShift = frozen || frozenCount === 0 ? 0 : 44 * Math.min((frozenCount + 3) / 9, 1);
-      const amplitude = state.moving ? (frozen ? 1.45 : 10) : 0;
-      const px = x + liquidShift + amplitude * Math.sin(time * (frozen ? 6.4 : 2.4) + i * 1.6);
-      const py = y + amplitude * Math.cos(time * (frozen ? 6.9 : 2.05) + i * 2.3);
-      points.push([px,py]);
-      dots[i].setAttribute('cx',px);
-      dots[i].setAttribute('cy',py);
-    }
+  function moleculePosition([x,y], i, time, frozen, amplitude) {
+    if (frozen) return [x + 1.35*Math.sin(time*8 + i*1.6), y + 1.35*Math.cos(time*7 + i*2.3)];
+    return [
+      x + amplitude*(.78*Math.sin(time*(1.3+i%5*.23)+i*1.65) + .22*Math.cos(time*.9+i)),
+      y + amplitude*(.78*Math.cos(time*(1.5+i%4*.19)+i*2.3) + .22*Math.sin(time*.7+i))
+    ];
+  }
+  function drawPoints(nodes, points) {
+    nodes.forEach((node,i) => {
+      node.setAttribute('cx',points[i][0]);
+      node.setAttribute('cy',points[i][1]);
+    });
+  }
+  function drawBonds(nodes, points, count) {
     chain.forEach(([a,b], i) => {
-      const line = links[i];
-      const visible = a < frozenCount && b < frozenCount;
+      const line = nodes[i];
+      const visible = a < count && b < count;
       line.setAttribute('visibility',visible ? 'visible' : 'hidden');
       if (visible) {
         const [x1,y1] = points[a], [x2,y2] = points[b];
@@ -280,6 +317,25 @@
         line.setAttribute('x2',x2); line.setAttribute('y2',y2);
       }
     });
+  }
+  function renderModel(time = null) {
+    const frozenCount = state.fraction === 0 ? 0 : state.fraction === 1 ? dots.length
+      : Math.min(dots.length - 1, Math.max(1, Math.round(dots.length * state.fraction)));
+    const points = liquid.map(([x,y], i) => {
+      const frozen = i < frozenCount;
+      const shift = frozenCount === 0 ? 0 : 44 * Math.min((frozenCount + 3) / 9, 1);
+      const origin = frozen ? crystal[i] : [x+shift,y];
+      return time === null ? origin : moleculePosition(origin,i,time,frozen,17);
+    });
+    drawPoints(dots,points);
+    drawBonds(links,points,frozenCount);
+  }
+  function renderFloat(time = null) {
+    const moving = time === null ? floatLiquid : floatLiquid.map((point,i) => moleculePosition(point,i,time,false,i >= 11 ? 9 : 13));
+    const vibrating = time === null ? floatSolid : floatSolid.map((point,i) => moleculePosition(point,i,time,true,0));
+    drawPoints(freeDots,moving);
+    drawPoints(fixedDots,vibrating);
+    drawBonds(floatLinks,vibrating,fixedDots.length);
   }
 
   function render(position, announce) {
@@ -295,7 +351,7 @@
     if (stage === 2) observation = 'L’acqua è a 0 °C ed è ancora liquida.';
     if (stage === 3) observation = [
       'A 0 °C coesistono acqua liquida e ghiaccio. Nel ghiaccio le molecole formano un reticolo aperto.',
-      'Il reticolo occupa più spazio. Cerca la linea del livello prima del congelamento.',
+      'Il campione occupa più spazio. Confronta il livello e le due barre.',
       'La stessa massa occupa più volume. Per questo la densità diminuisce.'
     ][lesson];
     if (stage === 4) observation = 'Le stesse molecole formano un reticolo più aperto. Nel ghiaccio vibrano intorno alle loro posizioni.';
@@ -327,7 +383,14 @@
     get('level').setAttribute('y1',top);
     get('level').setAttribute('y2',top);
     get('initial-level').setAttribute('visibility',get('reference').hidden ? 'hidden' : 'visible');
-    renderModel();
+    get('level-extra').setAttribute('y',top);
+    get('level-extra').setAttribute('height',79-top);
+    get('level-extra').setAttribute('visibility',get('reference').hidden ? 'hidden' : 'visible');
+    get('volume-compare').hidden = get('reference').hidden;
+    get('volume-now').textContent = stage === 4 ? 'Ora · ghiaccio' : 'Ora · durante';
+    get('volume-extra').style.width = (100 * .09 * fraction / 1.09) + '%';
+    get('volume-key').textContent = stage === 4 ? 'In arancione il volume in più: circa il 9%.' : 'In arancione il volume in più, mentre l’acqua congela.';
+    renderModel(reducedMotion.matches ? null : state.time);
 
     controls.value = 40-position;
     controls.setAttribute('aria-valuetext',celsius + ', ' + phase);
@@ -339,30 +402,31 @@
     if (announce) get('status').textContent = celsius + '. ' + phase + '. ' + observation;
   }
 
-  function animate(time) {
-    renderModel(time / 1000);
+  function animate(timestamp) {
+    state.time = timestamp / 1000;
+    if (state.section === 'lab') renderModel(state.time);
+    else renderFloat(state.time);
     state.frame = requestAnimationFrame(animate);
   }
-  function stopMotion() {
-    state.moving = false;
+  function syncMotion() {
     cancelAnimationFrame(state.frame);
-    motionButton.textContent = 'Mostra il movimento';
-    renderModel();
-  }
-  function syncMotionPreference() {
-    motionButton.hidden = reducedMotion.matches;
-    if (reducedMotion.matches) stopMotion();
-  }
-  motionButton.addEventListener('click', () => {
-    if (state.moving) stopMotion();
-    else {
-      state.moving = true;
-      motionButton.textContent = 'Ferma il movimento';
+    const reduce = reducedMotion.matches;
+    motionButtons.forEach(button => {
+      button.hidden = reduce;
+      button.textContent = state.paused ? 'Riprendi il movimento' : 'Ferma il movimento';
+    });
+    if (reduce) {
+      renderModel();
+      renderFloat();
+    } else if (!state.paused && (state.section === 'lab' || (state.section === 'predict' && !get('result').hidden))) {
       state.frame = requestAnimationFrame(animate);
     }
-  });
-  reducedMotion.addEventListener('change',syncMotionPreference);
-  syncMotionPreference();
+  }
+  motionButtons.forEach(button => button.addEventListener('click', () => {
+    state.paused = !state.paused;
+    syncMotion();
+  }));
+  reducedMotion.addEventListener('change',syncMotion);
 
   function moveTo(position, announce = true) {
     state.lesson = 0;
@@ -372,21 +436,40 @@
   controls.addEventListener('input', () => moveTo(Number((40-Number(controls.value)).toFixed(1)),false));
 
   function goTo(section, focus) {
-    stopMotion();
+    state.section = section;
     ['lab','predict','transfer'].forEach(id => get(id).hidden = id !== section);
     get('model-notes').hidden = section !== 'lab';
+    get('see-cube').hidden = section !== 'lab';
     focus.focus();
+    syncMotion();
   }
+  function startPrediction() {
+    get('predict-title').textContent = 'Che cosa farà il cubetto?';
+    get('prediction-prompt').hidden = false;
+    get('prediction-choices').hidden = false;
+    choices.forEach(button => {
+      button.disabled = false;
+      button.setAttribute('aria-pressed','false');
+    });
+    get('reveal').disabled = true;
+    get('reveal').hidden = false;
+    get('result').hidden = true;
+    get('result-title').hidden = false;
+    goTo('predict',get('predict-title'));
+  }
+  get('see-cube').addEventListener('click', () => {
+    get('predict-title').textContent = 'Il cubetto nell’acqua';
+    get('prediction-prompt').hidden = true;
+    get('prediction-choices').hidden = true;
+    get('reveal').hidden = true;
+    get('result').hidden = false;
+    get('result-title').hidden = true;
+    renderFloat(reducedMotion.matches ? null : state.time);
+    goTo('predict',get('predict-title'));
+  });
   next.addEventListener('click', () => {
     if (state.stage === 4) {
-      choices.forEach(button => {
-        button.disabled = false;
-        button.setAttribute('aria-pressed','false');
-      });
-      get('reveal').disabled = true;
-      get('reveal').hidden = false;
-      get('result').hidden = true;
-      goTo('predict',get('predict-title'));
+      startPrediction();
     } else if (state.stage === 3 && state.lesson < 2) {
       state.lesson++;
       render(state.position,true);
@@ -402,7 +485,9 @@
     choices.forEach(button => button.disabled = true);
     get('result').hidden = false;
     get('reveal').hidden = true;
+    renderFloat(reducedMotion.matches ? null : state.time);
     get('result-title').focus();
+    syncMotion();
   });
   get('transfer-button').addEventListener('click', () => {
     get('transfer-answer').hidden = true;
@@ -419,6 +504,8 @@
   });
   ['back','review'].forEach(id => get(id).addEventListener('click', () => goTo('lab',next)));
   render(0,false);
+  renderFloat();
+  syncMotion();
 </script>
 </body>
 </html>
