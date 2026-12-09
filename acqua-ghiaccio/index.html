@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Simulazione di scienze sul congelamento dell’acqua, la disposizione delle molecole e il galleggiamento del ghiaccio.">
+<title>Dall’acqua al ghiaccio</title>
+<style>
+  :root{color-scheme:light;--ink:#122b3b;--muted:#456274;--ocean:#086460;--deep:#064944;--paper:#f5faf9;--line:#c8ddd9;--ice:#e3f2f7;--white:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.53 system-ui,sans-serif}
+  [hidden]{display:none!important}
+  main{width:min(100% - 2rem,69rem);margin-inline:auto}
+  header{padding:clamp(1.7rem,5vw,3.8rem) 0 1.4rem}
+  .subject{margin:0 0 .45rem;color:var(--deep);font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
+  h1,h2,h3,p,figure,dl{margin:0}
+  h1{font-size:clamp(2rem,6vw,4.35rem);line-height:1.04;letter-spacing:-.05em}
+  h2{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.14;letter-spacing:-.035em}
+  h3{font-size:1.1rem;line-height:1.25}
+  .intro{margin-top:.65rem;color:var(--muted);max-width:49ch;font-size:clamp(1rem,2vw,1.22rem)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:1.1rem;box-shadow:0 .4rem 1.8rem #163d4010}
+  .workbench{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(15rem,1fr);gap:clamp(.85rem,2.6vw,1.65rem);padding:clamp(.8rem,2.5vw,1.65rem)}
+  .invariant{display:inline-block;background:#dff3ea;color:#174e41;border-radius:.5rem;padding:.38rem .65rem;font-weight:750;line-height:1.3}
+  .scene{margin-top:.75rem;background:#edf7f8;border-radius:.8rem;border:1px solid #d5e7e9;overflow:hidden}
+  .scene-labels{display:grid;grid-template-columns:42% 58%;padding:.55rem .25rem 0;text-align:center;font-size:.92rem;font-weight:730}
+  .scene svg,.experiment svg{width:100%;height:auto;display:block}
+  .legend{color:var(--muted);font-size:.89rem;padding:.5rem .3rem 0}
+  .legend .dot{display:inline-block;height:.68rem;width:.68rem;border-radius:50%;background:#167783;margin-inline:.14rem .35rem}
+  .scene-actions{margin-top:.55rem}
+  .reading{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:.7rem;min-width:0}
+  .temp{font-size:clamp(2.15rem,5vw,3.25rem);font-weight:770;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--deep)}
+  .guide{font-size:1.07rem;max-width:36ch;min-height:3.1em}
+  .evidence{width:100%;background:#edf7f3;border-radius:.65rem;padding:.6rem .8rem;font-size:.96rem}
+  .evidence div{display:flex;justify-content:space-between;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+  .evidence div+div{margin-top:.28rem}
+  .evidence dt{color:#345b59}
+  .evidence dd{margin:0;font-weight:720}
+  .controller{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.95rem;display:grid;gap:.72rem}
+  .axis{display:flex;justify-content:space-between;gap:.4rem;color:var(--muted);font-weight:680;font-size:.86rem}
+  .stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.2rem,1vw,.55rem)}
+  button,.download{font:inherit;font-weight:700;line-height:1.25;border:1px solid #8aafa9;border-radius:.58rem;background:#fff;color:var(--deep);min-height:44px;padding:.52rem .75rem;cursor:pointer}
+  button:hover,.download:hover{background:#e8f4ef}
+  :focus-visible{outline:3px solid #965000;outline-offset:3px}
+  .primary,.stop[aria-pressed=true]{color:white;background:var(--ocean);border-color:var(--ocean)}
+  .primary:hover,.stop[aria-pressed=true]:hover{background:var(--deep)}
+  .stop{padding:.35rem .05rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:clamp(.74rem,2.4vw,1rem)}
+  .stop small{display:block;font:inherit;font-size:.72em;white-space:normal;margin-top:.19rem}
+  .actions,.choices{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+  .quiet{border-color:transparent;background:transparent;padding-inline:.35rem;text-decoration:underline;text-underline-offset:.18em}
+  .position{margin-left:auto;color:var(--muted);font-size:.91rem}
+  details{color:var(--muted)}
+  summary{cursor:pointer;color:var(--deep);font-weight:680;padding:.42rem 0;min-height:44px;align-content:center}
+  details p{max-width:71ch}
+  details p+p{margin-top:.45rem}
+  input[type=range]{width:100%;height:44px;display:block;margin:0;accent-color:var(--ocean);cursor:pointer}
+  .after{padding:clamp(1rem,3vw,2rem);display:grid;gap:.8rem}
+  .after p{max-width:58ch}
+  .choice[aria-pressed=true]{outline:2px solid var(--ocean);outline-offset:1px;background:#dff3ea}
+  .experiment{max-width:31rem;width:100%;background:#eff7fa;border-radius:.75rem;overflow:hidden}
+  .result{display:grid;gap:.55rem}
+  .result strong{color:var(--deep)}
+  .support{padding:.6rem .8rem;background:#edf7f3;border-radius:.6rem}
+  footer{padding:.8rem 0 1.9rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem}
+  .download{display:inline-flex;align-items:center;text-decoration:none}
+  .sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  @media(max-width:43rem){.workbench{grid-template-columns:minmax(0,1fr)}.reading{gap:.42rem}.guide{min-height:0}.invariant{font-size:.91rem}.temp{font-size:2.1rem}}
+  @media(max-width:23rem){main{width:calc(100% - 1rem)}.workbench{padding:.65rem}.axis{font-size:.78rem}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="subject">Scienze naturali</p>
+    <h1>Dall’acqua al ghiaccio</h1>
+    <p class="intro">Che cosa cambia nella disposizione delle molecole quando l’acqua congela?</p>
+  </header>
+
+  <section id="lab" class="card workbench" aria-label="Simulazione del raffreddamento">
+    <div>
+      <p class="invariant">Stesso campione · La massa non cambia</p>
+      <figure>
+        <div class="scene">
+          <div class="scene-labels" aria-hidden="true"><span>Campione</span><span>Modello ingrandito</span></div>
+          <svg viewBox="0 0 520 230" role="img" aria-labelledby="sample-title sample-desc">
+            <title id="sample-title">Il campione e il suo modello molecolare</title>
+            <desc id="sample-desc"></desc>
+            <defs>
+              <linearGradient id="glass-water" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#8ed8eb"/><stop offset="1" stop-color="#43aebf"/>
+              </linearGradient>
+              <linearGradient id="glass-ice" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#f6fdff"/><stop offset="1" stop-color="#b2ddec"/>
+              </linearGradient>
+              <clipPath id="vessel-clip"><path d="M37 37H172V178Q172 199 154 199H55Q37 199 37 178Z"/></clipPath>
+            </defs>
+            <rect x="228" y="24" width="269" height="175" rx="14" fill="#faffff" stroke="#90b5bd" stroke-width="2"/>
+            <path d="M38 40H171V178Q171 198 154 198H55Q38 198 38 178Z" fill="#faffff"/>
+            <g clip-path="url(#vessel-clip)">
+              <rect id="solid-fill" x="37" y="79" width="135" height="120" fill="url(#glass-ice)"/>
+              <rect id="liquid-fill" x="37" y="79" width="135" height="120" fill="url(#glass-water)"/>
+              <line id="level" x1="38" x2="171" y1="79" y2="79" stroke="#087181" stroke-width="2.5"/>
+              <line id="initial-level" x1="38" x2="171" y1="79" y2="79" stroke="#284a58" stroke-width="1.7" stroke-dasharray="4 4" visibility="hidden"/>
+            </g>
+            <path d="M38 39V178Q38 198 55 198H154Q171 198 171 178V39" fill="none" stroke="#54838f" stroke-width="3" stroke-linecap="round"/>
+            <path d="M184 111h27" fill="none" stroke="#73949b" stroke-width="2" stroke-dasharray="3 4"/>
+            <g id="crystal-lines" fill="none" stroke="#8ebbc5" stroke-width="2"></g>
+            <g id="molecules"></g>
+          </svg>
+        </div>
+        <figcaption class="legend"><span class="dot" aria-hidden="true"></span>Ogni punto rappresenta una molecola d’acqua. Lo schema è ingrandito e fuori scala.</figcaption>
+      </figure>
+      <div class="scene-actions"><button id="motion" class="quiet" type="button">Mostra il movimento</button></div>
+    </div>
+
+    <div class="reading">
+      <p id="temperature" class="temp">+10 °C</p>
+      <h2 id="phase">Acqua liquida</h2>
+      <p id="observation" class="guide">Le molecole sono vicine e possono spostarsi le une rispetto alle altre.</p>
+      <p id="reference" class="legend" hidden>La linea tratteggiata indica il livello prima del congelamento.</p>
+      <dl id="evidence" class="evidence" aria-label="Confronto con il campione liquido prima del congelamento" hidden>
+        <div><dt>Volume</dt><dd id="volume"></dd></div>
+        <div id="density-row" hidden><dt>Densità</dt><dd id="density"></dd></div>
+      </dl>
+      <details id="science" hidden>
+        <summary>Formula e dati</summary>
+        <p><strong>Densità = massa / volume.</strong> A parità di massa, circa 100 mL d’acqua liquida diventano circa 109 mL di ghiaccio.</p>
+        <p>L’acqua liquida ha la massima densità intorno a 4 °C. Le piccole variazioni di volume del liquido non sono visibili nello schema.</p>
+      </details>
+    </div>
+
+    <div class="controller">
+      <div>
+        <div class="axis"><span>Più freddo</span><span>Più caldo</span></div>
+        <div class="stops" role="group" aria-label="Tappe del raffreddamento">
+          <button type="button" class="stop" data-position="40">−5 °C<small>Ghiaccio</small></button>
+          <button type="button" class="stop" data-position="25" aria-label="0 °C Congelamento">0 °C<small>Congela</small></button>
+          <button type="button" class="stop" data-position="20">0 °C<small>Liquido</small></button>
+          <button type="button" class="stop" data-position="10">+4 °C</button>
+          <button type="button" class="stop" data-position="0" aria-pressed="true">+10 °C</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="next" type="button" class="primary">Raffredda fino a +4 °C</button>
+        <span id="position" class="position">Tappa 1 di 5</span>
+      </div>
+      <details id="explore">
+        <summary>Esplora con il cursore</summary>
+        <p id="range-info">Sposta a sinistra per raffreddare. Durante il congelamento il cursore avanza, ma il termometro resta a 0 °C.</p>
+        <label for="cooling" class="sr">Avanzamento del raffreddamento, più freddo a sinistra</label>
+        <input id="cooling" type="range" min="0" max="40" step="0.1" value="40" aria-describedby="range-info">
+      </details>
+    </div>
+    <p id="status" role="status" class="sr"></p>
+  </section>
+
+  <section id="predict" class="card after" aria-labelledby="predict-title" hidden>
+    <h2 id="predict-title" tabindex="-1">Che cosa farà il cubetto?</h2>
+    <p>Immagina di mettere il cubetto di ghiaccio in un bicchiere d’acqua. Scegli una previsione e prova a dire il perché.</p>
+    <div class="choices" role="group" aria-label="La tua previsione">
+      <button class="choice" type="button" aria-pressed="false">Affonda</button>
+      <button class="choice" type="button" aria-pressed="false">Galleggia</button>
+    </div>
+    <div class="actions">
+      <button id="reveal" class="primary" type="button" disabled>Osserva il risultato</button>
+      <button id="back" class="quiet" type="button">Torna al modello</button>
+    </div>
+    <div id="result" class="result" hidden>
+      <h3 id="result-title" tabindex="-1">Il cubetto galleggia</h3>
+      <figure class="experiment">
+        <svg viewBox="0 0 430 214" role="img" aria-label="Cubetto di ghiaccio con una piccola parte sopra il livello dell’acqua e gran parte immersa">
+          <defs>
+            <linearGradient id="float-water" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#91d9e7"/><stop offset="1" stop-color="#52b5ca"/></linearGradient>
+            <clipPath id="glass"><path d="M78 26H352L329 171Q326 190 305 190H125Q104 190 101 171Z"/></clipPath>
+          </defs>
+          <path d="M78 26H352L329 171Q326 190 305 190H125Q104 190 101 171Z" fill="#fbffff"/>
+          <g clip-path="url(#glass)">
+            <rect x="78" y="65" width="275" height="125" fill="url(#float-water)"/>
+            <path d="M159 56L179 43H262L271 56V148L253 162H159Z" fill="#d9eff6" stroke="#276779" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M159 56H253L262 43M253 56V162" fill="none" stroke="#6297a6" stroke-width="1.5"/>
+            <path d="M78 65H352V190H78Z" fill="#55b5ca" opacity=".22"/>
+            <path d="M82 65H348" fill="none" stroke="#075968" stroke-width="2.5"/>
+          </g>
+          <path d="M78 26L101 171Q104 190 125 190H305Q326 190 329 171L352 26" fill="none" stroke="#417b87" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </figure>
+      <p><strong>Il ghiaccio galleggia perché è meno denso dell’acqua liquida.</strong> Gran parte del cubetto resta sotto la superficie.</p>
+      <button id="transfer-button" type="button" class="primary">Prova con un iceberg</button>
+    </div>
+  </section>
+
+  <section id="transfer" class="card after" aria-labelledby="transfer-title" hidden>
+    <h2 id="transfer-title" tabindex="-1">Un iceberg in mare</h2>
+    <p>Un grande blocco di ghiaccio si stacca e arriva in mare. Resta a galla o va a fondo? Spiega a voce come hai deciso.</p>
+    <div class="actions">
+      <button id="transfer-reveal" class="primary" type="button" aria-expanded="false" aria-controls="transfer-answer">Mostra la spiegazione</button>
+      <button id="review" class="quiet" type="button">Torna al modello</button>
+    </div>
+    <div id="transfer-answer" class="result" tabindex="-1" hidden>
+      <figure class="experiment">
+        <svg viewBox="0 0 430 214" role="img" aria-label="Sezione schematica di un iceberg: una piccola cima emerge e la parte sott’acqua è molto più estesa">
+          <path d="M0 64H430V214H0Z" fill="#87cfe2"/>
+          <path d="M114 64L154 51L173 36L191 42L219 18L265 51L309 64L336 110L303 159L255 190L196 183L143 150L100 105Z" fill="#e1f4fa" stroke="#286778" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M114 64H309L336 110L303 159L255 190L196 183L143 150L100 105Z" fill="#4297b3" opacity=".29"/>
+          <path d="M0 64H430" stroke="#166779" stroke-width="2"/>
+        </svg>
+      </figure>
+      <p class="support">Un iceberg galleggia perché il ghiaccio è meno denso dell’acqua di mare. La maggior parte del suo volume è sott’acqua.</p>
+    </div>
+  </section>
+
+  <footer>
+    <details id="model-notes">
+      <summary>Come leggere il modello</summary>
+      <p>Simuliamo acqua pura, a pressione atmosferica, senza perdita di materia. Durante il congelamento continuiamo a sottrarre calore mentre liquido e solido coesistono intorno a 0 °C.</p>
+      <p>Il reticolo è uno schema in due dimensioni. Le linee nel ghiaccio evidenziano l’ordine. Le molecole del ghiaccio vibrano intorno alle loro posizioni.</p>
+      <p>Fonti: <a href="https://pubs.usgs.gov/of/1982/0677/report.pdf#page=11">USGS, densità dell’acqua</a> e <a href="https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat">OpenStax, passaggi di stato</a>.</p>
+    </details>
+    <a id="download" class="download" href="./index.html" download="dall-acqua-al-ghiaccio.html">Scarica l’app</a>
+  </footer>
+  <noscript>Attiva JavaScript nel browser per usare la simulazione.</noscript>
+</main>
+<script>
+  'use strict';
+  const get = id => document.getElementById(id);
+  const stops = [...document.querySelectorAll('.stop')];
+  const choices = [...document.querySelectorAll('.choice')];
+  const stages = [0, 10, 20, 25, 40];
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const liquid = [
+    [266,76],[302,66],[323,91],[349,69],[378,82],[408,67],
+    [277,111],[302,138],[334,122],[359,102],[387,120],[418,102],
+    [268,151],[294,169],[327,159],[356,152],[384,162],[419,148]
+  ];
+  // Two rows of hexagons illustrate the open network, rather than a square grid.
+  const crystal = [
+    [261,75],[283,62],[305,75],[305,101],[283,114],[261,101],
+    [327,62],[349,75],[349,101],[327,114],[371,62],[393,75],
+    [393,101],[371,114],[283,142],[305,155],[327,142],[349,155]
+  ].map(([x,y]) => [x + (x-261)*.45, y + (y-62)*.23 - 13]);
+  const chain = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[2,6],[6,7],[7,8],[8,9],[9,3],[7,10],[10,11],[11,12],[12,13],[13,8],[4,14],[14,15],[15,16],[16,9],[16,17]];
+  const drawNode = (parent, tag, attrs) => {
+    const node = document.createElementNS(svgNS, tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    parent.append(node);
+    return node;
+  };
+  const dots = liquid.map(() => drawNode(get('molecules'),'circle',{r:5.7,fill:'#167783',stroke:'#0b4d57','stroke-width':1.2}));
+  const links = chain.map(() => drawNode(get('crystal-lines'),'line',{}));
+  const state = {position:0, stage:0, fraction:0, lesson:0, moving:false, frame:0, previousFocus:null};
+  const controls = get('cooling');
+  const motionButton = get('motion');
+  const next = get('next');
+  const format = new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
+  if (location.protocol === 'file:') get('download').href = location.href;
+
+  function renderModel(time = 0) {
+    const frozenCount = state.fraction === 0 ? 0 : state.fraction === 1 ? dots.length
+      : Math.min(dots.length - 1, Math.max(1, Math.round(dots.length * state.fraction)));
+    const points = [];
+    for (let i=0; i<dots.length; i++) {
+      const frozen = i < frozenCount;
+      const [x,y] = frozen ? crystal[i] : liquid[i];
+      // Cluster the un-frozen portion to the right as a solid domain forms on the left.
+      const liquidShift = frozen || frozenCount === 0 ? 0 : 44 * Math.min((frozenCount + 3) / 9, 1);
+      const amplitude = state.moving ? (frozen ? 1.45 : 10) : 0;
+      const px = x + liquidShift + amplitude * Math.sin(time * (frozen ? 6.4 : 2.4) + i * 1.6);
+      const py = y + amplitude * Math.cos(time * (frozen ? 6.9 : 2.05) + i * 2.3);
+      points.push([px,py]);
+      dots[i].setAttribute('cx',px);
+      dots[i].setAttribute('cy',py);
+    }
+    chain.forEach(([a,b], i) => {
+      const line = links[i];
+      const visible = a < frozenCount && b < frozenCount;
+      line.setAttribute('visibility',visible ? 'visible' : 'hidden');
+      if (visible) {
+        const [x1,y1] = points[a], [x2,y2] = points[b];
+        line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+        line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+      }
+    });
+  }
+
+  function render(position, announce) {
+    state.position = position;
+    state.stage = position < 10 ? 0 : position < 20 ? 1 : position === 20 ? 2 : position < 30 ? 3 : 4;
+    state.fraction = Math.min(1, Math.max(0, (position - 20) / 10));
+    const {stage, fraction, lesson} = state;
+    const temperature = position <= 10 ? 10 - position * .6 : position <= 20 ? 4 - (position - 10) * .4 : position <= 30 ? 0 : -(position - 30) * .5;
+    const celsius = (temperature > 0 ? '+' : temperature < 0 ? '−' : '') + format.format(Math.abs(temperature)) + ' °C';
+    const phase = ['Acqua liquida','Acqua liquida','Acqua liquida a 0 °C','Congelamento','Ghiaccio'][stage];
+    let observation = 'Le molecole sono vicine e possono spostarsi le une rispetto alle altre.';
+    if (stage === 1) observation = 'L’acqua si raffredda e resta liquida.';
+    if (stage === 2) observation = 'L’acqua è a 0 °C ed è ancora liquida.';
+    if (stage === 3) observation = [
+      'A 0 °C coesistono acqua liquida e ghiaccio. Nel ghiaccio le molecole formano un reticolo aperto.',
+      'Il reticolo occupa più spazio. Cerca la linea del livello prima del congelamento.',
+      'La stessa massa occupa più volume. Per questo la densità diminuisce.'
+    ][lesson];
+    if (stage === 4) observation = 'Le stesse molecole formano un reticolo più aperto. Nel ghiaccio vibrano intorno alle loro posizioni.';
+
+    get('temperature').textContent = celsius;
+    get('phase').textContent = phase;
+    get('observation').textContent = observation;
+    get('sample-desc').textContent = stage < 3
+      ? 'Il recipiente contiene acqua liquida. Nel modello le molecole sono ravvicinate e disposte in modo irregolare.'
+      : stage === 3
+        ? 'Compaiono zone di ghiaccio con molecole ordinate in un reticolo aperto, accanto a zone liquide. Il livello sale.'
+        : 'Il campione è solido e occupa più spazio di prima. Le stesse molecole formano un reticolo aperto.';
+    get('reference').hidden = !(stage === 4 || (stage === 3 && lesson >= 1));
+    get('evidence').hidden = get('reference').hidden;
+    get('density-row').hidden = !(stage === 4 || (stage === 3 && lesson === 2));
+    get('volume').textContent = stage === 4 ? 'Maggiore' : 'Aumenta';
+    get('density').textContent = stage === 4 ? 'Minore' : 'Diminuisce';
+    get('science').hidden = stage !== 4;
+    if (stage !== 4) get('science').open = false;
+
+    const height = 120 * (1 + .09 * fraction);
+    const top = 199 - height;
+    const liquidHeight = Math.max(0, (1-fraction)*120);
+    // The vessel depicts total volume. During freezing, ice is shown above the liquid.
+    get('solid-fill').setAttribute('y',top);
+    get('solid-fill').setAttribute('height',height - liquidHeight);
+    get('liquid-fill').setAttribute('y',199 - liquidHeight);
+    get('liquid-fill').setAttribute('height',liquidHeight);
+    get('level').setAttribute('y1',top);
+    get('level').setAttribute('y2',top);
+    get('initial-level').setAttribute('visibility',get('reference').hidden ? 'hidden' : 'visible');
+    renderModel();
+
+    controls.value = 40-position;
+    controls.setAttribute('aria-valuetext',celsius + ', ' + phase);
+    stops.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.position) === position));
+    get('position').textContent = stages.includes(position) ? 'Tappa ' + (stage+1) + ' di 5' : 'Esplorazione';
+    next.textContent = ['Raffredda fino a +4 °C','Raffredda fino a 0 °C','Avvia il congelamento',
+      ['Osserva il volume','Collega volume e densità','Completa il raffreddamento'][lesson],
+      'Fai una previsione'][stage];
+    if (announce) get('status').textContent = celsius + '. ' + phase + '. ' + observation;
+  }
+
+  function animate(time) {
+    renderModel(time / 1000);
+    state.frame = requestAnimationFrame(animate);
+  }
+  function stopMotion() {
+    state.moving = false;
+    cancelAnimationFrame(state.frame);
+    motionButton.textContent = 'Mostra il movimento';
+    renderModel();
+  }
+  function syncMotionPreference() {
+    motionButton.hidden = reducedMotion.matches;
+    if (reducedMotion.matches) stopMotion();
+  }
+  motionButton.addEventListener('click', () => {
+    if (state.moving) stopMotion();
+    else {
+      state.moving = true;
+      motionButton.textContent = 'Ferma il movimento';
+      state.frame = requestAnimationFrame(animate);
+    }
+  });
+  reducedMotion.addEventListener('change',syncMotionPreference);
+  syncMotionPreference();
+
+  function moveTo(position, announce = true) {
+    state.lesson = 0;
+    render(position,announce);
+  }
+  stops.forEach(button => button.addEventListener('click', () => moveTo(Number(button.dataset.position))));
+  controls.addEventListener('input', () => moveTo(Number((40-Number(controls.value)).toFixed(1)),false));
+
+  function goTo(section, focus) {
+    stopMotion();
+    ['lab','predict','transfer'].forEach(id => get(id).hidden = id !== section);
+    get('model-notes').hidden = section !== 'lab';
+    focus.focus();
+  }
+  next.addEventListener('click', () => {
+    if (state.stage === 4) {
+      choices.forEach(button => {
+        button.disabled = false;
+        button.setAttribute('aria-pressed','false');
+      });
+      get('reveal').disabled = true;
+      get('reveal').hidden = false;
+      get('result').hidden = true;
+      goTo('predict',get('predict-title'));
+    } else if (state.stage === 3 && state.lesson < 2) {
+      state.lesson++;
+      render(state.position,true);
+    } else {
+      moveTo(stages[state.stage + 1]);
+    }
+  });
+  choices.forEach(button => button.addEventListener('click', () => {
+    choices.forEach(other => other.setAttribute('aria-pressed',other === button));
+    get('reveal').disabled = false;
+  }));
+  get('reveal').addEventListener('click', () => {
+    choices.forEach(button => button.disabled = true);
+    get('result').hidden = false;
+    get('reveal').hidden = true;
+    get('result-title').focus();
+  });
+  get('transfer-button').addEventListener('click', () => {
+    get('transfer-answer').hidden = true;
+    get('transfer-reveal').setAttribute('aria-expanded','false');
+    get('transfer-reveal').textContent = 'Mostra la spiegazione';
+    goTo('transfer',get('transfer-title'));
+  });
+  get('transfer-reveal').addEventListener('click', () => {
+    const answer = get('transfer-answer');
+    answer.hidden = !answer.hidden;
+    get('transfer-reveal').setAttribute('aria-expanded',!answer.hidden);
+    get('transfer-reveal').textContent = answer.hidden ? 'Mostra la spiegazione' : 'Nascondi la spiegazione';
+    if (!answer.hidden) answer.focus();
+  });
+  ['back','review'].forEach(id => get(id).addEventListener('click', () => goTo('lab',next)));
+  render(0,false);
+</script>
+</body>
+</html>
