@@ -18,7 +18,10 @@
   h2{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.14;letter-spacing:-.035em}
   h3{font-size:1.1rem;line-height:1.25}
   .intro{margin-top:.65rem;color:var(--muted);max-width:49ch;font-size:clamp(1rem,2vw,1.22rem)}
-  .preview-link{margin-top:.35rem}
+  .preview-link{margin-top:.65rem;background:#fff;border:1px solid #8aafa9;text-decoration:none;padding:.55rem .85rem}
+  .range-panel{background:#edf7f8;border:1px solid #d5e7e9;border-radius:.75rem;padding:.65rem .8rem}
+  .range-panel p{font-size:.92rem;color:var(--muted)}
+  .range-panel .axis{margin-top:.4rem}
   .card{background:var(--white);border:1px solid var(--line);border-radius:1.1rem;box-shadow:0 .4rem 1.8rem #163d4010}
   .workbench{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(15rem,1fr);gap:clamp(.85rem,2.6vw,1.65rem);padding:clamp(.8rem,2.5vw,1.65rem)}
   .invariant{display:inline-block;background:#dff3ea;color:#174e41;border-radius:.5rem;padding:.38rem .65rem;font-weight:750;line-height:1.3}
@@ -64,12 +67,29 @@
   .after{padding:clamp(1rem,3vw,2rem);display:grid;gap:.8rem}
   .after p{max-width:58ch}
   .choice[aria-pressed=true]{outline:2px solid var(--ocean);outline-offset:1px;background:#dff3ea}
-  .experiment{max-width:40rem;width:100%;background:#eff7fa;border-radius:.75rem;overflow:hidden}
+  .experiment{max-width:50rem;width:100%;background:#eff7fa;border-radius:.75rem;overflow:hidden}
   .figure-key{display:grid;gap:.32rem;padding:.65rem .82rem .8rem;font-size:.93rem;color:var(--ink)}
   .figure-key strong{color:inherit}
   .figure-key span::before{content:"";display:inline-block;width:.73rem;height:.73rem;border:1px solid #174c60;border-radius:.13rem;margin-right:.4rem;background:#bdeafa}
   .figure-key span+span::before{background:#27859e}
-  .result{display:grid;gap:.55rem}
+  .result{display:grid;gap:.9rem}
+  .floating-figure{max-width:56rem;margin-inline:auto;width:100%;border:1px solid #c8ddd9;background:#f4fafb;border-radius:.9rem;overflow:hidden}
+  .floating-figure>svg{display:block;width:min(100%,44rem);height:auto;margin:auto}
+  .lens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.3rem,2vw,1.1rem);padding:clamp(.35rem,2vw,1rem)}
+  .lens{min-width:0;background:#fff;border:1px solid #b9d6db;border-radius:.8rem;padding:clamp(.25rem,1.4vw,.7rem);text-align:center}
+  .lens h3{font-size:clamp(.9rem,2.4vw,1.25rem);color:#164c63;line-height:1.15;display:flex;align-items:center;justify-content:center;gap:.35rem}
+  .lens svg{display:block;width:100%;height:auto;max-width:23rem;margin:auto}
+  .lens p{font-size:clamp(.78rem,2vw,1rem);line-height:1.3;margin:.15rem auto .3rem}
+  .lens-letter{background:#174c60;color:white;border-radius:50%;display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;font-size:.85em}
+  .equal-count{background:#dff3ea;color:#174e41;font-weight:750;text-align:center;padding:.65rem .5rem;margin:.5rem clamp(.35rem,2vw,1rem) 0;border-radius:.65rem}
+  .lens-note{font-size:.84rem;color:var(--muted);margin:0 auto .8rem;padding:0 .7rem;text-align:center}
+  .volume-final{max-width:56rem;width:100%;margin-inline:auto;padding:.85rem;border:1px solid #d5e7e9;border-radius:.8rem;background:#f5fbfb}
+  .volume-final h3{color:var(--deep);margin-bottom:.25rem}
+  .volume-final svg{display:block;width:min(100%,31rem);height:auto;margin:auto}
+  .float-caption{font-size:1.13rem;background:#e1f3ea;color:#174e41;border-radius:.65rem;padding:.7rem .8rem;font-weight:730}
+  .answer-feedback{background:#fff3d4;border-radius:.65rem;padding:.7rem .8rem;font-weight:650}
+  .result .lens-note,.result .equal-count,.result .float-caption{max-width:none}
+  @media(max-width:23rem){.lens h3{font-size:.82rem}.lens-grid{gap:.25rem}.lens p{font-size:.73rem}}
   #reveal,#back{justify-self:start}
   .result strong{color:var(--deep)}
   .support{padding:.6rem .8rem;background:#edf7f3;border-radius:.6rem}
@@ -118,11 +138,13 @@
             </g>
             <path d="M38 39V178Q38 198 55 198H154Q171 198 171 178V39" fill="none" stroke="#54838f" stroke-width="3" stroke-linecap="round"/>
             <path d="M184 111h27" fill="none" stroke="#73949b" stroke-width="2" stroke-dasharray="3 4"/>
+            <rect id="molecular-area" x="298.5" y="44.5" width="128" height="134" rx="16" fill="#d9f1f5" fill-opacity=".58" stroke="#438494" stroke-width="2"/>
+            <rect id="liquid-outline" x="298.5" y="44.5" width="128" height="134" rx="16" fill="none" stroke="#b27529" stroke-width="1.7" stroke-dasharray="5 4" visibility="hidden"/>
             <g id="crystal-lines" fill="none" stroke="#8ebbc5" stroke-width="2"></g>
             <g id="molecules"></g>
           </svg>
         </div>
-        <figcaption class="legend"><span class="dot" aria-hidden="true"></span>Ogni punto rappresenta una molecola d’acqua. Lo schema è ingrandito e fuori scala.</figcaption>
+        <figcaption class="legend"><span class="dot" aria-hidden="true"></span>Quando l’acqua congela, le molecole non cambiano di numero: cambia la loro disposizione.</figcaption>
       </figure>
       <div class="scene-actions"><button id="motion" class="quiet" type="button">Ferma il movimento</button></div>
       <figure id="volume-compare" class="volume-compare" hidden>
@@ -145,11 +167,17 @@
       <details id="science" hidden>
         <summary>Formula e dati</summary>
         <p><strong>Densità = massa / volume.</strong> A parità di massa, circa 100 mL d’acqua liquida diventano circa 109 mL di ghiaccio.</p>
-        <p>L’acqua liquida ha la massima densità intorno a 4 °C. Le piccole variazioni di volume del liquido non sono visibili nello schema.</p>
+        <p>L’acqua liquida ha la massima densità intorno a 4 °C. Il suo volume è allora minimo, a parità di massa.</p>
       </details>
     </div>
 
     <div class="controller">
+      <div id="explore" class="range-panel">
+        <label for="cooling"><strong>Esplora con il cursore</strong></label>
+        <div class="axis"><span>← Più freddo</span><span>Più caldo →</span></div>
+        <input id="cooling" type="range" min="0" max="40" step="0.1" value="40" aria-describedby="range-info">
+        <p id="range-info">Sposta a sinistra per raffreddare l’acqua. Durante il congelamento la temperatura resta a 0 °C, anche se continuiamo a sottrarre calore.</p>
+      </div>
       <div>
         <div class="axis"><span>Più freddo</span><span>Più caldo</span></div>
         <div class="stops" role="group" aria-label="Tappe del raffreddamento">
@@ -164,12 +192,7 @@
         <button id="next" type="button" class="primary">Raffredda fino a +4 °C</button>
         <span id="position" class="position">Tappa 1 di 5</span>
       </div>
-      <details id="explore">
-        <summary>Esplora con il cursore</summary>
-        <p id="range-info">Sposta a sinistra per raffreddare. Durante il congelamento il cursore avanza, ma il termometro resta a 0 °C.</p>
-        <label for="cooling" class="sr">Avanzamento del raffreddamento, più freddo a sinistra</label>
-        <input id="cooling" type="range" min="0" max="40" step="0.1" value="40" aria-describedby="range-info">
-      </details>
+
     </div>
     <p id="status" role="status" class="sr"></p>
   </section>
@@ -184,37 +207,85 @@
     <button id="reveal" class="primary" type="button" disabled>Osserva il risultato</button>
     <div id="result" class="result" hidden>
       <h3 id="result-title" tabindex="-1">Il cubetto galleggia</h3>
-      <figure class="experiment">
-        <svg viewBox="0 0 520 254" role="img" aria-label="Grande cubetto di ghiaccio che galleggia. Le molecole dell’acqua liquida gli scorrono attorno. Nel cubetto le molecole vibrano nelle posizioni di un reticolo.">
+      <p id="prediction-feedback" class="answer-feedback" role="status" hidden></p>
+      <figure class="floating-figure">
+        <svg viewBox="0 0 520 254" role="img" aria-label="Cubetto di ghiaccio azzurro chiaro che galleggia in acqua blu. Solo una piccola parte emerge. Le lettere A e B collegano l’acqua e il ghiaccio alle due lenti sottostanti.">
           <defs>
-            <linearGradient id="float-water" x2="0" y2="1"><stop stop-color="#75cae0"/><stop offset="1" stop-color="#27859e"/></linearGradient>
-            <linearGradient id="cube-face" x2="0" y2="1"><stop stop-color="#f8feff"/><stop offset="1" stop-color="#bdeafa"/></linearGradient>
+            <linearGradient id="float-water" x2="0" y2="1"><stop stop-color="#9cdef6"/><stop offset="1" stop-color="#419bd0"/></linearGradient>
+            <linearGradient id="cube-face" x2="0" y2="1"><stop stop-color="#f5fdff"/><stop offset="1" stop-color="#c6edff"/></linearGradient>
+            <linearGradient id="glass-highlight"><stop stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
             <clipPath id="glass"><path d="M70 35H450L418 212Q415 231 392 231H128Q105 231 102 212Z"/></clipPath>
             <clipPath id="cube-front"><path d="M181 65H313V187H181Z"/></clipPath>
+            <mask id="water-mask"><rect width="520" height="254" fill="white"/><path d="M174 63L204 46H341V177L315 193H174Z" fill="black"/></mask>
           </defs>
+          <ellipse cx="260" cy="236" rx="172" ry="8" fill="#174c60" opacity=".1"/>
           <path d="M70 35H450L418 212Q415 231 392 231H128Q105 231 102 212Z" fill="#faffff"/>
           <g clip-path="url(#glass)">
             <rect x="70" y="76" width="380" height="156" fill="url(#float-water)"/>
-            <g id="floating-liquid"></g>
-            <path d="M181 65H313V187H181Z" fill="url(#cube-face)" stroke="#174c60" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M181 65L204 52H336L313 65Z" fill="#faffff" stroke="#174c60" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M313 65L336 52V174L313 187Z" fill="#8fc9db" stroke="#174c60" stroke-width="4" stroke-linejoin="round"/>
-            <g clip-path="url(#cube-front)">
-              <g id="floating-bonds" stroke="#538c9c" stroke-width="2"></g>
-              <g id="floating-solid"></g>
-            </g>
-            <path d="M74 76H179M338 76H446" fill="none" stroke="#075468" stroke-width="3"/>
-            <path d="M182 76H335" fill="none" stroke="#346a7a" stroke-width="2" stroke-dasharray="4 4"/>
+            <g id="floating-liquid" mask="url(#water-mask)"></g>
+            <path d="M181 65H313V187H181Z" fill="url(#cube-face)" stroke="#174c60" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M181 65L204 52H336L313 65Z" fill="#faffff" stroke="#174c60" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M313 65L336 52V174L313 187Z" fill="#a5d6ef" stroke="#174c60" stroke-width="3.5" stroke-linejoin="round"/>
+            <g clip-path="url(#cube-front)"><g id="floating-bonds" stroke="#54879b" stroke-width="1.5"></g><g id="floating-solid"></g></g>
+            <!-- Horizontal waterline passes continuously across the front of the cube. -->
+            <path d="M74 76H446" fill="none" stroke="#075468" stroke-width="2.8"/>
+            <path d="M91 85L112 204Q116 218 134 219H143L121 85Z" fill="url(#glass-highlight)" opacity=".45"/>
           </g>
-          <path d="M70 35L102 212Q105 231 128 231H392Q415 231 418 212L450 35" fill="none" stroke="#3d7585" stroke-width="4" stroke-linecap="round"/>
+          <path d="M70 35L102 212Q105 231 128 231H392Q415 231 418 212L450 35" fill="none" stroke="#3d7585" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M70 35H450" stroke="#7aa6b5" stroke-width="2" opacity=".65"/>
+          <!-- A and B identify the exact regions enlarged below. -->
+          <g fill="none" stroke="#174c60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="144" cy="151" r="23" stroke="#fff" stroke-width="3"/><circle cx="144" cy="151" r="23"/>
+            <path d="M124 165L79 203H39V241"/>
+            <circle cx="255" cy="126" r="23" stroke="#fff" stroke-width="3"/><circle cx="255" cy="126" r="23"/>
+            <path d="M275 114L350 39H481V241"/>
+          </g>
+          <g fill="#174c60"><circle cx="39" cy="241" r="11"/><circle cx="481" cy="241" r="11"/></g>
+          <g fill="white" text-anchor="middle" font-size="14" font-weight="800"><text x="39" y="246">A</text><text x="481" y="246">B</text></g>
         </svg>
-        <figcaption class="figure-key">
-          <span><strong>Nel cubetto:</strong> le molecole vibrano sul posto.</span>
-          <span><strong>Nell’acqua:</strong> le molecole si spostano l’una rispetto all’altra.</span>
-        </figcaption>
+        <figcaption class="equal-count">La stessa quantità d’acqua, allo stato liquido e allo stato solido.</figcaption>
+        <div class="lens-grid">
+          <section class="lens" aria-labelledby="lens-a-title">
+            <h3 id="lens-a-title"><span class="lens-letter">A</span> Acqua liquida</h3>
+            <svg viewBox="0 0 240 208" role="img" aria-label="Ventiquattro molecole uguali, ravvicinate, disordinate e in movimento.">
+              <circle cx="120" cy="99" r="94" fill="#e2f5fb" stroke="#174c60" stroke-width="4"/>
+              <rect x="56" y="32" width="128" height="134" rx="19" fill="#fff" fill-opacity=".5" stroke="#437b8d" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <g id="lens-liquid"></g>
+              <path d="M185 169L209 193" stroke="#174c60" stroke-width="11" stroke-linecap="round"/>
+            </svg>
+            <p><strong>Meno spazio occupato.</strong><br>Molecole vicine, in movimento.</p>
+          </section>
+          <section class="lens" aria-labelledby="lens-b-title">
+            <h3 id="lens-b-title"><span class="lens-letter">B</span> Ghiaccio</h3>
+            <svg viewBox="0 0 240 208" role="img" aria-label="Ventiquattro molecole delle stesse dimensioni, disposte in una struttura cristallina aperta che occupa più spazio.">
+              <circle cx="120" cy="99" r="94" fill="#f0fbff" stroke="#174c60" stroke-width="4"/>
+              <rect x="45" y="21" width="150" height="156" rx="30" fill="#fff" fill-opacity=".5" stroke="#437b8d" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <g id="lens-bonds" stroke="#54879b" stroke-width="2"></g><g id="lens-solid"></g>
+              <path d="M185 169L209 193" stroke="#174c60" stroke-width="11" stroke-linecap="round"/>
+            </svg>
+            <p><strong>Più spazio occupato.</strong><br>Molecole ordinate in un reticolo aperto.</p>
+          </section>
+        </div>
+        <p class="lens-note">Nel ghiaccio le molecole formano una struttura ordinata, con spazi vuoti. Per questo la stessa quantità d’acqua occupa più spazio quando congela.</p>
       </figure>
+      <p class="float-caption">Il ghiaccio galleggia, ma una parte rimane immersa nell’acqua.</p>
       <div><button id="float-motion" class="quiet" type="button">Ferma il movimento</button></div>
-      <p><strong>Il ghiaccio galleggia perché è meno denso dell’acqua liquida.</strong> Gran parte del cubetto resta sotto la superficie.</p>
+      <figure class="volume-final">
+        <h3>La stessa acqua occupa più volume quando congela</h3>
+        <svg viewBox="0 0 440 166" role="img" aria-label="A parità di massa, circa 100 millilitri di acqua liquida diventano circa 109 millilitri di ghiaccio. La fascia arancione indica l’aumento del volume.">
+          <defs><linearGradient id="vol-liquid" x2="0" y2="1"><stop stop-color="#a9e3f7"/><stop offset="1" stop-color="#49a7d7"/></linearGradient><linearGradient id="vol-ice" x2="0" y2="1"><stop stop-color="#f6fdff"/><stop offset="1" stop-color="#bbe5f6"/></linearGradient></defs>
+          <g stroke="#174c60" stroke-width="2" stroke-linejoin="round">
+            <path d="M55 43H153V133H55Z" fill="url(#vol-liquid)"/><path d="M55 43L74 32H172L153 43Z" fill="#bdeafa"/><path d="M153 43L172 32V122L153 133Z" fill="#7ac2e1"/>
+            <path d="M265 34.9H363V133H265Z" fill="url(#vol-ice)"/><path d="M265 34.9L284 23.9H382L363 34.9Z" fill="#f6fdff"/><path d="M363 34.9L382 23.9V122L363 133Z" fill="#a5d6ea"/>
+            <path d="M265 34.9H363V43H265Z" fill="#ffbf58" stroke="none"/><path d="M265 43H363" fill="none" stroke="#174c60" stroke-dasharray="4 3"/>
+          </g>
+          <path d="M183 87H243M233 78L243 87L233 96" fill="none" stroke="#174c60" stroke-width="3" stroke-linejoin="round"/>
+          <g font-size="15" text-anchor="middle" fill="#174c60" font-weight="750"><text x="110" y="154">Prima · 100 mL</text><text x="320" y="154">Dopo · circa 109 mL</text></g>
+          <text x="320" y="16" text-anchor="middle" font-size="13" font-weight="750" fill="#8c5000">Volume in più: circa 9%</text>
+        </svg>
+        <figcaption class="legend">La massa non cambia, ma il volume aumenta. Per questo la densità del ghiaccio è minore. L’arancione indica il volume in più.</figcaption>
+      </figure>
+      <p><strong>Il ghiaccio galleggia perché è meno denso dell’acqua liquida.</strong></p>
       <button id="transfer-button" type="button" class="primary">Prova con un iceberg</button>
     </div>
     <button id="back" class="quiet" type="button">Torna al modello</button>
@@ -244,7 +315,7 @@
     <details id="model-notes">
       <summary>Come leggere il modello</summary>
       <p>Simuliamo acqua pura, a pressione atmosferica, senza perdita di materia. Durante il congelamento continuiamo a sottrarre calore mentre liquido e solido coesistono intorno a 0 °C.</p>
-      <p>Il reticolo è uno schema in due dimensioni. Le linee nel ghiaccio evidenziano l’ordine. Le molecole del ghiaccio vibrano intorno alle loro posizioni.</p>
+      <p>La struttura cristallina del ghiaccio è tridimensionale. Nel disegno è rappresentata in due dimensioni con molecole della stessa dimensione grafica; le distanze e l’espansione del reticolo sono accentuate per rendere visibile la differenza di disposizione. Il contorno arancione nella vista molecolare indica lo spazio iniziale del liquido. I movimenti sono illustrativi e non riproducono le traiettorie reali. Nel ghiaccio le molecole vibrano intorno alle loro posizioni, anche se qui le vibrazioni non sono animate. Le piccole variazioni del volume dell’acqua liquida non sono rappresentate. Il confronto numerico dei volumi mostra invece l’aumento approssimativo del 9% durante il congelamento.</p>
       <p>Fonti: <a href="https://pubs.usgs.gov/of/1982/0677/report.pdf#page=11">USGS, densità dell’acqua</a> e <a href="https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat">OpenStax, passaggi di stato</a>.</p>
     </details>
     <a id="download" class="download" href="./index.html" download="dall-acqua-al-ghiaccio.html">Scarica l’app</a>
@@ -259,18 +330,23 @@
   const stages = [0, 10, 20, 25, 40];
   const svgNS = 'http://www.w3.org/2000/svg';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const liquid = [
-    [266,76],[302,66],[323,91],[349,69],[378,82],[408,67],
-    [277,111],[302,138],[334,122],[359,102],[387,120],[418,102],
-    [268,151],[294,169],[327,159],[356,152],[384,162],[419,148]
-  ];
-  // Two rows of hexagons illustrate the open network, rather than a square grid.
-  const crystal = [
-    [261,75],[283,62],[305,75],[305,101],[283,114],[261,101],
-    [327,62],[349,75],[349,101],[327,114],[371,62],[393,75],
-    [393,101],[371,114],[283,142],[305,155],[327,142],[349,155]
-  ].map(([x,y]) => [x + (x-261)*.45, y + (y-62)*.23 - 13]);
-  const chain = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[2,6],[6,7],[7,8],[8,9],[9,3],[7,10],[10,11],[11,12],[12,13],[13,8],[4,14],[14,15],[15,16],[16,9],[16,17]];
+  // Seven complete regular hexagons: central cell plus six neighbours.
+  // Shared vertices and edges are counted once: 24 molecules, 30 edges.
+  const vertices = [[1.0, 0.0], [0.5, 0.8660254], [-0.5, 0.8660254], [-1.0, 0.0], [-0.5, -0.8660254], [0.5, -0.8660254], [2.5, 0.8660254], [2.0, 1.7320508], [1.0, 1.7320508], [2.0, -0.0], [0.5, 2.5980762], [-0.5, 2.5980762], [-1.0, 1.7320508], [-2.0, 1.7320508], [-2.5, 0.8660254], [-2.0, 0.0], [-2.5, -0.8660254], [-2.0, -1.7320508], [-1.0, -1.7320508], [1.0, -1.7320508], [-0.5, -2.5980762], [0.5, -2.5980762], [2.5, -0.8660254], [2.0, -1.7320508]];
+  const rings = [[0, 1, 2, 3, 4, 5], [6, 7, 8, 1, 0, 9], [8, 10, 11, 12, 2, 1], [2, 12, 13, 14, 15, 3], [4, 3, 15, 16, 17, 18], [19, 5, 4, 18, 20, 21], [22, 9, 0, 5, 19, 23]];
+  const chain = [[0, 1], [0, 5], [0, 9], [1, 2], [1, 8], [2, 3], [2, 12], [3, 4], [3, 15], [4, 5], [4, 18], [5, 19], [6, 7], [6, 9], [7, 8], [8, 10], [9, 22], [10, 11], [11, 12], [12, 13], [13, 14], [14, 15], [15, 16], [16, 17], [17, 18], [18, 20], [19, 21], [19, 23], [20, 21], [22, 23]];
+  const N=vertices.length;
+  const mapCrystal=(cx,cy,scale)=>vertices.map(([x,y])=>[cx+x*scale,cy+y*scale]);
+  const crystal=mapCrystal(362.5,111.5,26);
+  // The compact liquid is centred on the same point. Each molecule stays near
+  // its own future site; asymmetric offsets make the arrangement irregular.
+  const localLiquid=(cx,cy,scale)=>vertices.map(([x,y],i)=>[
+    cx+x*scale*.79+Math.sin(i*2.39+.5)*3.1*scale/26,
+    cy+y*scale*.79+Math.cos(i*1.83+.9)*3.1*scale/26
+  ]);
+  const liquid=localLiquid(362.5,111.5,26);
+  // A vertex belongs to the first complete cell that uses it.
+  const firstRing=vertices.map((_,i)=>rings.findIndex(r=>r.includes(i)));
   const drawNode = (parent, tag, attrs) => {
     const node = document.createElementNS(svgNS, tag);
     for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
@@ -279,26 +355,52 @@
   };
   const dots = liquid.map(() => drawNode(get('molecules'),'circle',{r:5.7,fill:'#167783',stroke:'#0b4d57','stroke-width':1.2}));
   const links = chain.map(() => drawNode(get('crystal-lines'),'line',{}));
-  const floatLiquid = [[110,102],[153,121],[132,150],[157,178],[132,205],
-    [369,105],[399,124],[356,143],[388,171],[363,196],[402,201],
-    [188,213],[231,211],[275,212],[321,210]];
-  const floatSolid = crystal.map(([x,y]) => [198 + (x-261)*.51, 91 + (y-49)*.63]);
-  const freeDots = floatLiquid.map(() => drawNode(get('floating-liquid'),'circle',{r:6,fill:'#063e51',stroke:'#e2f6fa','stroke-width':1.3}));
-  const fixedDots = floatSolid.map(() => drawNode(get('floating-solid'),'circle',{r:4.7,fill:'#0e5265',stroke:'#f6feff','stroke-width':.85}));
+  // Same symbols for water and ice. Two views use different magnifications,
+  // but the scale is identical for liquid and solid inside each comparison.
+  const floatLiquid = [];
+  for (let row=0; row<8; row++) {
+    for (let col=0; col<18; col++) {
+      const x=88+col*20+(row%2)*7+3*Math.sin(row*7+col*2.7);
+      const y=88+row*18+2.8*Math.cos(col*2.1+row);
+      const left=70+(y-35)*32/177, right=450-(y-35)*32/177;
+      if(x<left+12||x>right-12||y>217) continue;
+      if(x>165&&x<347&&y<201) continue;
+      floatLiquid.push([x,y]);
+    }
+  }
+  const floatSolid = mapCrystal(247,126,19.5);
+  const floatDotAttrs={r:4.1,fill:'#155a72',stroke:'#e6f9ff','stroke-width':.85};
+  const freeDots = floatLiquid.map(() => drawNode(get('floating-liquid'),'circle',floatDotAttrs));
+  const fixedDots = floatSolid.map(() => drawNode(get('floating-solid'),'circle',floatDotAttrs));
   const floatLinks = chain.map(() => drawNode(get('floating-bonds'),'line',{}));
+  // Equal count, equal symbol radius and identical magnification in both lenses.
+  const lensLiquid=localLiquid(120,99,26);
+  const lensSolid=mapCrystal(120,99,26);
+  const lensAttrs={r:5.7,fill:'#155a72',stroke:'#f5fcff','stroke-width':1};
+  const lensMoving = lensLiquid.map(()=>drawNode(get('lens-liquid'),'circle',lensAttrs));
+  const lensFixed = lensSolid.map(()=>drawNode(get('lens-solid'),'circle',lensAttrs));
+  const lensLinks = chain.map(()=>drawNode(get('lens-bonds'),'line',{}));
   const state = {position:0, stage:0, fraction:0, lesson:0, paused:false, frame:0, time:0, section:'lab'};
   const controls = get('cooling');
   const motionButtons = [get('motion'), get('float-motion')];
   const next = get('next');
   const format = new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
   get('download').hidden = location.protocol === 'file:';
+  get('download').href = location.href;
 
-  function moleculePosition([x,y], i, time, frozen, amplitude) {
-    if (frozen) return [x + 1.35*Math.sin(time*8 + i*1.6), y + 1.35*Math.cos(time*7 + i*2.3)];
-    return [
-      x + amplitude*(.78*Math.sin(time*(1.3+i%5*.23)+i*1.65) + .22*Math.cos(time*.9+i)),
-      y + amplitude*(.78*Math.cos(time*(1.5+i%4*.19)+i*2.3) + .22*Math.sin(time*.7+i))
-    ];
+  // Bounded local animation: the liquid stays in a compact, stable region.
+  // No particle is sent to a distant queue or moved across the whole model.
+  function localMotion(origin,i,time,amplitude){
+    if(time===null)return origin;
+    return [origin[0]+amplitude*(.7*Math.sin(time*(1.3+i%5*.21)+i*1.65)+.3*Math.cos(time*.7+i)),
+            origin[1]+amplitude*(.7*Math.cos(time*(1.5+i%4*.19)+i*2.3)+.3*Math.sin(time*.8+i))];
+  }
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v);};
+  let visualFraction=0, lastFrame=null;
+  function smallMotion([x,y],i,time,amplitude){
+    if(time===null)return [x,y];
+    return [x+amplitude*Math.sin(time*(1.15+i%5*.17)+i*1.65),y+amplitude*Math.cos(time*(1.35+i%4*.19)+i*2.3)];
   }
   function drawPoints(nodes, points) {
     nodes.forEach((node,i) => {
@@ -319,23 +421,45 @@
     });
   }
   function renderModel(time = null) {
-    const frozenCount = state.fraction === 0 ? 0 : state.fraction === 1 ? dots.length
-      : Math.min(dots.length - 1, Math.max(1, Math.round(dots.length * state.fraction)));
-    const points = liquid.map(([x,y], i) => {
-      const frozen = i < frozenCount;
-      const shift = frozenCount === 0 ? 0 : 44 * Math.min((frozenCount + 3) / 9, 1);
-      const origin = frozen ? crystal[i] : [x+shift,y];
-      return time === null ? origin : moleculePosition(origin,i,time,frozen,17);
+    // The animation catches up gently when a temperature button is pressed.
+    if(time===null || state.paused || reducedMotion.matches){visualFraction=state.fraction;lastFrame=null;}
+    else {
+      const dt=lastFrame===null?0:Math.min(.05,Math.max(0,time-lastFrame));
+      lastFrame=time;
+      visualFraction+=(state.fraction-visualFraction)*Math.min(1,dt*11);
+      if(Math.abs(state.fraction-visualFraction)<.001)visualFraction=state.fraction;
+    }
+    const f=visualFraction;
+    const amplitude=2.1+2.7*(1-Math.min(1,state.position/20));
+    const progress=firstRing.map(r=>smooth(f*7-r));
+    const points=liquid.map((origin,i)=>{
+      const k=progress[i];
+      const m=localMotion(origin,i,time,amplitude*(1-k));
+      return [m[0]*(1-k)+crystal[i][0]*k,m[1]*(1-k)+crystal[i][1]*k];
     });
     drawPoints(dots,points);
-    drawBonds(links,points,frozenCount);
+    // Show an edge only when it belongs to a fully closed, completed hexagon.
+    const complete=rings.filter(r=>r.every(i=>progress[i]>=.9999));
+    const visible=new Set(complete.flatMap(r=>r.map((a,k)=>[a,r[(k+1)%6]].sort((a,b)=>a-b).join(','))));
+    chain.forEach(([a,b],i)=>{
+      const l=links[i];l.setAttribute('visibility',visible.has([a,b].join(','))?'visible':'hidden');
+      l.setAttribute('x1',points[a][0]);l.setAttribute('y1',points[a][1]);l.setAttribute('x2',points[b][0]);l.setAttribute('y2',points[b][1]);
+    });
+    // Stable reference for liquid, with centred expansion of the current area.
+    const w=128+22*f,h=134+22*f;
+    const current=get('molecular-area');
+    current.setAttribute('x',362.5-w/2);current.setAttribute('y',111.5-h/2);
+    current.setAttribute('width',w);current.setAttribute('height',h);
+    get('liquid-outline').setAttribute('visibility',f>.02?'visible':'hidden');
   }
   function renderFloat(time = null) {
-    const moving = time === null ? floatLiquid : floatLiquid.map((point,i) => moleculePosition(point,i,time,false,i >= 11 ? 9 : 13));
-    const vibrating = time === null ? floatSolid : floatSolid.map((point,i) => moleculePosition(point,i,time,true,0));
+    const moving = floatLiquid.map((point,i) => smallMotion(point,i,time,3.8));
     drawPoints(freeDots,moving);
-    drawPoints(fixedDots,vibrating);
-    drawBonds(floatLinks,vibrating,fixedDots.length);
+    drawPoints(fixedDots,floatSolid);
+    drawBonds(floatLinks,floatSolid,fixedDots.length);
+    drawPoints(lensMoving,lensLiquid.map((p,i)=>localMotion(p,i,time,3.8)));
+    drawPoints(lensFixed,lensSolid);
+    drawBonds(lensLinks,lensSolid,lensFixed.length);
   }
 
   function render(position, announce) {
@@ -347,22 +471,22 @@
     const celsius = (temperature > 0 ? '+' : temperature < 0 ? '−' : '') + format.format(Math.abs(temperature)) + ' °C';
     const phase = ['Acqua liquida','Acqua liquida','Acqua liquida a 0 °C','Congelamento','Ghiaccio'][stage];
     let observation = 'Le molecole sono vicine e possono spostarsi le une rispetto alle altre.';
-    if (stage === 1) observation = 'L’acqua si raffredda e resta liquida.';
+    if (stage === 1) observation = 'L’acqua si raffredda e resta liquida. Le molecole continuano a spostarsi.';
     if (stage === 2) observation = 'L’acqua è a 0 °C ed è ancora liquida.';
     if (stage === 3) observation = [
-      'A 0 °C coesistono acqua liquida e ghiaccio. Nel ghiaccio le molecole formano un reticolo aperto.',
-      'Il campione occupa più spazio. Confronta il livello e le due barre.',
+      'A 0 °C l’acqua comincia a congelare. Le molecole si organizzano in una struttura ordinata e più aperta, chiamata reticolo cristallino.',
+      'Mentre si forma il ghiaccio, aumenta il volume: la stessa quantità d’acqua occupa più spazio.',
       'La stessa massa occupa più volume. Per questo la densità diminuisce.'
     ][lesson];
-    if (stage === 4) observation = 'Le stesse molecole formano un reticolo più aperto. Nel ghiaccio vibrano intorno alle loro posizioni.';
+    if (stage === 4) observation = 'Nel ghiaccio le molecole formano un reticolo cristallino aperto. La stessa massa occupa più spazio rispetto all’acqua liquida.';
 
     get('temperature').textContent = celsius;
     get('phase').textContent = phase;
     get('observation').textContent = observation;
     get('sample-desc').textContent = stage < 3
-      ? 'Il recipiente contiene acqua liquida. Nel modello le molecole sono ravvicinate e disposte in modo irregolare.'
+      ? 'Il recipiente contiene acqua liquida. Le molecole sono vicine e disposte in modo irregolare.'
       : stage === 3
-        ? 'Compaiono zone di ghiaccio con molecole ordinate in un reticolo aperto, accanto a zone liquide. Il livello sale.'
+        ? 'Durante il congelamento le molecole formano un reticolo cristallino aperto. Il campione occupa più spazio.'
         : 'Il campione è solido e occupa più spazio di prima. Le stesse molecole formano un reticolo aperto.';
     get('reference').hidden = !(stage === 4 || (stage === 3 && lesson >= 1));
     get('evidence').hidden = get('reference').hidden;
@@ -390,7 +514,7 @@
     get('volume-now').textContent = stage === 4 ? 'Ora · ghiaccio' : 'Ora · durante';
     get('volume-extra').style.width = (100 * .09 * fraction / 1.09) + '%';
     get('volume-key').textContent = stage === 4 ? 'In arancione il volume in più: circa il 9%.' : 'In arancione il volume in più, mentre l’acqua congela.';
-    renderModel(reducedMotion.matches ? null : state.time);
+    renderModel(reducedMotion.matches || state.paused ? null : state.time);
 
     controls.value = 40-position;
     controls.setAttribute('aria-valuetext',celsius + ', ' + phase);
@@ -410,6 +534,7 @@
   }
   function syncMotion() {
     cancelAnimationFrame(state.frame);
+    lastFrame=null;
     const reduce = reducedMotion.matches;
     motionButtons.forEach(button => {
       button.hidden = reduce;
@@ -444,6 +569,7 @@
     syncMotion();
   }
   function startPrediction() {
+    get('prediction-feedback').hidden = true;
     get('predict-title').textContent = 'Che cosa farà il cubetto?';
     get('prediction-prompt').hidden = false;
     get('prediction-choices').hidden = false;
@@ -458,13 +584,14 @@
     goTo('predict',get('predict-title'));
   }
   get('see-cube').addEventListener('click', () => {
+    get('prediction-feedback').hidden = true;
     get('predict-title').textContent = 'Il cubetto nell’acqua';
     get('prediction-prompt').hidden = true;
     get('prediction-choices').hidden = true;
     get('reveal').hidden = true;
     get('result').hidden = false;
     get('result-title').hidden = true;
-    renderFloat(reducedMotion.matches ? null : state.time);
+    renderFloat(reducedMotion.matches || state.paused ? null : state.time);
     goTo('predict',get('predict-title'));
   });
   next.addEventListener('click', () => {
@@ -482,10 +609,14 @@
     get('reveal').disabled = false;
   }));
   get('reveal').addEventListener('click', () => {
+    const chosen=choices.find(button=>button.getAttribute('aria-pressed')==='true');
+    const right=chosen?.textContent.trim()==='Galleggia';
+    get('prediction-feedback').textContent=right?'La tua previsione è confermata: il cubetto galleggia.':'Avevi previsto che affondasse. Osserva invece: una parte del cubetto resta fuori dall’acqua.';
+    get('prediction-feedback').hidden=false;
     choices.forEach(button => button.disabled = true);
     get('result').hidden = false;
     get('reveal').hidden = true;
-    renderFloat(reducedMotion.matches ? null : state.time);
+    renderFloat(reducedMotion.matches || state.paused ? null : state.time);
     get('result-title').focus();
     syncMotion();
   });
