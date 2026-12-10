@@ -5,6 +5,11 @@
 .square-recap{width:72px;height:72px}
 .feedback { text-align:left; }
 .feedback p+p { margin-top:.65em; }
+.lesson-link { color:#234a63; text-underline-offset:.2em; font-weight:650; }
+.lesson-link:focus-visible { outline:3px solid #185b9b; outline-offset:4px; }
+.zenone-picture { display:block; width:min(100%,520px); margin:0; }
+.zenone-picture svg { display:block; width:100%; height:auto; }
+.zenone-picture text { font:600 19px Arial,sans-serif; fill:#253b49; }
 .lamp-pair{display:flex;align-items:center;justify-content:center;gap:clamp(20px,7vw,52px);margin:0;text-align:center}
 .lamp-pair div{display:grid;justify-items:center;gap:12px}
 .bulb{display:block;position:relative;width:54px;height:60px;margin-bottom:8px;border:2px solid #495963;border-radius:48% 48% 45% 45%;background:#eef1f3}
@@ -116,7 +121,7 @@
     #edf4f4;
 }
 </style></head><body>
-<main id="main" aria-labelledby="q"><h1 id="q" tabindex="-1"></h1><div id="visual" class="visual" hidden></div><div id="reply" class="answers" hidden></div><p id="status" class="audio-note" role="status" aria-live="polite" hidden></p></main>
+<main id="main" aria-labelledby="q"><h1 id="q" tabindex="-1"></h1><div id="visual" class="visual" hidden></div><div id="reply" class="answers" hidden></div><p id="status" class="audio-note" role="status" aria-live="polite" hidden></p><a id="lessonLink" class="lesson-link" hidden></a></main>
 <nav class="nav" aria-label="Navigazione"><button id="back" title="Passaggio precedente" aria-label="Passaggio precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="audio" title="Ascolta o ripeti" aria-label="Ascolta o ripeti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id="next" title="Passaggio successivo" aria-label="Passaggio successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></nav>
 <details id="teacher" hidden><summary>Impostazioni del docente</summary><p>Narrazione in italiano con la voce Nicola di <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
 <script>
@@ -240,7 +245,7 @@ const attributes = [
     ['Hanno la stessa lunghezza.', 'Dal centro al bordo, le linee sono tutte lunghe uguali.\nNel poema la sfera è un paragone. Serve a spiegare che l’Essere è uniforme e completo in ogni direzione.']
   ]}
 ];
-const questions=[
+const parmenideQuestions=[
 {id:'q01',q:'Che cosa c’è in questa stanza?',view:'room',hint:'Osserva e nomina gli oggetti.'},
 {id:'q02',q:'Che cosa resta se togliamo tutti gli oggetti?',view:'remove',hint:'Tocca un oggetto per toglierlo. Poi osserva la stanza.'},
 {id:'q03',q:'Una stanza senza mobili è il nulla assoluto?',view:'empty',options:[['Sì','La stanza è vuota di mobili. Guarda le pareti. Ci sono ancora. Il nulla assoluto sarebbe l’assenza di tutto.'],['No','Ci sono ancora le pareti, l’aria e lo spazio. La stanza esiste anche senza mobili.'],['Non saprei','Guarda quello che resta. Vedi le pareti e lo spazio. Quindi la stanza non è il nulla assoluto.']]},
@@ -277,6 +282,45 @@ const questions=[
   ['Perché resta fermo.', 'Restare fermo spiega che cosa vuol dire immobile. Qui ci chiediamo perché l’Essere non può finire. Se finisse, resterebbe il nulla. Ma per Parmenide il nulla non esiste. Ora prova a dirlo con parole tue.']
 ],source:'https://parmenides.com/about_parmenides/ParmenidesPoem.html'}
 ];
+const zenoneQuestions=[
+  {id:'z01',q:'Zenone',text:'Zenone vive a Elea, come Parmenide. Riprende la sua idea dell’Essere immobile. Per difenderla, parte da ciò che vediamo e arriva a una conclusione sorprendente. È un paradosso.'},
+  {id:'z02',title:'La metà',q:'Prima del muro, dove passi?',view:'z-half',options:[
+    ['Per la metà.','Certo. Per arrivare al muro passi per il punto a metà strada.'],
+    ['Arrivo subito al muro.','Puoi arrivarci di seguito. Durante il cammino passi comunque per la metà.']
+  ]},
+  {id:'z03',title:'Dicotomia',q:'Prima della metà, c’è un’altra metà?',view:'z-quarter',options:[
+    ['Sì, più vicina.', 'Puoi dividere ancora in due. Questo si chiama dicotomia. Per Zenone, non trovi mai il primo tratto da percorrere.'],
+    ['No, è l’ultima.', 'Quel tratto ha ancora una metà. Dividerlo in due si chiama dicotomia. Per Zenone, puoi ripetere l’operazione senza mai trovare il primo tratto.']
+  ]},
+  {id:'z04',title:'La partenza',q:'Chi parte più avanti?',view:'z-race-start',options:[
+    ['Achille.', 'Achille corre più veloce. Per questo lascia partire la tartaruga più avanti.'],
+    ['La tartaruga.', 'La tartaruga ha un vantaggio. Achille parte dietro, ma corre più veloce.']
+  ]},
+  {id:'z05',title:'Il vantaggio',q:'Achille arriva al punto di partenza della tartaruga. Lei è ancora lì?',view:'z-race-first',options:[
+    ['È ancora lì.', 'Lo sarebbe se si fosse fermata. Ma la tartaruga avanza mentre Achille corre. Ora è più avanti.'],
+    ['È più avanti.', 'Nel tempo in cui Achille ha raggiunto quel punto, la tartaruga ha fatto altra strada.']
+  ]},
+  {id:'z06',title:'La rincorsa',q:'Al punto seguente, che cosa succede ancora?',view:'z-race-again',options:[
+    ['La tartaruga avanza.', 'Il distacco si accorcia. Eppure, a ogni tappa, la tartaruga è già più avanti. È il paradosso di Zenone.'],
+    ['Achille la raggiunge.', 'Nella gara reale sì. Ma a ogni tappa del ragionamento Achille arriva dove la tartaruga era prima. Intanto lei avanza.']
+  ]},
+  {id:'z07',title:'La fotografia',q:'Quante posizioni mostra una sola foto?',view:'z-arrow-one',options:[
+    ['Una sola.', 'La foto mostra dove si trova la freccia in un istante preciso.'],
+    ['Più di una.', 'Per vederne un’altra serve una seconda foto. Questa ne mostra una sola.']
+  ]},
+  {id:'z08',title:'La freccia',q:'Per Zenone, che cosa fa la freccia in ogni istante?',view:'z-arrow-three',options:[
+    ['Occupa un posto.', 'Per Zenone, in ogni istante la freccia occupa un posto e lì è ferma. Come nasce il movimento da tanti istanti fermi?'],
+    ['Cambia posto.', 'Tra due foto cambia posto. Zenone guarda un istante alla volta. Se lì è sempre ferma, da dove viene il movimento?']
+  ]},
+  {id:'z09',title:'Il paradosso',q:'Perché Zenone racconta queste storie?',options:[
+    ['Per difendere Parmenide.', 'Vediamo il movimento. Zenone lo mette in dubbio con il ragionamento. Così difende Parmenide.'],
+    ['Per spiegare chi vince.', 'Nella vita Achille può raggiungere la tartaruga. La gara serve a mettere in dubbio il movimento e a difendere Parmenide.']
+  ], source:'https://web.calstatela.edu/faculty/hmendel/Ancient%20Mathematics/Philosophical%20Texts/Zeno/Zeno.html', sourceLabel:'Aristotele · Fisica, VI, 9'},
+  {id:'z10',q:'Achille e la tartaruga',view:'z-race-first',text:'Prova a spiegare. Perché la tartaruga è già avanti quando Achille arriva al punto da cui era partita?'}
+];
+const zenoneAudioReady=false;
+const lessonForHash=()=>location.hash==='#zenone'?zenoneQuestions:parmenideQuestions;
+let questions=lessonForHash();
 let index=location.hash==='#attributi'?questions.findIndex(question=>question.id==='attr_poema'):0;
 let answers={}, removed=new Set(), optionsOnly=false, audioOn=false, token=0, currentAudio=null;
 const emptyRoomText='Ci sono ancora le pareti, l’aria e lo spazio.';
@@ -373,6 +417,45 @@ function drawSphere(){
   figure.append(section);
   return figure;
 }
+function drawZenone(view){
+  const picture=node('figure','','zenone-picture');
+  let drawing, label;
+  if(view==='z-half'||view==='z-quarter'){
+    const showQuarter=view==='z-quarter';
+    label=showQuarter?'Prima del muro c’è la metà. Anche il tratto dalla partenza alla metà ha un punto in mezzo.':'Un tratto va dalla partenza al muro. Una tacca segna la metà del percorso.';
+    drawing=`<path d="M38 61H420" fill="none" stroke="#708593" stroke-width="4"/>
+      <path d="M${showQuarter?133:'38'} 61H229" stroke="#28766e" stroke-width="6"/>
+      <path d="M38 51v20m191-20v20m191-31v41" stroke="#294a63" stroke-width="4"/>
+      ${showQuarter?'<path d="M133 50v22" stroke="#28766e" stroke-width="5"/><text x="133" y="38" text-anchor="middle">Ancora metà</text>':''}
+      <text x="38" y="100">Partenza</text><text x="229" y="100" text-anchor="middle">Metà</text><text x="420" y="100" text-anchor="end">Muro</text>`;
+  }else if(view.startsWith('z-race-')){
+    const layout={start:[58,195,null],first:[195,264,195],again:[264,299,264]}[view.slice(7)];
+    const [achille,turtle,previous]=layout;
+    const labels={start:'Alla partenza, Achille è dietro e la tartaruga è avanti.',first:'Achille ha raggiunto il punto da cui è partita la tartaruga. Lei si trova già più avanti.',again:'Achille raggiunge il punto della seconda tappa. La tartaruga si è spostata ancora.'};
+    label=labels[view.slice(7)];
+    drawing=`<path d="M43 54H407m-364 60H407" stroke="#8195a0" stroke-width="2"/>
+      ${previous?`<path d="M${previous} 54v60" stroke="#9b7044" stroke-width="2" stroke-dasharray="5 5"/>`:''}
+      <g transform="translate(${achille} 54)" stroke="#24566f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle cx="4" cy="-39" r="4" fill="#24566f"/><path d="M2-32l-7 12m6-11l7 8 8-4m-15-4l-10 2-4 6m8 3l11 6-7 9m-4-15l-7 10-10 2"/><circle r="4" fill="#24566f"/>
+      </g>
+      <g transform="translate(${turtle} 114)" fill="#28766e">
+        <path d="M-19-9Q-19-26-5-26Q9-26 9-9H-19Zm-1 0-5-5v7h5Zm3 1h5v5h-5Zm16 0h5v5h-5Z"/><circle cx="13" cy="-14" r="5"/><circle r="5"/>
+      </g>
+      <text x="${achille+25}" y="45">Achille</text><text x="${turtle}" y="139" text-anchor="middle">Tartaruga</text>`;
+  }else if(view==='z-arrow-one'||view==='z-arrow-three'){
+    const three=view==='z-arrow-three';
+    label=three?'Tre foto della stessa freccia, in posizioni via via più a destra.':'Una foto mostra la freccia in una sola posizione.';
+    const frames=three?[[14,126,19,1],[157,126,38,2],[300,126,57,3]]:[[104,232,78,1]];
+    drawing=frames.map(([x,width,offset,n])=>{
+      const start=x+offset,end=start+49;
+      return `<rect x="${x}" y="21" width="${width}" height="72" rx="8" fill="#f2f6f7" stroke="#a4b7c0"/>
+        <path d="M${start} 56h49m-9-8l9 8-9 8m-39-8l-6-5m6 5-6 5" fill="none" stroke="#24566f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="${x+width/2}" y="121" text-anchor="middle">Foto ${n}</text>`;
+    }).join('');
+  }else return null;
+  picture.innerHTML=`<svg viewBox="0 0 440 143" role="img" aria-label="${label}">${drawing}</svg>`;
+  return picture;
+}
 function stop(){token++;if(currentAudio){currentAudio.pause();currentAudio=null;}if('speechSynthesis' in window)speechSynthesis.cancel();$('audio').setAttribute('aria-pressed','false');}
 
 function speechBeats(text){
@@ -409,14 +492,16 @@ function playAutomatically(){
 }
 
 function speak(){
+  const isZenone=questions===zenoneQuestions;
+  if(isZenone&&!zenoneAudioReady)return;
   stop();
   const status=$('status'), button=$('audio');
   status.hidden=true;
   audioOn=true;
   const {clip,text}=currentSpeech();
   const request=token;
-  const revision=location.protocol==='file:'?'':'?v=dialogo-parmenide-2';
-  const player=new Audio('assets/audio/nicola/'+clip+'.mp3'+revision);
+  const revision=location.protocol==='file:'?'':isZenone?'?v=zenone-1':'?v=dialogo-parmenide-2';
+  const player=new Audio('assets/audio/'+(isZenone?'elevenlabs/':'nicola/')+clip+'.mp3'+revision);
   currentAudio=player;
 
   function done(){
@@ -462,6 +547,7 @@ function render(focus=true){
   if(question.view==='ball-still')visual.append(image('pallone','single'));
   if(question.view==='lamp')visual.append(drawLamp());
   if(question.view==='sphere')visual.append(drawSphere());
+  if(question.view?.startsWith('z-'))visual.append(drawZenone(question.view));
   const picture=attributeVisual(question.view);
   if(picture)visual.append(picture);
   if(question.chain)visual.append(chain(question.chain));
@@ -503,7 +589,7 @@ function render(focus=true){
     reply.append(feedback,retry);
   }
   if(question.source&&answer!==undefined){
-    const source=node('a','Sulla natura · frammento 8');
+    const source=node('a',question.sourceLabel||'Sulla natura · frammento 8');
     source.href=question.source;
     reply.append(source);
   }
@@ -511,6 +597,13 @@ function render(focus=true){
   reply.hidden=!reply.childElementCount;
   $('back').disabled=index===0;
   $('next').disabled=index===questions.length-1||Boolean(question.options&&answer===undefined)||(question.view==='remove'&&removed.size<3);
+  const isZenone=questions===zenoneQuestions;
+  document.title=(isZenone?'Zenone':'Parmenide')+' – Una domanda alla volta';
+  $('audio').hidden=isZenone&&!zenoneAudioReady;
+  const lessonLink=$('lessonLink');
+  lessonLink.hidden=index!==0&&index!==questions.length-1;
+  lessonLink.textContent=isZenone?'Vai a Parmenide':'Vai a Zenone';
+  lessonLink.href=isZenone?'#parmenide':'#zenone';
   if(focus)$('q').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
@@ -525,5 +618,18 @@ function move(direction){
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('audio').onclick=speak;$('audio').setAttribute('aria-pressed','false');
 /* Il docente può aprire impostazioni con Alt+D oppure aggiungendo #docente all'indirizzo. */
 function teacher(){ $('teacher').hidden=false;$('teacher').open=true;$('teacher').scrollIntoView({block:'end'});}
-window.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='d'){e.preventDefault();teacher();}});if(location.hash==='#docente')teacher();window.addEventListener('hashchange',()=>{if(location.hash==='#docente')teacher();});$('closeTeacher').onclick=()=>{$('teacher').hidden=true;};$('restart').onclick=()=>{stop();index=0;answers={};removed=new Set();optionsOnly=false;audioOn=false;$('teacher').hidden=true;render();};render(false);
+window.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='d'){e.preventDefault();teacher();}});
+if(location.hash==='#docente')teacher();
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#docente'){teacher();return;}
+  stop();
+  questions=lessonForHash();
+  index=location.hash==='#attributi'?questions.findIndex(question=>question.id==='attr_poema'):0;
+  optionsOnly=false;
+  render();
+  if(answers[questions[index].id]===undefined)playAutomatically();
+});
+$('closeTeacher').onclick=()=>{$('teacher').hidden=true;};
+$('restart').onclick=()=>{stop();index=0;answers={};removed=new Set();optionsOnly=false;audioOn=false;$('teacher').hidden=true;render();};
+render(false);
 </script></body></html>
