@@ -316,7 +316,10 @@ const zenoneQuestions=[
     ['Per difendere Parmenide.', 'Vediamo il movimento. Zenone lo mette in dubbio con il ragionamento. Così difende Parmenide.'],
     ['Per spiegare chi vince.', 'Nella vita Achille può raggiungere la tartaruga. La gara serve a mettere in dubbio il movimento e a difendere Parmenide.']
   ], source:'https://web.calstatela.edu/faculty/hmendel/Ancient%20Mathematics/Philosophical%20Texts/Zeno/Zeno.html', sourceLabel:'Aristotele · Fisica, VI, 9'},
-  {id:'z10',q:'Achille e la tartaruga',view:'z-race-first',text:'Prova a spiegare. Perché la tartaruga è già avanti quando Achille arriva al punto da cui era partita?'}
+  {id:'z10',title:'Achille e la tartaruga',q:'Perché la tartaruga è già più avanti?',view:'z-race-first',text:'Achille arriva al punto da cui è partita la tartaruga.',options:[
+    ['Perché avanza mentre Achille corre.', 'Mentre Achille corre, anche la tartaruga va avanti. A ogni tappa del ragionamento, Achille raggiunge un punto che la tartaruga ha già lasciato.'],
+    ['Perché corre più veloce di Achille.', 'Achille è più veloce. La tartaruga parte davanti e continua a muoversi mentre Achille raggiunge il punto da cui lei era partita.']
+  ]}
 ];
 const zenoneAudioReady=false;
 const lessonForHash=()=>location.hash==='#zenone'?zenoneQuestions:parmenideQuestions;
@@ -601,7 +604,8 @@ function render(focus=true){
   document.title=(isZenone?'Zenone':'Parmenide')+' – Una domanda alla volta';
   $('audio').hidden=isZenone&&!zenoneAudioReady;
   const lessonLink=$('lessonLink');
-  lessonLink.hidden=index!==0&&index!==questions.length-1;
+  const atEnd=index===questions.length-1&&(!isZenone||answer!==undefined);
+  lessonLink.hidden=index!==0&&!atEnd;
   lessonLink.textContent=isZenone?'Vai a Parmenide':'Vai a Zenone';
   lessonLink.href=isZenone?'#parmenide':'#zenone';
   if(focus)$('q').focus({preventScroll:true});
