@@ -123,7 +123,7 @@
 </style></head><body>
 <main id="main" aria-labelledby="q"><h1 id="q" tabindex="-1"></h1><div id="visual" class="visual" hidden></div><div id="reply" class="answers" hidden></div><p id="status" class="audio-note" role="status" aria-live="polite" hidden></p><a id="lessonLink" class="lesson-link" hidden></a></main>
 <nav class="nav" aria-label="Navigazione"><button id="back" title="Passaggio precedente" aria-label="Passaggio precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="audio" title="Ascolta o ripeti" aria-label="Ascolta o ripeti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id="next" title="Passaggio successivo" aria-label="Passaggio successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></nav>
-<details id="teacher" hidden><summary>Impostazioni del docente</summary><p>Narrazione in italiano con la voce Nicola di <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
+<details id="teacher" hidden><summary>Impostazioni del docente</summary><p id="parmenideVoice">Narrazione in italiano con la voce Nicola di <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>.</p><p id="zenoneVoice" hidden>Narrazione in italiano con la voce Enea di <a href="https://elevenlabs.io/">elevenlabs.io</a>.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
 <script>
 'use strict';
 /* Fotografie già presenti nella precedente versione; incorporate per funzionare offline. */
@@ -283,45 +283,44 @@ const parmenideQuestions=[
 ],source:'https://parmenides.com/about_parmenides/ParmenidesPoem.html'}
 ];
 const zenoneQuestions=[
-  {id:'z01',q:'Zenone',text:'Zenone vive a Elea, come Parmenide. Riprende la sua idea dell’Essere immobile. Per difenderla, parte da ciò che vediamo e arriva a una conclusione sorprendente. È un paradosso.'},
-  {id:'z02',title:'La metà',q:'Prima del muro, dove passi?',view:'z-half',options:[
-    ['Per la metà.','Certo. Per arrivare al muro passi per il punto a metà strada.'],
-    ['Arrivo subito al muro.','Puoi arrivarci di seguito. Durante il cammino passi comunque per la metà.']
+  {id:'z01',q:'Zenone',spokenTitle:false,text:'Zenone di Elèa difende un’idea di Parmenide. L’Essere è immobile. Immagina di andare verso un muro.'},
+  {id:'z02',title:'La metà',q:'Dove passi prima di arrivare al muro?',view:'z-half',spokenOptions:'Passi per la metà, oppure vai subito al muro?',options:[
+    ['Per la metà.','Sì, passi per la metà. Guarda il tratto che viene prima.'],
+    ['Arrivo subito al muro.','Anche senza fermarti, passi per la metà.']
   ]},
-  {id:'z03',title:'Dicotomia',q:'Prima della metà, c’è un’altra metà?',view:'z-quarter',options:[
-    ['Sì, più vicina.', 'Puoi dividere ancora in due. Questo si chiama dicotomia. Per Zenone, non trovi mai il primo tratto da percorrere.'],
-    ['No, è l’ultima.', 'Quel tratto ha ancora una metà. Dividerlo in due si chiama dicotomia. Per Zenone, puoi ripetere l’operazione senza mai trovare il primo tratto.']
+  {id:'z03',title:'Dicotomia',q:'E prima della metà?',view:'z-quarter',spokenOptions:'C’è un’altra metà, oppure il tratto finisce lì?',options:[
+    ['C’è un’altra metà.', 'Puoi dividere ancora in due. È la dicotomia. Per Zenone, non trovi un primo tratto.'],
+    ['Il tratto finisce lì.', 'Anche questo pezzo si può dividere in due. È la dicotomia. Per Zenone, non trovi un primo tratto.']
   ]},
-  {id:'z04',title:'La partenza',q:'Chi parte più avanti?',view:'z-race-start',options:[
-    ['Achille.', 'Achille corre più veloce. Per questo lascia partire la tartaruga più avanti.'],
-    ['La tartaruga.', 'La tartaruga ha un vantaggio. Achille parte dietro, ma corre più veloce.']
+  {id:'z04',title:'La partenza',q:'Chi parte avanti?',view:'z-race-start',text:'Ora immagina la gara tra Achille e la tartaruga.',spokenOptions:'Achille, oppure la tartaruga?',options:[
+    ['Achille.', 'Achille è più veloce, ma dà un vantaggio alla tartaruga.'],
+    ['La tartaruga.', 'La tartaruga parte in vantaggio. Achille corre più veloce.']
   ]},
-  {id:'z05',title:'Il vantaggio',q:'Achille arriva al punto di partenza della tartaruga. Lei è ancora lì?',view:'z-race-first',options:[
-    ['È ancora lì.', 'Lo sarebbe se si fosse fermata. Ma la tartaruga avanza mentre Achille corre. Ora è più avanti.'],
-    ['È più avanti.', 'Nel tempo in cui Achille ha raggiunto quel punto, la tartaruga ha fatto altra strada.']
+  {id:'z05',title:'Il vantaggio',q:'Dov’è la tartaruga?',view:'z-race-first',text:'Achille arriva dove era partita la tartaruga.',spokenOptions:'È ancora lì, oppure è già più avanti?',options:[
+    ['È ancora lì.', 'Sarebbe lì se si fosse fermata. Invece avanza.'],
+    ['È più avanti.', 'Mentre Achille corre, anche la tartaruga va avanti.']
   ]},
-  {id:'z06',title:'La rincorsa',q:'Al punto seguente, che cosa succede ancora?',view:'z-race-again',options:[
-    ['La tartaruga avanza.', 'Il distacco si accorcia. Eppure, a ogni tappa, la tartaruga è già più avanti. È il paradosso di Zenone.'],
-    ['Achille la raggiunge.', 'Nella gara reale sì. Ma a ogni tappa del ragionamento Achille arriva dove la tartaruga era prima. Intanto lei avanza.']
+  {id:'z06',title:'La rincorsa',q:'E alla tappa seguente?',view:'z-race-again',spokenOptions:'Achille la raggiunge, oppure la tartaruga avanza ancora?',options:[
+    ['Achille la raggiunge.', 'Nella gara sì. Ma a ogni tappa Achille arriva dove lei era prima.'],
+    ['La tartaruga avanza.', 'Il distacco si accorcia. Eppure, a ogni tappa, lei è già più avanti.']
   ]},
-  {id:'z07',title:'La fotografia',q:'Quante posizioni della freccia mostra una sola foto?',view:'z-arrow-one',options:[
-    ['Una sola.', 'La foto mostra dove si trova la freccia in un istante preciso.'],
-    ['Più di una.', 'In questa foto la freccia è in una sola posizione. Per vederla in un’altra posizione serve una seconda foto.']
+  {id:'z07',title:'La fotografia',q:'Quante posizioni della freccia vedi in una foto?',view:'z-arrow-one',text:'Ora immagina di fotografare una freccia in volo.',spokenOptions:'Una sola, oppure più di una?',options:[
+    ['Una sola.', 'La foto mostra la freccia in un solo istante.'],
+    ['Più di una.', 'In questa foto la freccia occupa un solo posto. Per vedere un’altra posizione serve una seconda foto.']
   ]},
-  {id:'z08',title:'La freccia',q:'Per Zenone, che cosa fa la freccia in ogni istante?',view:'z-arrow-three',options:[
-    ['Occupa un posto.', 'Per Zenone, in ogni istante la freccia occupa un posto e lì è ferma. Come nasce il movimento da tanti istanti fermi?'],
-    ['Cambia posto.', 'Tra due foto cambia posto. Zenone guarda un istante alla volta. Se lì è sempre ferma, da dove viene il movimento?']
+  {id:'z08',title:'La freccia',q:'Per Zenone, che cosa fa la freccia in un solo istante?',view:'z-arrow-three',spokenOptions:'Si muove, oppure è ferma?',options:[
+    ['Si muove.', 'Tra due foto cambia posto. In un istante, per Zenone è ferma.'],
+    ['È ferma.', 'Per Zenone è ferma in ogni istante. Come nasce allora il movimento?']
   ]},
-  {id:'z09',title:'Il paradosso',q:'Perché Zenone racconta queste storie?',options:[
-    ['Per difendere Parmenide.', 'Vediamo il movimento. Zenone lo mette in dubbio con il ragionamento. Così difende Parmenide.'],
-    ['Per spiegare chi vince.', 'Nella vita Achille può raggiungere la tartaruga. La gara serve a mettere in dubbio il movimento e a difendere Parmenide.']
+  {id:'z09',title:'Il paradosso',q:'Perché Zenone usa i paradossi?',spokenOptions:'Per dire chi vince, oppure per difendere Parmenide?',options:[
+    ['Per dire chi vince.', 'La gara è un esempio per mettere in dubbio il movimento.'],
+    ['Per difendere Parmenide.', 'Così difende Parmenide. Vediamo il movimento, ma il ragionamento lo mette in dubbio.']
   ], source:'https://web.calstatela.edu/faculty/hmendel/Ancient%20Mathematics/Philosophical%20Texts/Zeno/Zeno.html', sourceLabel:'Aristotele · Fisica, VI, 9'},
-  {id:'z10',title:'Achille e la tartaruga',q:'Perché la tartaruga è già più avanti?',view:'z-race-first',text:'Achille arriva al punto da cui è partita la tartaruga.',options:[
-    ['Perché avanza mentre Achille corre.', 'Mentre Achille corre, anche la tartaruga va avanti. A ogni tappa del ragionamento, Achille raggiunge un punto che la tartaruga ha già lasciato.'],
-    ['Perché corre più veloce di Achille.', 'Achille è più veloce. La tartaruga parte davanti e continua a muoversi mentre Achille raggiunge il punto da cui lei era partita.']
+  {id:'z10',title:'Achille e la tartaruga',q:'Perché la tartaruga è già avanti?',view:'z-race-first',text:'Achille arriva dove era partita la tartaruga.',spokenOptions:'Perché si sposta mentre Achille corre, oppure perché è più veloce?',options:[
+    ['Si sposta mentre Achille corre.', 'Anche la tartaruga avanza. Per Zenone accade a ogni tappa.'],
+    ['Corre più veloce di Achille.', 'Achille è più veloce. Ma mentre raggiunge ogni tappa, la tartaruga fa altra strada.']
   ]}
 ];
-const zenoneAudioReady=false;
 const lessonForHash=()=>location.hash==='#zenone'?zenoneQuestions:parmenideQuestions;
 let questions=lessonForHash();
 let index=location.hash==='#attributi'?questions.findIndex(question=>question.id==='attr_poema'):0;
@@ -476,7 +475,7 @@ function currentSpeech(){
   if(question.view==='remove'&&removed.size===3)return recording(question.id+'_vuota',speechBeats(emptyRoomText));
   const prompt=/[.!?]$/.test(question.q)?question.q:question.q+'.';
   if(question.options?.length){
-    const choices=(question.audioOptions||question.options.map(([label])=>label)).map((label,i)=>{
+    const choices=question.spokenOptions?[{text:question.spokenOptions,pause_ms:0}]:(question.audioOptions||question.options.map(([label])=>label)).map((label,i)=>{
       const option=label.replace(/[.!?…]+$/u,'');
       const text=i?'Oppure '+option[0].toLocaleLowerCase('it-IT')+option.slice(1)+'?':option+'?';
       return {text,pause_ms:460};
@@ -486,7 +485,7 @@ function currentSpeech(){
     return recording(question.id,[...intro,{text:prompt,pause_ms:700},...choices]);
   }
   const readSteps=steps=>(steps||[]).map(step=>step.type==='concept'||step.label==='ETERNO'?step.label+'. '+step.text:step.text);
-  return recording(question.id,[prompt,...readSteps(question.chain),...readSteps(question.branch),question.text,question.hint]
+  return recording(question.id,[question.spokenTitle===false?'':prompt,...readSteps(question.chain),...readSteps(question.branch),question.text,question.hint]
     .filter(Boolean).flatMap(speechBeats));
 }
 
@@ -496,14 +495,13 @@ function playAutomatically(){
 
 function speak(){
   const isZenone=questions===zenoneQuestions;
-  if(isZenone&&!zenoneAudioReady)return;
   stop();
   const status=$('status'), button=$('audio');
   status.hidden=true;
   audioOn=true;
   const {clip,text}=currentSpeech();
   const request=token;
-  const revision=location.protocol==='file:'?'':isZenone?'?v=zenone-1':'?v=dialogo-parmenide-2';
+  const revision=location.protocol==='file:'?'':isZenone?'?v=enea-1':'?v=dialogo-parmenide-2';
   const player=new Audio('assets/audio/'+(isZenone?'elevenlabs/':'nicola/')+clip+'.mp3'+revision);
   currentAudio=player;
 
@@ -515,7 +513,7 @@ function speak(){
     if(token!==request||currentAudio!==player)return;
     currentAudio=null;
     player.pause();
-    const voice=window.speechSynthesis?.getVoices().find(item=>item.localService&&/^it([-_]|$)/i.test(item.lang));
+    const voice=isZenone?undefined:window.speechSynthesis?.getVoices().find(item=>item.localService&&/^it([-_]|$)/i.test(item.lang));
     if(!voice){
       done();
       status.textContent='Audio non disponibile. Puoi leggere e continuare.';
@@ -601,8 +599,9 @@ function render(focus=true){
   $('back').disabled=index===0;
   $('next').disabled=index===questions.length-1||Boolean(question.options&&answer===undefined)||(question.view==='remove'&&removed.size<3);
   const isZenone=questions===zenoneQuestions;
-  document.title=(isZenone?'Zenone':'Parmenide')+' – Una domanda alla volta';
-  $('audio').hidden=isZenone&&!zenoneAudioReady;
+  document.title=isZenone?'Zenone – Una domanda alla volta · Audio elevenlabs.io':'Parmenide – Una domanda alla volta';
+  $('parmenideVoice').hidden=isZenone;
+  $('zenoneVoice').hidden=!isZenone;
   const lessonLink=$('lessonLink');
   const atEnd=index===questions.length-1&&(!isZenone||answer!==undefined);
   lessonLink.hidden=index!==0&&!atEnd;
