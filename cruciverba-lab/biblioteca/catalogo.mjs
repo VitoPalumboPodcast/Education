@@ -1,4 +1,4 @@
-import { printPuzzle, renderPuzzle } from './griglia.mjs';
+import { printPuzzle, renderPuzzle } from './griglia.mjs?v=e1a3694';
 
 const byId = id => document.getElementById(id);
 const year = byId('year');

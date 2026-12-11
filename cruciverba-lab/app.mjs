@@ -1,4 +1,4 @@
-import { printPuzzle, renderPuzzle } from './biblioteca/griglia.mjs';
+import { printPuzzle, renderPuzzle } from './biblioteca/griglia.mjs?v=e1a3694';
 import { buildCrossword, parseEntries } from './crossword.mjs';
 import { extractEntries, markdownText, readEntryMarkdown } from './material.mjs';
 
