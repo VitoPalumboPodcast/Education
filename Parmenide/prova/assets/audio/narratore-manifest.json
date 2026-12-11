@@ -1,0 +1,114 @@
+{
+  "q11": {
+    "clip": "q11",
+    "question": "q11",
+    "segments": [
+      {
+        "text": "Supponiamo che l’Essere sia nato.",
+        "pause_ms": 420
+      },
+      {
+        "text": "Da dove potrebbe nascere?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Da qualcosa che esiste già, oppure dal nulla?",
+        "pause_ms": 0
+      }
+    ],
+    "text": "Supponiamo che l’Essere sia nato. Da dove potrebbe nascere? Da qualcosa che esiste già, oppure dal nulla?",
+    "file": "assets/audio/narratore/q11.mp3",
+    "duration_ms": 8184
+  },
+  "q11_opzioni": {
+    "clip": "q11_opzioni",
+    "question": "q11",
+    "segments": [
+      {
+        "text": "Da qualcosa che esiste già, oppure dal nulla?",
+        "pause_ms": 0
+      }
+    ],
+    "text": "Da qualcosa che esiste già, oppure dal nulla?",
+    "file": "assets/audio/narratore/q11_opzioni.mp3",
+    "duration_ms": 3135
+  },
+  "q11_r1": {
+    "clip": "q11_r1",
+    "question": "q11",
+    "segments": [
+      {
+        "text": "Partiamo da qualcosa che esiste già. Vediamo dove ci porta questa ipotesi.",
+        "pause_ms": 470
+      }
+    ],
+    "text": "Partiamo da qualcosa che esiste già. Vediamo dove ci porta questa ipotesi.",
+    "file": "assets/audio/narratore/q11_r1.mp3",
+    "duration_ms": 5146
+  },
+  "q11_r2": {
+    "clip": "q11_r2",
+    "question": "q11",
+    "segments": [
+      {
+        "text": "Anche il nulla è un’ipotesi da esaminare. Prima vediamo che cosa succede se esiste già qualcosa. Poi torniamo al nulla.",
+        "pause_ms": 470
+      }
+    ],
+    "text": "Anche il nulla è un’ipotesi da esaminare. Prima vediamo che cosa succede se esiste già qualcosa. Poi torniamo al nulla.",
+    "file": "assets/audio/narratore/q11_r2.mp3",
+    "duration_ms": 7549
+  },
+  "qmetodo": {
+    "clip": "qmetodo",
+    "question": "qmetodo",
+    "segments": [
+      {
+        "text": "I quattro lati li vedi subito. Il confronto con il triangolo ci serve per imparare un metodo. Proviamo un’ipotesi e vediamo che cosa succede.",
+        "pause_ms": 0
+      }
+    ],
+    "text": "I quattro lati li vedi subito. Il confronto con il triangolo ci serve per imparare un metodo. Proviamo un’ipotesi e vediamo che cosa succede.",
+    "file": "assets/audio/narratore/qmetodo.mp3",
+    "duration_ms": 9326
+  },
+  "zmuro": {
+    "clip": "zmuro",
+    "question": "zmuro",
+    "segments": [
+      {
+        "text": "Nella realtà arrivi al muro. Zenone chiede come fai a percorrere un tratto che puoi sempre dividere in altri due.",
+        "pause_ms": 0
+      }
+    ],
+    "text": "Nella realtà arrivi al muro. Zenone chiede come fai a percorrere un tratto che puoi sempre dividere in altri due.",
+    "file": "assets/audio/narratore/zmuro.mp3",
+    "duration_ms": 6426
+  },
+  "zsorpasso": {
+    "clip": "zsorpasso",
+    "question": "zsorpasso",
+    "segments": [
+      {
+        "text": "Achille è più veloce. Nella gara raggiunge la tartaruga. A ogni tappa il distacco si riduce. Tempi sempre più brevi possono stare in un tempo totale finito.",
+        "pause_ms": 0
+      }
+    ],
+    "text": "Achille è più veloce. Nella gara raggiunge la tartaruga. A ogni tappa il distacco si riduce. Tempi sempre più brevi possono stare in un tempo totale finito.",
+    "file": "assets/audio/narratore/zsorpasso.mp3",
+    "duration_ms": 10240
+  },
+  "zvolo": {
+    "clip": "zvolo",
+    "question": "zvolo",
+    "segments": [
+      {
+        "text": "La freccia si muove. Una foto mostra dove si trova in un istante. Due foto mostrano che la sua posizione è cambiata.",
+        "pause_ms": 0
+      }
+    ],
+    "text": "La freccia si muove. Una foto mostra dove si trova in un istante. Due foto mostrano che la sua posizione è cambiata.",
+    "file": "assets/audio/narratore/zvolo.mp3",
+    "duration_ms": 8255
+  }
+}
