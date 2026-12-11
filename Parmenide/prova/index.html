@@ -2,7 +2,9 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Parmenide – Una domanda alla volta</title>
 <style>
 *{box-sizing:border-box}html{background:#fff;color:#202b35;font:100%/1.45 Arial,Verdana,sans-serif}body{margin:0}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #185b9b;outline-offset:4px}button:disabled{opacity:.3;cursor:default}main{max-width:950px;margin:auto;padding:clamp(16px,4vw,48px) 20px 10px;min-height:calc(100dvh - 105px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,3vw,30px)}h1{font-size:clamp(1.7rem,4.7vw,3rem);line-height:1.2;max-width:24ch;text-align:center;margin:0;text-wrap:balance}p{margin:0}.lead{font-size:clamp(1.15rem,2.7vw,1.65rem);max-width:36ch;text-align:center}.visual{width:min(100%,630px);display:grid;place-items:center;gap:12px}.single{width:min(55%,220px);height:clamp(100px,20vw,200px);object-fit:contain}.answers{display:grid;gap:12px;width:min(100%,690px)}.answers button{font-size:clamp(1.12rem,2.9vw,1.55rem);text-align:left;padding:14px 20px;border:1.5px solid #aebac5;border-radius:12px;background:white;min-height:54px}.answers button:hover{background:#eef4f8;border-color:#416580}.chain{width:min(100%,660px);display:grid;gap:7px}.step{border-left:5px solid #81909c;border-radius:8px;padding:10px 14px;background:#f4f5f6;font-size:clamp(1.05rem,2.5vw,1.4rem);line-height:1.35}.step b{display:block;font-size:.78em;margin-bottom:3px}.hyp{background:#fff4d5;border-color:#a47b10}.rule{background:#e8f2fa;border-color:#376c92}.conflict{background:#fcece8;border-color:#a54035}.conclusion{background:#eaf5ed;border-color:#47805a}.concept{background:#f1eafa;border-color:#79599b}.arrow{text-align:center;font-size:20px;line-height:1;color:#64727d}.feedback{max-width:37ch;text-align:center;font-size:clamp(1.2rem,2.9vw,1.8rem);line-height:1.4}.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #edf0f2;display:flex;align-items:center;justify-content:center;gap:clamp(22px,6vw,65px);padding:12px 12px max(12px,env(safe-area-inset-bottom))}.nav button{display:grid;place-items:center;width:58px;height:58px;border:1px solid #bac5cd;border-radius:50%;background:#fff;color:#294a63}.nav button:hover:enabled{background:#edf4f9}.nav svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.motion{display:flex;gap:12px;align-items:center;width:100%;justify-content:center}.position{flex:1;max-width:220px;border-bottom:2px solid #b6c1ca;text-align:center;padding:5px 0;min-height:95px;display:grid;place-items:center}.position img{width:80px;height:80px;object-fit:contain}.position span{font-size:.9rem}.branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.branch .step{font-size:clamp(1rem,2.3vw,1.25rem)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}details{max-width:690px;margin:12px auto;padding:10px 20px;color:#41515d;font-size:.9rem}details summary{cursor:pointer}details label{display:block;margin:10px 0}details button{min-height:44px;background:white;border:1px solid #b2bec7;border-radius:8px;padding:8px}.audio-note{font-size:.95rem;text-align:center;color:#506372;max-width:45ch}@media(max-width:500px){main{justify-content:flex-start;padding-top:24px;min-height:calc(100dvh - 85px)}.nav button{height:50px;width:50px}.branch{gap:6px}.step{padding:9px 10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}[hidden]{display:none!important}
-.square-recap{width:72px;height:72px}
+.shape-comparison{display:flex;justify-content:center;gap:clamp(16px,5vw,36px);width:100%;margin:0;text-align:center}
+.shape-comparison svg{display:block;width:60px;height:52px;margin:0 auto 4px;stroke:#294a63;stroke-width:3;fill:none}
+.shape-comparison span{display:block;font-weight:650}
 .feedback { text-align:left; }
 .feedback p+p { margin-top:.65em; }
 .lesson-link { color:#234a63; text-underline-offset:.2em; font-weight:650; }
@@ -123,7 +125,7 @@
 </style></head><body>
 <main id="main" aria-labelledby="q"><h1 id="q" tabindex="-1"></h1><div id="visual" class="visual" hidden></div><div id="reply" class="answers" hidden></div><p id="status" class="audio-note" role="status" aria-live="polite" hidden></p><a id="lessonLink" class="lesson-link" hidden></a></main>
 <nav class="nav" aria-label="Navigazione"><button id="back" title="Passaggio precedente" aria-label="Passaggio precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="audio" title="Ascolta o ripeti" aria-label="Ascolta o ripeti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id="next" title="Passaggio successivo" aria-label="Passaggio successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></nav>
-<details id="teacher" hidden><summary>Impostazioni del docente</summary><p id="parmenideVoice">Narrazione in italiano con la voce Nicola di <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>.</p><p id="zenoneVoice" hidden>Narrazione in italiano con la voce Enea di <a href="https://elevenlabs.io/">elevenlabs.io</a>.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
+<details id="teacher" hidden><summary>Impostazioni del docente</summary><p id="parmenideVoice">La prima parte è narrata da Enea di <a href="https://elevenlabs.io/">elevenlabs.io</a>. Il resto è narrato da Nicola di <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>.</p><p id="zenoneVoice" hidden>Narrazione in italiano con la voce Enea di <a href="https://elevenlabs.io/">elevenlabs.io</a>.</p><label><input id="auto" type="checkbox" checked> Leggi automaticamente i passaggi dopo il primo ascolto.</label><button id="restart">Ricomincia</button> <button id="closeTeacher">Chiudi impostazioni</button></details>
 <script>
 'use strict';
 /* Fotografie già presenti nella precedente versione; incorporate per funzionare offline. */
@@ -246,16 +248,16 @@ const attributes = [
   ]}
 ];
 const parmenideQuestions=[
-{id:'q01',q:'Che cosa c’è in questa stanza?',view:'room',hint:'Osserva e nomina gli oggetti.'},
-{id:'q02',q:'Che cosa resta se togliamo tutti gli oggetti?',view:'remove',hint:'Tocca un oggetto per toglierlo. Poi osserva la stanza.'},
-{id:'q03',q:'Una stanza senza mobili è il nulla assoluto?',view:'empty',options:[['Sì','La stanza è vuota di mobili. Guarda le pareti. Ci sono ancora. Il nulla assoluto sarebbe l’assenza di tutto.'],['No','Ci sono ancora le pareti, l’aria e lo spazio. La stanza esiste anche senza mobili.'],['Non saprei','Guarda quello che resta. Vedi le pareti e lo spazio. Quindi la stanza non è il nulla assoluto.']]},
-{id:'q04',q:'Che cos’è il nulla assoluto?',text:'È l’assenza di tutto. Nella stanza vuota, invece, ci sono ancora le pareti e lo spazio.'},
-{id:'q05',q:'Che cosa studia Parmenide?',text:'Parmenide chiama «Essere» tutto ciò che esiste. Si chiede se l’Essere abbia avuto un inizio.'},
-{id:'q06',q:'Da quali idee parte Parmenide?',chain:[step('rule','L’ESSERE',P1),step('rule','IL NON ESSERE',P2)],text:'Qui «non Essere» significa che non esiste proprio nulla.'},
-{id:'q07a',q:'Quanti lati ha questa figura?',view:'square',options:[['Tre','Contiamoli. Uno in alto. Uno a destra. Uno in basso. Uno a sinistra. Sono quattro.'],['Quattro','In alto, a destra, in basso, a sinistra. Sono quattro.']]},
-{id:'q07',q:'Questa figura può essere un triangolo?',view:'square',chain:[step('rule','REGOLA','Un triangolo ha esattamente tre lati.')],options:[['Sì','Proviamo a immaginare un triangolo. Avrebbe tre lati. Ma qui ne contiamo quattro. Quindi la figura non è un triangolo.'],['No','Un triangolo avrebbe tre lati. Qui ne contiamo quattro. Possiamo scartare l’ipotesi.']]},
-{id:'q08',q:'Come funziona il ragionamento per assurdo?',view:'square-recap',chain:[step('hyp','E SE…?','Se la figura fosse un triangolo, avrebbe tre lati.'),step('conflict','MA…','La figura ha quattro lati.'),step('conclusion','QUINDI…','Non può essere un triangolo.')]},
-{id:'q09',q:'L’Essere può nascere?',text:'Con il quadrato hai provato un’ipotesi. Poi hai contato i lati. Ora facciamo lo stesso con l’Essere.'},
+{id:'q01',voice:'enea',q:'Che cosa c’è in questa stanza?',view:'room'},
+{id:'q02',voice:'enea',q:'Che cosa resta senza gli oggetti?',view:'remove',hint:'Tocca gli oggetti per toglierli.'},
+{id:'q03',voice:'enea',title:'La stanza vuota',q:'La stanza vuota è il nulla assoluto?',view:'empty',spokenOptions:'Sì, no oppure non sei sicuro?',options:[['Sì','Mancano i mobili. Le pareti, però, ci sono.'],['No','Ci sono ancora le pareti. La stanza esiste.'],['Non saprei','Guarda le pareti. Ci sono ancora.']]},
+{id:'q04',voice:'enea',q:'Il nulla assoluto',spokenTitle:false,text:'Il nulla assoluto sarebbe l’assenza di tutto.'},
+{id:'q05',voice:'enea',q:'L’Essere',spokenTitle:false,text:'Parmenide chiama «Essere» tutto ciò che esiste.'},
+{id:'q06',voice:'enea',q:'Essere e nulla',spokenTitle:false,chain:[step('rule','L’ESSERE',P1),step('rule','IL NON ESSERE',P2)],text:'Il non Essere è il nulla assoluto.'},
+{id:'q07a',voice:'enea',title:'I lati',q:'Quanti lati ha questa figura?',view:'square',spokenOptions:'Ne vedi tre oppure quattro?',options:[['Tre','Contali con me. Uno, due, tre, quattro.'],['Quattro','Sì. La figura ha quattro lati.']]},
+{id:'q07',voice:'enea',title:'Le due figure',q:'Questa figura può essere un triangolo?',view:'square',reveal:'shape-comparison',spokenOptions:'Sì oppure no?',options:[['Sì','Se fosse un triangolo avrebbe tre lati. Ma qui ne vedi quattro.'],['No','Un triangolo ha tre lati, e qui ne conti quattro.']]},
+{id:'q08',voice:'enea',q:'Per assurdo',spokenTitle:false,view:'shape-comparison',chain:[step('hyp','IPOTESI','Supponiamo che sia un triangolo.'),step('conflict','CONTRASTO','Dovrebbe avere tre lati. Invece ne ha quattro.'),step('conclusion','CONCLUSIONE','Quindi non può essere un triangolo.')],text:'Scartare così un’ipotesi è ragionare per assurdo.'},
+{id:'q09',voice:'enea',q:'L’Essere può nascere?',text:'Come col quadrato, ora proviamo un’ipotesi sull’Essere.'},
 {id:'q11',title:'La nascita',q:'Da dove potrebbe nascere l’Essere?',text:hyp,audioOptions:['Da qualcosa che esiste già','dal nulla'],options:[['Da qualcosa che esiste già.','Partiamo da qualcosa che esiste già. Vediamo dove ci porta questa ipotesi.'],['Dal nulla.','Anche il nulla è un’ipotesi da esaminare. Prima vediamo che cosa succede se esiste già qualcosa. Poi torniamo al nulla.']]},
 {id:'q12',title:'C’era già',q:'E se l’Essere venisse da qualcosa che c’è già?',options:[['L’Essere c’era già.','Se prima c’era qualcosa, l’Essere c’era già. Quindi non stava nascendo. Ora proviamo a partire dal nulla.'],['L’Essere inizierebbe a esistere.','Se esisteva già qualcosa, l’Essere c’era già. Quindi non stava nascendo. Ora proviamo a partire dal nulla.']]},
 {id:'q13',title:'Dal nulla',q:'Dal nulla può nascere qualcosa?',options:[['Sì','Seguiamo l’ipotesi. Il nulla dovrebbe far nascere qualcosa. Ma per Parmenide il nulla non esiste. Quindi dal nulla non nasce niente.'],['No','Per Parmenide il nulla non esiste. Quindi non può dare origine a qualcosa. Scartiamo anche questa ipotesi.']]},
@@ -397,7 +399,12 @@ function drawRoom(mode){
   room.append(objects);
   return room;
 }
-function drawSquare(compact){const n=node('div','',compact?'square-recap':'single');n.innerHTML='<svg viewBox="0 0 160 160" role="img" aria-label="Figura geometrica con quattro lati uguali" style="width:100%;height:100%;display:block"><rect x="22" y="22" width="116" height="116" rx="0" fill="none" stroke="#294a63" stroke-width="4" stroke-linejoin="miter"/></svg>';return n;}
+function drawSquare(){const n=node('div','','single');n.innerHTML='<svg viewBox="0 0 160 160" role="img" aria-label="Figura geometrica con quattro lati uguali" style="width:100%;height:100%;display:block"><rect x="22" y="22" width="116" height="116" rx="0" fill="none" stroke="#294a63" stroke-width="4" stroke-linejoin="miter"/></svg>';return n;}
+function drawShapeComparison(){
+  const picture=node('figure','','shape-comparison');
+  picture.innerHTML='<div><svg viewBox="0 0 60 52" aria-hidden="true"><rect x="10" y="5" width="40" height="40"/></svg><span>Quadrato</span>4 lati</div><div><svg viewBox="0 0 60 52" aria-hidden="true"><path d="M30 5 54 45H6Z"/></svg><span>Triangolo</span>3 lati</div>';
+  return picture;
+}
 function drawBall(){const n=node('div','','motion');const a=node('div','','position'),b=node('div','','position');a.append(image('pallone'),node('span','Prima: A'));b.append(image('pallone'),node('span','Dopo: B'));n.append(a,node('span','→'),b);return n;}
 function drawLamp(){
   const picture=node('figure','','lamp-pair');
@@ -495,14 +502,15 @@ function playAutomatically(){
 
 function speak(){
   const isZenone=questions===zenoneQuestions;
+  const usesEnea=isZenone||questions[index].voice==='enea';
   stop();
   const status=$('status'), button=$('audio');
   status.hidden=true;
   audioOn=true;
   const {clip,text}=currentSpeech();
   const request=token;
-  const revision=location.protocol==='file:'?'':isZenone?'?v=enea-1':'?v=dialogo-parmenide-2';
-  const player=new Audio('assets/audio/'+(isZenone?'elevenlabs/':'nicola/')+clip+'.mp3'+revision);
+  const revision=location.protocol==='file:'?'':usesEnea?'?v=enea-1':'?v=dialogo-parmenide-2';
+  const player=new Audio('assets/audio/'+(usesEnea?'elevenlabs/':'nicola/')+clip+'.mp3'+revision);
   currentAudio=player;
 
   function done(){
@@ -513,7 +521,7 @@ function speak(){
     if(token!==request||currentAudio!==player)return;
     currentAudio=null;
     player.pause();
-    const voice=isZenone?undefined:window.speechSynthesis?.getVoices().find(item=>item.localService&&/^it([-_]|$)/i.test(item.lang));
+    const voice=usesEnea?undefined:window.speechSynthesis?.getVoices().find(item=>item.localService&&/^it([-_]|$)/i.test(item.lang));
     if(!voice){
       done();
       status.textContent='Audio non disponibile. Puoi leggere e continuare.';
@@ -542,8 +550,10 @@ function render(focus=true){
   reply.replaceChildren();
   $('status').textContent='';
   $('status').hidden=true;
+  const view=answer===undefined?question.view:question.reveal||question.view;
   if(['room','empty','remove'].includes(question.view))visual.append(drawRoom(question.view));
-  if(question.view==='square'||question.view==='square-recap')visual.append(drawSquare(question.view==='square-recap'));
+  if(view==='square')visual.append(drawSquare());
+  if(view==='shape-comparison')visual.append(drawShapeComparison());
   if(question.view==='ball')visual.append(drawBall());
   if(question.view==='ball-still')visual.append(image('pallone','single'));
   if(question.view==='lamp')visual.append(drawLamp());
@@ -559,7 +569,7 @@ function render(focus=true){
   }
   if(answer===undefined){
     if(question.text)visual.append(node('p',question.text,'lead'));
-    if(question.view==='remove')visual.append(node('p',removed.size===3?emptyRoomText:'Tocca un oggetto per toglierlo.','lead'));
+    if(question.view==='remove')visual.append(node('p',removed.size===3?emptyRoomText:question.hint,'lead'));
     question.options?.forEach(([label],i)=>{
       const choice=node('button',label);
       choice.type='button';
@@ -599,7 +609,7 @@ function render(focus=true){
   $('back').disabled=index===0;
   $('next').disabled=index===questions.length-1||Boolean(question.options&&answer===undefined)||(question.view==='remove'&&removed.size<3);
   const isZenone=questions===zenoneQuestions;
-  document.title=isZenone?'Zenone – Una domanda alla volta · Audio elevenlabs.io':'Parmenide – Una domanda alla volta';
+  document.title=(isZenone?'Zenone':'Parmenide')+' – Una domanda alla volta · Audio elevenlabs.io';
   $('parmenideVoice').hidden=isZenone;
   $('zenoneVoice').hidden=!isZenone;
   const lessonLink=$('lessonLink');
