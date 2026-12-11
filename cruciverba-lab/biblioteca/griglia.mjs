@@ -30,6 +30,17 @@ function renderGrid(grid, { solution = false, answers } = {}) {
       }
       if (solution) {
         td.append(cell.letter);
+        const entered = answers?.get(cellId(rowIndex, colIndex));
+        if (entered && entered !== cell.letter) {
+          td.classList.add('answer-error');
+          td.title = `Hai scritto ${entered}. Risposta corretta ${cell.letter}.`;
+          td.setAttribute('aria-label', td.title);
+          const mark = document.createElement('span');
+          mark.className = 'answer-error-mark';
+          mark.setAttribute('aria-hidden', 'true');
+          mark.textContent = '×';
+          td.append(mark);
+        }
       } else if (answers) {
         const input = document.createElement('input');
         const id = cellId(rowIndex, colIndex);
@@ -79,12 +90,21 @@ function renderClues(grid, selectEntry) {
 
 export function renderPuzzle(puzzle, { grid, clues, answers, solution }) {
   const table = renderGrid(puzzle, { answers, solution });
-  grid.replaceChildren(table);
   if (solution) {
+    const errors = table.querySelectorAll('.answer-error').length;
+    const blanks = puzzle.cells.flat().filter(Boolean).length - answers.size;
+    const feedback = document.createElement('p');
+    feedback.className = 'note solution-feedback';
+    feedback.setAttribute('role', 'status');
+    const errorCount = errors === 1 ? '1 errore' : `${errors} errori`;
+    const blankCount = blanks === 1 ? '1 casella lasciata vuota' : `${blanks} caselle lasciate vuote`;
+    feedback.textContent = `${errorCount} · ${blankCount}.${errors ? ' Il segno × indica le lettere da correggere.' : ''}`;
+    grid.replaceChildren(feedback, table);
     clues.replaceChildren(...renderClues(puzzle));
     return;
   }
 
+  grid.replaceChildren(table);
   const cells = new Map(Array.from(table.querySelectorAll('input'), input => [input.dataset.cell, input]));
   const entriesByCell = new Map();
   const cellsByEntry = new Map();
