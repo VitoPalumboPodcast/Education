@@ -74,14 +74,14 @@
   },
   "zmuro": {
     "clip": "zmuro",
-    "question": "zmuro",
+    "text": "Nella realtà arrivi al punto B. Zenone chiede come fai a finire un percorso che puoi continuare a dividere in due.",
     "segments": [
       {
-        "text": "Nella realtà arrivi al muro. Zenone chiede come fai a percorrere un tratto che puoi sempre dividere in altri due.",
-        "pause_ms": 0
+        "text": "Nella realtà arrivi al punto B. Zenone chiede come fai a finire un percorso che puoi continuare a dividere in due.",
+        "pause_ms": 470
       }
     ],
-    "text": "Nella realtà arrivi al muro. Zenone chiede come fai a percorrere un tratto che puoi sempre dividere in altri due.",
+    "question": "zmuro",
     "file": "assets/audio/narratore/zmuro.mp3",
     "duration_ms": 6426
   },
@@ -110,5 +110,74 @@
     "text": "La freccia si muove. Una foto mostra dove si trova in un istante. Due foto mostrano che la sua posizione è cambiata.",
     "file": "assets/audio/narratore/zvolo.mp3",
     "duration_ms": 8255
+  },
+  "z01": {
+    "clip": "z01",
+    "text": "Zenone di Elèa difende un’idea di Parmenide. L’Essere è immobile. Immagina di camminare dal punto A al punto B.",
+    "segments": [
+      {
+        "text": "Zenone di Elèa difende un’idea di Parmenide. L’Essere è immobile. Immagina di camminare dal punto A al punto B.",
+        "pause_ms": 470
+      }
+    ],
+    "question": "z01",
+    "file": "assets/audio/narratore/z01.mp3",
+    "duration_ms": 9091
+  },
+  "z02": {
+    "clip": "z02",
+    "text": "Prima di arrivare al punto B, dove passi? Passi a metà strada, oppure salti quel punto?",
+    "segments": [
+      {
+        "text": "Prima di arrivare al punto B, dove passi?",
+        "pause_ms": 700
+      },
+      {
+        "text": "Passi a metà strada, oppure salti quel punto?",
+        "pause_ms": 0
+      }
+    ],
+    "question": "z02",
+    "file": "assets/audio/narratore/z02.mp3",
+    "duration_ms": 5277
+  },
+  "z02_r1": {
+    "clip": "z02_r1",
+    "text": "Sì, passi per la metà. Guarda il tratto che viene prima.",
+    "segments": [
+      {
+        "text": "Sì, passi per la metà. Guarda il tratto che viene prima.",
+        "pause_ms": 470
+      }
+    ],
+    "question": "z02",
+    "file": "assets/audio/narratore/z02_r1.mp3",
+    "duration_ms": 3605
+  },
+  "z02_r2": {
+    "clip": "z02_r2",
+    "text": "Passi per la metà anche se cammini senza fermarti.",
+    "segments": [
+      {
+        "text": "Passi per la metà anche se cammini senza fermarti.",
+        "pause_ms": 470
+      }
+    ],
+    "question": "z02",
+    "file": "assets/audio/narratore/z02_r2.mp3",
+    "duration_ms": 3474
+  },
+  "z02_opzioni": {
+    "clip": "z02_opzioni",
+    "text": "Passi a metà strada, oppure salti quel punto?",
+    "segments": [
+      {
+        "text": "Passi a metà strada, oppure salti quel punto?",
+        "pause_ms": 0
+      }
+    ],
+    "question": "z02",
+    "file": "assets/audio/narratore/z02_opzioni.mp3",
+    "duration_ms": 2534
   }
 }

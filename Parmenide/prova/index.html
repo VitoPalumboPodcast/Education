@@ -286,16 +286,16 @@ const parmenideQuestions=[
 ],source:'https://parmenides.com/about_parmenides/ParmenidesPoem.html'}
 ];
 const zenoneQuestions=[
-  {id:'z01',q:'Zenone',spokenTitle:false,text:'Zenone di Elèa difende un’idea di Parmenide. L’Essere è immobile. Immagina di andare verso un muro.'},
-  {id:'z02',title:'La metà',q:'Dove passi prima di arrivare al muro?',view:'z-half',spokenOptions:'Passi per la metà, oppure vai subito al muro?',options:[
+  {id:'z01',voice:'narratore',q:'Zenone',spokenTitle:false,text:'Zenone di Elèa difende un’idea di Parmenide. L’Essere è immobile. Immagina di camminare dal punto A al punto B.'},
+  {id:'z02',voice:'narratore',title:'La metà',q:'Prima di arrivare al punto B, dove passi?',view:'z-half',spokenOptions:'Passi a metà strada, oppure salti quel punto?',options:[
     ['Per la metà.','Sì, passi per la metà. Guarda il tratto che viene prima.'],
-    ['Arrivo subito al muro.','Anche senza fermarti, passi per la metà.']
+    ['Salto la metà.','Passi per la metà anche se cammini senza fermarti.']
   ]},
   {id:'z03',title:'Dicotomia',q:'E prima della metà?',view:'z-quarter',spokenOptions:'C’è un’altra metà, oppure il tratto finisce lì?',options:[
     ['C’è un’altra metà.', 'Puoi dividere ancora in due. È la dicotomia. Per Zenone, non trovi un primo tratto.'],
     ['Il tratto finisce lì.', 'Anche questo pezzo si può dividere in due. È la dicotomia. Per Zenone, non trovi un primo tratto.']
   ]},
-  {"id":"zmuro","voice":"narratore","q":"Il muro","view":"z-quarter","spokenTitle":false,"text":"Nella realtà arrivi al muro. Zenone chiede come fai a percorrere un tratto che puoi sempre dividere in altri due."},
+  {"id":"zmuro","voice":"narratore","q":"Il percorso","view":"z-quarter","spokenTitle":false,"text":"Nella realtà arrivi al punto B. Zenone chiede come fai a finire un percorso che puoi continuare a dividere in due."},
   {id:'z04',title:'La partenza',q:'Chi parte avanti?',view:'z-race-start',text:'Ora immagina la gara tra Achille e la tartaruga.',spokenOptions:'Achille, oppure la tartaruga?',options:[
     ['Achille.', 'Achille è più veloce, ma dà un vantaggio alla tartaruga.'],
     ['La tartaruga.', 'La tartaruga parte in vantaggio. Achille corre più veloce.']
@@ -435,12 +435,12 @@ function drawZenone(view){
   let drawing, label;
   if(view==='z-half'||view==='z-quarter'){
     const showQuarter=view==='z-quarter';
-    label=showQuarter?'Prima del muro c’è la metà. Anche il tratto dalla partenza alla metà ha un punto in mezzo.':'Un tratto va dalla partenza al muro. Una tacca segna la metà del percorso.';
+    label=showQuarter?'Tra il punto A e il punto B c’è la metà. Anche il tratto dal punto A alla metà ha un punto in mezzo.':'Un tratto va dal punto A al punto B. Una tacca segna la metà del percorso.';
     drawing=`<path d="M38 61H420" fill="none" stroke="#708593" stroke-width="4"/>
       <path d="M${showQuarter?133:'38'} 61H229" stroke="#28766e" stroke-width="6"/>
       <path d="M38 51v20m191-20v20m191-31v41" stroke="#294a63" stroke-width="4"/>
       ${showQuarter?'<path d="M133 50v22" stroke="#28766e" stroke-width="5"/><text x="133" y="38" text-anchor="middle">Ancora metà</text>':''}
-      <text x="38" y="100">Partenza</text><text x="229" y="100" text-anchor="middle">Metà</text><text x="420" y="100" text-anchor="end">Muro</text>`;
+      <text x="38" y="100">Punto A</text><text x="229" y="100" text-anchor="middle">Metà</text><text x="420" y="100" text-anchor="end">Punto B</text>`;
   }else if(view.startsWith('z-race-')){
     const layout={start:[58,195,null],first:[195,264,195],again:[264,299,264],pass:[306,255,null]}[view.slice(7)];
     const [achille,turtle,previous]=layout;
@@ -519,7 +519,7 @@ function speak(){
   audioOn=true;
   const {clip,text}=currentSpeech();
   const request=token;
-  const revision=location.protocol==='file:'?'':usesEnea?'?v=enea-1':usesNarrator?'?v=narratore-1':'?v=dialogo-parmenide-2';
+  const revision=location.protocol==='file:'?'':usesEnea?'?v=enea-1':usesNarrator?'?v=narratore-2':'?v=dialogo-parmenide-2';
   const player=new Audio('assets/audio/'+(usesEnea?'elevenlabs/':usesNarrator?'narratore/':'nicola/')+clip+'.mp3'+revision);
   currentAudio=player;
 
