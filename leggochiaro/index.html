@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeggoChiaro - Player Inclusivo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Font per accessibilità -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400&family=Lexend:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style id="leggo-custom-style">
+      ::-webkit-scrollbar {
+        width: 12px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: rgba(156, 163, 175, 0.5);
+        border-radius: 20px;
+        border: 3px solid transparent;
+        background-clip: content-box;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(107, 114, 128, 0.8);
+      }
+
+      /* Placeholder for contentEditable */
+      [contenteditable]:empty:before {
+        content: attr(placeholder);
+        color: #94a3b8;
+        cursor: text;
+      }
+
+      /* Mermaid styling overrides */
+      .mermaid {
+        display: flex;
+        justify-content: center;
+        background: white;
+        padding: 1rem;
+        border-radius: 0.5rem;
+      }
+      
+      /* Accessibility Focus Styles */
+      *:focus-visible {
+        outline: 3px solid #facc15;
+        outline-offset: 2px;
+      }
+
+      /* Make Tailwind Prose scale with parent font-size */
+      .prose {
+        font-size: 1em !important;
+        line-height: inherit !important;
+        letter-spacing: inherit !important;
+        word-spacing: inherit !important;
+      }
+      .prose p, .prose li {
+        font-size: 1em !important;
+        line-height: inherit !important;
+      }
+      .prose h1 { font-size: 2em !important; }
+      .prose h2 { font-size: 1.5em !important; }
+      .prose h3 { font-size: 1.25em !important; }
+      .prose strong { font-size: 1em !important; }
+
+      /* LOGICA FINESTRA DI CONTESTO (Focus Mode) */
+      
+      /* Quando la modalità è attiva, riduciamo l'opacità generale delle sezioni */
+      .reading-window-active .section-content-container section {
+        transition: opacity 0.4s ease;
+        opacity: 0.5;
+      }
+
+      /* Applichiamo il blur solo al CONTENUTO (l'ultimo div della sezione), non all'intestazione */
+      .reading-window-active .section-content-container section > div:last-child {
+        filter: blur(5px) grayscale(0.5);
+        transition: filter 0.4s ease;
+      }
+
+      /* La sezione che sta riproducendo l'audio torna nitida e opaca */
+      .reading-window-active section.has-playing-element {
+        opacity: 1;
+        z-index: 10;
+      }
+
+      .reading-window-active section.has-playing-element > div:last-child {
+        filter: none;
+      }
+
+      /* All'interno del contenuto della sezione attiva, sfoca tutto tranne il blocco evidenziato */
+      .reading-window-active section.has-playing-element > div:last-child .prose > * {
+        filter: blur(4px);
+        opacity: 0.2;
+        transition: all 0.3s ease;
+      }
+
+      /* Il figlio che contiene lo span karaoke-highlight torna nitido */
+      .reading-window-active section.has-playing-element > div:last-child .prose > *:has(.karaoke-highlight) {
+        filter: none;
+        opacity: 1;
+        transform: scale(1.01);
+      }
+
+      /* Se l'highlight è disabilitato ma la finestra di contesto è attiva, rendiamo lo span nitido comunque */
+      .reading-window-active .karaoke-highlight {
+        filter: none !important;
+        opacity: 1 !important;
+      }
+
+      /* Garantiamo che le intestazioni e i bottoni siano sempre nitidi */
+      .reading-window-active section > div:first-child {
+        filter: none !important;
+        opacity: 1 !important;
+      }
+    </style>
+
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.1/",
+    "react": "https://esm.sh/react@^19.2.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.1/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0"
+  }
+}
+</script>
+  <script type="module" crossorigin src="./assets/index-xXK4cQCk.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BoS01ETL.css">
+</head>
+  <body class="bg-slate-50 text-slate-900 antialiased transition-colors duration-300">
+    <div id="root"></div>
+    <script>
+      if(window.mermaid)mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'strict' });
+    </script>
+</body>
+</html>

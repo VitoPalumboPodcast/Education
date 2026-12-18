@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.prose { overflow-wrap: anywhere; }
+.prose img { max-width: 100%; }
+.prose table { display: block; overflow-x: auto; }
+.mermaid svg { max-width: 100%; height: auto; }
+.syllable-separator::before { content: '·'; opacity: .7; }
+body.bg-black .glossary-term { color: #fde047; border-color: #fde047; }
+@media print {
+  header, button, .reading-window-active .section-content-container section > div:first-child { display: none !important; }
+  .reading-window-active .section-content-container section,
+  .reading-window-active .section-content-container section > div:last-child { opacity: 1; filter: none; }
+}
