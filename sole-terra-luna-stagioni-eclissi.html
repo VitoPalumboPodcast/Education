@@ -410,6 +410,32 @@ function alignShadowCone(cone, bodyMesh, bodyRadius) {
   cone.position.copy(bodyPos.clone().add(positionOffset));
 }
 
+// Le dimensioni della scena sono ingrandite. L'allineamento si calcola
+// con raggi e distanze medi reali (km): non è una previsione di eclissi.
+const eclipseEarthPosition = new THREE.Vector3();
+const eclipseMoonPosition = new THREE.Vector3();
+const eclipseSunDirection = new THREE.Vector3();
+const eclipseMoonDirection = new THREE.Vector3();
+function updateEclipseShadows() {
+  earthMesh.getWorldPosition(eclipseEarthPosition);
+  moonMesh.getWorldPosition(eclipseMoonPosition);
+  eclipseSunDirection.copy(eclipseEarthPosition).negate().normalize();
+  eclipseMoonDirection.subVectors(eclipseMoonPosition, eclipseEarthPosition).normalize();
+  const alignment = eclipseMoonDirection.dot(eclipseSunDirection);
+  const lunarDistance = 384400, solarDistance = 149597870;
+  const earthRadiusKm = 6371, moonRadiusKm = 1737, sunRadiusKm = 696340;
+  const separation = lunarDistance * Math.sqrt(Math.max(0, 1 - alignment * alignment));
+  const solarLimit = earthRadiusKm + moonRadiusKm + lunarDistance * (sunRadiusKm + moonRadiusKm) / solarDistance;
+  const lunarLimit = earthRadiusKm + moonRadiusKm - lunarDistance * (sunRadiusKm - earthRadiusKm) / solarDistance;
+  const solarEclipse = alignment > 0 && separation <= solarLimit;
+  const lunarEclipse = alignment < 0 && separation <= lunarLimit;
+  moonMesh.castShadow = solarEclipse;
+  earthMesh.castShadow = lunarEclipse;
+  const showShadows = studyMode.value !== 'seasons';
+  moonShadowCone.visible = showShadows && solarEclipse;
+  earthShadowCone.visible = showShadows && lunarEclipse;
+}
+
 // =============================
 // ANIMAZIONE E CONTROLLI
 // =============================
@@ -445,14 +471,13 @@ function setStudyMode(mode) {
   earthEquator.visible = !eclipses;
   lunarPlaneMesh.visible = !seasons; // Nasconde il piano, la linea dei nodi e i marcatori.
   moonOrbitLine.visible = !seasons;
-  earthShadowCone.visible = !seasons;
-  moonShadowCone.visible = !seasons;
+  updateEclipseShadows();
   nextPhaseBtn.classList.toggle('hidden',seasons);
   seasonPanel.classList.toggle('hidden',eclipses);
   modeExplanation.textContent = seasons
     ? 'L’asse terrestre rimane parallelo a sé stesso. Osserva l’orientamento degli emisferi rispetto al Sole e la diversa durata del giorno.'
     : eclipses
-    ? 'Confronta eclittica e piano orbitale lunare: la loro inclinazione spiega perché non avviene un’eclissi a ogni novilunio o plenilunio.'
+    ? 'Le eclissi richiedono Luna nuova o piena vicino a un nodo. Le ombre compaiono solo quando i corpi sono abbastanza allineati; il modello è schematico.'
     : 'Sono visibili insieme asse, equatore, piani orbitali, nodi e ombre. Trascina per ruotare la scena.';
 }
 studyMode.addEventListener('change',()=>setStudyMode(studyMode.value));
@@ -551,6 +576,8 @@ function animate() {
     camera.position.add(delta);
     controls.target.copy(earthWorldPosition);
   }
+
+  updateEclipseShadows();
 
   // Allinea i coni d'ombra
   alignShadowCone(earthShadowCone, earthMesh, earthRadius);
